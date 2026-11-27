@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --vc-bg-primary: #0B1120;
+  --vc-bg-secondary: #0F172A;
+  --vc-surface: #111827;
+  --vc-surface-elevated: #1E293B;
+  --vc-border: #26334D;
+  --vc-border-accent: rgba(6, 182, 212, 0.45);
+
+  --vc-cyan: #06B6D4;
+  --vc-cyan-dark: #0891B2;
+  --vc-cyan-glow: rgba(6, 182, 212, 0.14);
+  --vc-amber: #F59E0B;
+  --vc-amber-glow: rgba(245, 158, 11, 0.14);
+  --vc-emerald: #10B981;
+  --vc-emerald-glow: rgba(16, 185, 129, 0.14);
+  --vc-rose: #F43F5E;
+
+  --vc-text-primary: #F8FAFC;
+  --vc-text-secondary: #CBD5E1;
+  --vc-text-muted: #94A3B8;
+
+  --vc-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --vc-font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  --vc-radius-sm: 8px;
+  --vc-radius-md: 12px;
+  --vc-radius-lg: 18px;
+  --vc-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--vc-bg-primary);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.09), transparent 34%),
+    radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.06), transparent 28%);
+  color: var(--vc-text-primary);
+  font-family: var(--vc-font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--vc-cyan);
+  text-decoration: none;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+a:hover {
+  color: #38BDF8;
+}
+
+.vc-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.vc-mono {
+  font-family: var(--vc-font-mono);
+}
+
+.vc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: var(--vc-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--vc-cyan-glow);
+  color: var(--vc-cyan);
+  border: 1px solid var(--vc-border-accent);
+}
+
+.vc-badge-amber {
+  background: var(--vc-amber-glow);
+  color: var(--vc-amber);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.vc-badge-emerald {
+  background: var(--vc-emerald-glow);
+  color: var(--vc-emerald);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.vc-card {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.92) 100%);
+  border: 1px solid var(--vc-border);
+  border-radius: var(--vc-radius-md);
+  padding: 24px;
+  box-shadow: var(--vc-shadow);
+}
+
+.vc-card-accent {
+  border-color: var(--vc-border-accent);
+}
+
+.vc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vc-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 920px) {
+  .vc-grid-2,
+  .vc-grid-3,
+  .vc-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vc-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--vc-border);
+  border-radius: var(--vc-radius-md);
+  background: var(--vc-bg-secondary);
+}
+
+.vc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.vc-table th,
+.vc-table td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--vc-border);
+  vertical-align: top;
+}
+
+.vc-table th {
+  background: rgba(30, 41, 59, 0.85);
+  color: var(--vc-text-primary);
+  font-family: var(--vc-font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vc-table tr:last-child td {
+  border-bottom: none;
+}
+
+.vc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--vc-radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.vc-btn-primary {
+  background: var(--vc-cyan);
+  color: #041019;
+}
+
+.vc-btn-primary:hover {
+  background: #22D3EE;
+  color: #041019;
+}
+
+.vc-btn-outline {
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--vc-text-primary);
+  border-color: var(--vc-border-accent);
+}
+
+.vc-btn-outline:hover {
+  background: var(--vc-cyan-glow);
+  color: var(--vc-cyan);
+}

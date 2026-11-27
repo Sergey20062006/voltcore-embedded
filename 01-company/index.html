@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Етап 1 · Паспорт компанії та бюджет — VoltCore Embedded</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
+  <style>
+    .doc-header {
+      border-bottom: 1px solid var(--vc-border);
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .doc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      margin: 32px 0 28px;
+      padding: 32px;
+      border-radius: var(--vc-radius-lg);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(15, 23, 42, 0.96) 58%, rgba(245, 158, 11, 0.08) 100%);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .hero-title {
+      font-size: 2.15rem;
+      line-height: 1.2;
+      margin: 14px 0 10px;
+      font-weight: 800;
+    }
+    .hero-sub {
+      color: var(--vc-text-secondary);
+      max-width: 860px;
+      margin: 0;
+      font-size: 1.03rem;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .kpi-item {
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 14px 16px;
+    }
+    .kpi-val {
+      font-family: var(--vc-font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--vc-cyan);
+    }
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: var(--vc-text-muted);
+      margin-top: 4px;
+    }
+    .section-block {
+      margin: 36px 0;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      margin: 0 0 16px;
+    }
+    .section-num {
+      font-family: var(--vc-font-mono);
+      font-size: 0.85rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--vc-cyan-glow);
+      color: var(--vc-cyan);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .chain-flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .chain-step {
+      background: var(--vc-surface);
+      border: 1px solid var(--vc-border);
+      border-top: 3px solid var(--vc-cyan);
+      border-radius: var(--vc-radius-sm);
+      padding: 16px;
+    }
+    .chain-step h4 {
+      margin: 6px 0 8px;
+      font-size: 0.96rem;
+    }
+    .chain-step p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--vc-text-muted);
+    }
+    .role-card {
+      border-left: 3px solid var(--vc-cyan);
+    }
+    .role-card.amber {
+      border-left-color: var(--vc-amber);
+    }
+    .role-card.emerald {
+      border-left-color: var(--vc-emerald);
+    }
+    .num-right {
+      text-align: right !important;
+      font-family: var(--vc-font-mono);
+    }
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      background: #1E293B;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--vc-cyan), #38BDF8);
+      border-radius: 999px;
+    }
+    .footer-note {
+      margin: 48px 0 36px;
+      padding: 20px 24px;
+      border-top: 1px solid var(--vc-border);
+      color: var(--vc-text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .kpi-strip, .chain-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="doc-header">
+    <div class="vc-container doc-header-inner">
+      <a href="../index.html"><img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded Logo" height="42"></a>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span class="vc-badge">Етап 01 / 10 · Паспорт компанії</span>
+        <span class="vc-badge vc-badge-emerald">Лекції 01, 02, 07, 08</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-container">
+    <section class="hero-box">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="vc-badge vc-badge-amber">Друга атестація · Індивідуальна робота</span>
+        <span class="vc-badge">Студент: Іванченко Сергій Тарасович</span>
+      </div>
+      <h1 class="hero-title">VoltCore Embedded — Паспорт інженерної R&amp;D-компанії</h1>
+      <p class="hero-sub">
+        Сервісна B2B R&amp;D-компанія повного фізичного циклу з розробки безпеково-критичних систем керування батареями
+        (<strong>Smart BMS 48V–800V</strong>), силової електроніки та промислових контролерів <strong>CAN FD / Industrial Edge</strong>
+        відповідно до стандартів <code>ISO 13849-1 PL d</code>, <code>IEC 61508 SIL 2</code> та <code>IEC 62619</code>.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="kpi-val">18 FTE</div>
+          <div class="kpi-lbl">Штат команди (FW, HW, Mech, V&amp;V, PM)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">UA + PL</div>
+          <div class="kpi-lbl">R&amp;D Lab у Києві + Логістичний хаб у Вроцлаві</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">EUR 680k</div>
+          <div class="kpi-lbl">Річний операційний бюджет 2027</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-amber);">EUR 9,850</div>
+          <div class="kpi-lbl">Виділений бюджет на embedded world 2027</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">01</span> Ціль, інженерна сфера та модель ІТ-бізнесу</h2>
+      <div class="vc-grid-2">
+        <div class="vc-card vc-card-accent">
+          <span class="vc-badge">Позиціонування (Лекція 07)</span>
+          <h3 style="margin:12px 0 8px;">Вузька спеціалізація замість «робимо будь-яке IoT»</h3>
+          <p style="color:var(--vc-text-secondary); margin:0 0 12px;">
+            <strong>Ціль компанії:</strong> забезпечити європейським виробникам автономних мобільних роботів (AGV/AMR), складської техніки та промислових накопичувачів енергії перехід від закритих азійських модулів до власних сертифікованих вбудованих платформ із прогнозованою поведінкою в екстремальних умовах (<code>-25 °C ... +60 °C</code>).
+          </p>
+          <ul style="margin:0; padding-left:18px; color:var(--vc-text-secondary); font-size:0.93rem;">
+            <li>Системи керування LiFePO4 / NMC батареями (48V–800V Smart BMS, активний передпідігрів, балансування, оцінка SOC/SOH).</li>
+            <li>Гальванічно ізольовані інтерфейси <code>CAN FD</code>, <code>CANopen</code>, <code>RS-485 / Modbus</code>, <code>Industrial Ethernet</code>.</li>
+            <li>Незалежні апаратні тракти аварійного відключення силових контакторів (Functional Safety).</li>
+          </ul>
+        </div>
+
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-emerald">Бізнес-модель (Лекція 01)</span>
+          <h3 style="margin:12px 0 8px;">Сервісна R&amp;D-модель із власним Background IP</h3>
+          <p style="color:var(--vc-text-secondary); margin:0 0 12px;">
+            Компанія працює за моделлю <strong>B2B Engineering Services (Turnkey R&amp;D Outsource)</strong> за керованими фазами <code>R&amp;D &rarr; PoC &rarr; MVP &rarr; Series Transfer</code>:
+          </p>
+          <ul style="margin:0; padding-left:18px; color:var(--vc-text-secondary); font-size:0.93rem;">
+            <li><strong>Відсутність конфлікту інтересів:</strong> VoltCore Embedded не випускає кінцевих конкуруючих роботів; 100% створеного кастомного <em>Foreground IP</em> (схеми, Gerber/BOM, вихідний код) передається клієнтові.</li>
+            <li><strong>Прискорення PoC на 40%:</strong> використовуємо власні перевірені модулі <em>Background IP</em> (<code>VC-BMS48 Reference Core</code>, безпековий стек <code>CAN FD</code>, автоматизовані скрипти HIL-стенду).</li>
+            <li><strong>Збалансовані контракти:</strong> Fixed Price на чітко окреслений власний інжиніринг + T&amp;M на закупівлю компонентів і сертифікаційні лабораторії.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">02</span> Фізичний Delivery Chain (Лекція 02)</h2>
+      <div class="chain-flow">
+        <div class="chain-step">
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">STAGE A</span>
+          <h4>Systems &amp; FuSa</h4>
+          <p>Декомпозиція вимог, аналіз небезпек HARA/FMEA, системна архітектура та межі відповідальності підсистем.</p>
+        </div>
+        <div class="chain-step">
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">STAGE B</span>
+          <h4>HW &amp; Power PCB</h4>
+          <p>Схемотехніка силових кіл і AFE, 6-шаровий трасинг Altium, EMC/EMI фільтри, контроль життєвого циклу BOM.</p>
+        </div>
+        <div class="chain-step">
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">STAGE C</span>
+          <h4>Safety Firmware</h4>
+          <p>STM32 / NXP S32K, FreeRTOS / Zephyr, MISRA-C:2012, діагностика комірок, захищений Bootloader та CAN FD.</p>
+        </div>
+        <div class="chain-step">
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">STAGE D</span>
+          <h4>Mechanics &amp; Thermal</h4>
+          <p>3D-моделювання шин і радіаторів у SolidWorks, контури підігріву для холодних складів, корпуси IP67.</p>
+        </div>
+        <div class="chain-step" style="border-top-color:var(--vc-emerald);">
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-emerald);">STAGE E</span>
+          <h4>EMS &amp; HIL V&amp;V</h4>
+          <p>Закупівля через хаб у Вроцлаві, монтаж прототипів EVT/DVT, fault-injection тести на HIL-стенді та сертифікація.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">03</span> Організаційна структура та розведення ролей (18 фахівців)</h2>
+      <p style="color:var(--vc-text-secondary); margin-top:0;">
+        Згідно з <strong>Лекціями 08, 10 та 11</strong>, ролі першого контакту, управління поставкою та глибокої технічної експертизи чітко розмежовані:
+      </p>
+      <div class="vc-grid-3" style="margin-bottom:20px;">
+        <div class="vc-card role-card">
+          <span class="vc-badge">Engagement Role</span>
+          <h3 style="margin:10px 0 4px;">Іванченко Сергій Тарасович</h3>
+          <div class="vc-mono" style="font-size:0.82rem; color:var(--vc-cyan); margin-bottom:10px;">Co-Founder &amp; Engagement Lead</div>
+          <p style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
+            Представляє компанію на стенді <em>embedded world 2027</em>, кваліфікує лідів, веде переговори, організовує follow-up комунікацію та відповідає за комерційну рамку співпраці.
+          </p>
+        </div>
+
+        <div class="vc-card role-card amber">
+          <span class="vc-badge vc-badge-amber">Domain Expert Role</span>
+          <h3 style="margin:10px 0 4px;">Дмитро Бондаренко</h3>
+          <div class="vc-mono" style="font-size:0.82rem; color:var(--vc-amber); margin-bottom:10px;">Principal System Architect &amp; FuSa Lead</div>
+          <p style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
+            Проводить технічне discovery із інженерами замовника, розробляє <code>Architecture Description</code>, виконує HARA-аналіз та верифікує вимоги безпеки <code>ISO 13849 PL d</code>.
+          </p>
+        </div>
+
+        <div class="vc-card role-card emerald">
+          <span class="vc-badge vc-badge-emerald">Delivery Role</span>
+          <h3 style="margin:10px 0 4px;">Олена Ковальчук</h3>
+          <div class="vc-mono" style="font-size:0.82rem; color:var(--vc-emerald); margin-bottom:10px;">Delivery Manager, PMP</div>
+          <p style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
+            Формує фази й Gates у Proposal, оцінює ємність і ризики, будує епік <code>Precondition</code> та архітектурний беклог у Jira з дотриманням ліміту 80% capacity.
+          </p>
+        </div>
+      </div>
+
+      <div class="vc-table-wrap">
+        <table class="vc-table">
+          <thead>
+            <tr>
+              <th>Підрозділ</th>
+              <th>Чисельність</th>
+              <th>Склад і ключові інженерні інструменти</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Leadership &amp; Pre-Sale Trio</strong></td>
+              <td class="vc-mono">3 FTE</td>
+              <td>Engagement Lead (С. Іванченко), Principal System Architect (Д. Бондаренко), Delivery Manager (О. Ковальчук)</td>
+            </tr>
+            <tr>
+              <td><strong>Firmware Engineering Unit</strong></td>
+              <td class="vc-mono">6 FTE</td>
+              <td>2 Senior + 3 Middle + 1 Junior Embedded C/C++ (STM32/NXP, FreeRTOS/Zephyr, MISRA-C:2012, CAN FD, Bootloader, Ceedling)</td>
+            </tr>
+            <tr>
+              <td><strong>Hardware &amp; Power Electronics Unit</strong></td>
+              <td class="vc-mono">4 FTE</td>
+              <td>2 Senior Power/Analog Engineers (BMS AFE, силові ключі, DC-DC) + 2 PCB Layout &amp; EMC Engineers (Altium Designer, 6-layer DFM)</td>
+            </tr>
+            <tr>
+              <td><strong>Mechanical &amp; Thermal CAD</strong></td>
+              <td class="vc-mono">1 FTE</td>
+              <td>1 Senior Mechanical Engineer (SolidWorks, тепловий розрахунок шин, контури підігріву комірок, корпуси IP67)</td>
+            </tr>
+            <tr>
+              <td><strong>V&amp;V and HIL Testing Unit</strong></td>
+              <td class="vc-mono">2 FTE</td>
+              <td>1 Lead HIL Engineer + 1 Test Automation Engineer (Python/PyTest, CANoe/PCAN, fault-injection стенди верифікації)</td>
+            </tr>
+            <tr>
+              <td><strong>Procurement, Finance &amp; Travel Ops</strong></td>
+              <td class="vc-mono">2 FTE</td>
+              <td>1 Component Supply Chain Specialist (Вроцлав/Київ) + 1 Operations &amp; Travel Coordinator — <strong>Марія Савченко</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">04</span> Локації та верифіковані контакти</h2>
+      <div class="vc-grid-2">
+        <div class="vc-card">
+          <h3 style="margin:0 0 10px;">Kyiv R&amp;D Center &amp; HIL Lab (Україна)</h3>
+          <p class="vc-mono" style="font-size:0.88rem; color:var(--vc-cyan); margin:0 0 10px;">вул. Політехнічна, 14Б, корп. B, Київ, 03056</p>
+          <p style="margin:0; font-size:0.92rem; color:var(--vc-text-secondary);">
+            Основне інженерне ядро (16 осіб), лабораторія силової електроніки, кліматична камера <code>-40 °C ... +85 °C</code>, стенди навантаження до 10 кВт. Повна енергонезалежність (промисловий інвертор + 45 кВт·год LiFePO4 + подвійна оптика й Starlink).
+          </p>
+        </div>
+        <div class="vc-card">
+          <h3 style="margin:0 0 10px;">Wrocław EU Representation &amp; Logistics Hub (Польща)</h3>
+          <p class="vc-mono" style="font-size:0.88rem; color:var(--vc-amber); margin:0 0 10px;">ul. Legnicka 55, 54-203 Wrocław, Poland</p>
+          <p style="margin:0; font-size:0.92rem; color:var(--vc-text-secondary);">
+            Європейська юридична особа (<code>VoltCore Embedded Sp. z o.o.</code>) для прямих SEPA-контрактів у EUR, миттєвої доставки компонентів із Mouser/DigiKey/Farnell за 48 годин та відправки зібраних прототипів замовникам у Німеччині й ЄС.
+          </p>
+        </div>
+      </div>
+
+      <div class="vc-card vc-card-accent" style="margin-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center;">
+        <div>
+          <div class="vc-mono" style="font-size:0.78rem; color:var(--vc-cyan); text-transform:uppercase;">Єдиний контактний блок (ідентичний на всіх носіях)</div>
+          <div style="margin-top:6px; font-size:0.95rem;">
+            <strong>Email (Lead &rarr; CRM):</strong> <code>contact@voltcore-embedded.io</code> &nbsp;|&nbsp;
+            <strong>Engagement:</strong> <code>s.ivanchenko@voltcore-embedded.io</code>
+          </div>
+          <div style="margin-top:4px; font-size:0.92rem; color:var(--vc-text-secondary);">
+            <strong>Тел.:</strong> <code>+380 44 390 47 21</code> (UA) &middot; <code>+48 71 880 84 19</code> (EU) &nbsp;|&nbsp;
+            <strong>Web:</strong> <code>https://sergey20062006.github.io/voltcore-embedded/company-site/</code>
+          </div>
+        </div>
+        <a class="vc-btn vc-btn-primary" href="../company-site/index.html">Відкрити One-Pager сайт &rarr;</a>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">05</span> Річний бюджет 2027 та кошторис виставки embedded world 2027</h2>
+      <div class="vc-grid-2">
+        <div class="vc-table-wrap">
+          <table class="vc-table">
+            <thead>
+              <tr>
+                <th>Стаття річного бюджету 2027</th>
+                <th class="num-right">EUR / рік</th>
+                <th class="num-right">Частка</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>ФОП інженерного ядра та Delivery (16 FTE)</strong>
+                  <div class="bar-track"><div class="bar-fill" style="width:68.8%"></div></div>
+                </td>
+                <td class="num-right">468,000</td>
+                <td class="num-right">68.8%</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Операційний блок, Procurement, Travel &amp; Юрсупровід UA/PL</strong>
+                  <div class="bar-track"><div class="bar-fill" style="width:7.9%"></div></div>
+                </td>
+                <td class="num-right">54,000</td>
+                <td class="num-right">7.9%</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Резервний та ризиковий фонд ліквідності (Net-30/45)</strong>
+                  <div class="bar-track"><div class="bar-fill" style="width:6.2%"></div></div>
+                </td>
+                <td class="num-right">42,000</td>
+                <td class="num-right">6.2%</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Оренда та енергонезалежність лабораторій (Київ + Вроцлав)</strong>
+                  <div class="bar-track"><div class="bar-fill" style="width:5.6%"></div></div>
+                </td>
+                <td class="num-right">38,000</td>
+                <td class="num-right">5.6%</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Лабораторне обладнання та референс-стенди (VC-BMS48)</strong>
+                  <div class="bar-track"><div class="bar-fill" style="width:4.1%"></div></div>
+                </td>
+                <td class="num-right">28,000</td>
+                <td class="num-right">4.1%</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Ліцензії САПР та інфраструктури (Altium, SolidWorks, Jira, CI)</strong>
+                  <div class="bar-track"><div class="bar-fill" style="width:3.8%"></div></div>
+                </td>
+                <td class="num-right">26,000</td>
+                <td class="num-right">3.8%</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Маркетинг та європейські B2B-виставки (вкл. embedded world)</strong>
+                  <div class="bar-track"><div class="bar-fill" style="width:3.5%"></div></div>
+                </td>
+                <td class="num-right">24,000</td>
+                <td class="num-right">3.5%</td>
+              </tr>
+              <tr style="background:rgba(6, 182, 212, 0.09); font-weight:700;">
+                <td>РАЗОМ РІЧНИЙ БЮДЖЕТ (OPEX 2027)</td>
+                <td class="num-right" style="color:var(--vc-cyan);">680,000</td>
+                <td class="num-right">100.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="vc-table-wrap">
+          <table class="vc-table">
+            <thead>
+              <tr>
+                <th>Код</th>
+                <th>Цільовий кошторис embedded world 2027 (Нюрнберг)</th>
+                <th class="num-right">EUR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="vc-mono">EW-01</td>
+                <td>Стенд Co-Exhibitor SME Pod (<code>Hall 4 · 4-518b</code>, 6 м², 2 паси)</td>
+                <td class="num-right">5,400</td>
+              </tr>
+              <tr>
+                <td class="vc-mono">EW-02</td>
+                <td>Обов’язковий медіа-пакет каталогу NürnbergMesse</td>
+                <td class="num-right">790</td>
+              </tr>
+              <tr>
+                <td class="vc-mono">EW-03</td>
+                <td>Друк Roll-up постера (85×200 см) та 500 візиток із QR</td>
+                <td class="num-right">340</td>
+              </tr>
+              <tr>
+                <td class="vc-mono">EW-04</td>
+                <td>Квитки Київ &harr; Варшава &harr; Нюрнберг (2 особи + демо-кейс)</td>
+                <td class="num-right">1,180</td>
+              </tr>
+              <tr>
+                <td class="vc-mono">EW-05</td>
+                <td>Готель у Нюрнберзі (4 ночі, 15–19.03.2027, 2 номери)</td>
+                <td class="num-right">1,440</td>
+              </tr>
+              <tr>
+                <td class="vc-mono">EW-06</td>
+                <td>Добові (Per Diem), локальний транспорт VGN та зустрічі</td>
+                <td class="num-right">700</td>
+              </tr>
+              <tr style="background:rgba(245, 158, 11, 0.11); font-weight:700;">
+                <td class="vc-mono">TOTAL</td>
+                <td>РАЗОМ НА ВИЇЗД (С. Іванченко + Д. Бондаренко)</td>
+                <td class="num-right" style="color:var(--vc-amber);">9,850</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <div>VoltCore Embedded &middot; Друга атестація (Етап 1: Компанія) &middot; Виконав: Іванченко Сергій Тарасович</div>
+      <div><a href="../index.html">&larr; До головного порталу атестації</a></div>
+    </footer>
+  </main>
+
+</body>
+</html>
