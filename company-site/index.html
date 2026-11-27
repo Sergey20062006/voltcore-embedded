@@ -36,20 +36,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
-      gap: 18px;
+      padding: 13px 0;
+      gap: 14px;
       flex-wrap: wrap;
+    }
+    .nav-logo-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
     }
     .nav-links a {
       color: var(--vc-text-secondary);
+      white-space: nowrap;
     }
     .nav-links a:hover {
       color: var(--vc-cyan);
@@ -61,6 +67,7 @@
       overflow: hidden;
       font-family: var(--vc-font-mono);
       font-size: 0.76rem;
+      flex-shrink: 0;
     }
     .lang-btn {
       background: transparent;
@@ -75,18 +82,37 @@
       color: #041019;
     }
 
+    @media (max-width: 1120px) {
+      .nav-links {
+        gap: 11px;
+        font-size: 0.82rem;
+      }
+      .vc-brand-logo {
+        height: 36px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .site-nav {
+        position: static;
+      }
+    }
+
     /* Hero */
     .hero {
-      padding: 58px 0 44px;
+      padding: 52px 0 44px;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 28px;
       align-items: center;
     }
+    .hero-grid > * {
+      min-width: 0;
+    }
     .hero h1 {
-      font-size: 2.65rem;
+      font-size: 2.55rem;
       line-height: 1.15;
       margin: 16px 0 16px;
       font-weight: 800;
@@ -96,7 +122,7 @@
       color: var(--vc-cyan);
     }
     .hero-lead {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       color: var(--vc-text-secondary);
       margin: 0 0 24px;
       max-width: 640px;
@@ -105,7 +131,7 @@
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .hero-metrics {
       display: grid;
@@ -116,13 +142,15 @@
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--vc-border);
       border-radius: var(--vc-radius-sm);
-      padding: 12px 14px;
+      padding: 12px 13px;
+      min-width: 0;
     }
     .metric-num {
       font-family: var(--vc-font-mono);
-      font-size: 1.28rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--vc-cyan);
+      white-space: nowrap;
     }
     .metric-caption {
       font-size: 0.78rem;
@@ -135,17 +163,25 @@
       background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.14), rgba(15, 23, 42, 0.96));
       border: 1px solid var(--vc-border-accent);
       border-radius: var(--vc-radius-lg);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--vc-shadow);
+      min-width: 0;
     }
     .schematic-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
       font-family: var(--vc-font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--vc-text-muted);
+    }
+    .schematic-std {
+      white-space: nowrap;
+      color: var(--vc-emerald);
+      font-weight: 600;
     }
     .status-dot {
       display: inline-block;
@@ -185,11 +221,13 @@
       color: var(--vc-text-secondary);
     }
     .spec-list li {
-      padding: 6px 0;
+      padding: 7px 0;
       border-bottom: 1px dashed rgba(38, 51, 77, 0.7);
       display: flex;
       justify-content: space-between;
-      gap: 10px;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .spec-list li:last-child {
       border-bottom: none;
@@ -198,7 +236,16 @@
       font-family: var(--vc-font-mono);
       font-size: 0.78rem;
       color: var(--vc-cyan);
-      white-space: nowrap;
+      text-align: right;
+    }
+    @media (max-width: 520px) {
+      .spec-list li {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .spec-tag {
+        text-align: left;
+      }
     }
 
     /* Case Study Highlight */
@@ -219,26 +266,38 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
+    .gates-grid > * {
+      min-width: 0;
+    }
     .gate-box {
       background: var(--vc-surface);
       border: 1px solid var(--vc-border);
       border-radius: var(--vc-radius-md);
       padding: 18px;
-      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .gate-pill {
       display: inline-block;
-      margin-top: 12px;
-      padding: 3px 9px;
+      margin-top: 14px;
+      padding: 5px 10px;
       border-radius: 6px;
       font-family: var(--vc-font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
+      line-height: 1.35;
       background: var(--vc-amber-glow);
       color: var(--vc-amber);
       border: 1px solid rgba(245, 158, 11, 0.4);
+      align-self: flex-start;
     }
 
     /* Contact & CRM Lead Form */
+    .contact-list {
+      font-size: 0.92rem;
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+    }
     .form-field {
       margin-bottom: 14px;
     }
@@ -253,6 +312,7 @@
     .form-field select,
     .form-field textarea {
       width: 100%;
+      max-width: 100%;
       padding: 10px 13px;
       border-radius: var(--vc-radius-sm);
       border: 1px solid var(--vc-border);
@@ -275,6 +335,7 @@
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.45);
       font-size: 0.88rem;
+      overflow-wrap: anywhere;
     }
 
     .site-footer {
@@ -285,18 +346,32 @@
     }
 
     [data-lang="en"] { display: none; }
-    body.lang-en [data-lang="uk"] { display: none; }
+    body.lang-en [data-lang="uk"] { display: none !important; }
     body.lang-en [data-lang="en"] { display: initial; }
     body.lang-en div[data-lang="en"],
     body.lang-en p[data-lang="en"],
     body.lang-en section[data-lang="en"] { display: block; }
 
     @media (max-width: 960px) {
-      .hero-grid, .hero-metrics, .gates-grid {
-        grid-template-columns: 1fr;
+      .hero-grid, .gates-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .hero h1 {
         font-size: 2rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+      .schematic-card {
+        padding: 14px;
       }
     }
   </style>
@@ -321,16 +396,16 @@
   <!-- Navigation -->
   <header class="site-nav">
     <div class="vc-container site-nav-inner">
-      <a href="#top" aria-label="VoltCore Embedded Home">
-        <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" height="42">
+      <a href="#top" class="nav-logo-link" aria-label="VoltCore Embedded Home">
+        <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
       </a>
 
       <nav class="nav-links">
         <a href="#competencies"><span data-lang="uk">Компетенції</span><span data-lang="en">Competencies</span></a>
-        <a href="#platforms"><span data-lang="uk">Референс-платформи</span><span data-lang="en">Reference IP</span></a>
-        <a href="#cases"><span data-lang="uk">Доказові кейси</span><span data-lang="en">Case Evidence</span></a>
+        <a href="#platforms"><span data-lang="uk">Платформи</span><span data-lang="en">Platforms</span></a>
+        <a href="#cases"><span data-lang="uk">Кейси</span><span data-lang="en">Cases</span></a>
         <a href="#delivery"><span data-lang="uk">Фази й Gates</span><span data-lang="en">Way of Work</span></a>
-        <a href="#team"><span data-lang="uk">Команда</span><span data-lang="en">Leadership</span></a>
+        <a href="#team"><span data-lang="uk">Команда</span><span data-lang="en">Team</span></a>
         <a href="#contact" class="vc-btn vc-btn-primary" style="padding:7px 14px; font-size:0.84rem;">
           <span data-lang="uk">Запитати Discovery</span><span data-lang="en">Request Discovery</span>
         </a>
@@ -394,41 +469,46 @@
         <div class="schematic-card">
           <div class="schematic-header">
             <span><span class="status-dot"></span>REF ARCH // VC-BMS48 SAFETY CORE</span>
-            <span>SIL 2 / PL d</span>
+            <span class="schematic-std">SIL 2 / PL d</span>
           </div>
-          <svg viewBox="0 0 420 310" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="VC-BMS48 Architecture Diagram">
-            <rect x="8" y="8" width="404" height="294" rx="10" fill="#0B1120" stroke="#1E293B"/>
+          <svg viewBox="0 0 480 342" style="width:100%; height:auto; display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="VC-BMS48 Architecture Diagram">
+            <rect x="6" y="6" width="468" height="330" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1.5"/>
+
             <!-- Cell Stack & Heater -->
-            <rect x="24" y="28" width="165" height="74" rx="8" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
-            <text x="36" y="49" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">16S LiFePO4 PACK (48V)</text>
-            <text x="36" y="66" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10">Cell V/T Sense + Foil Heater</text>
-            <text x="36" y="83" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">Cold-Chain: -25 °C Pre-Heat</text>
+            <rect x="24" y="24" width="206" height="80" rx="8" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
+            <text x="38" y="47" fill="#F59E0B" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700">16S LiFePO4 PACK (48V)</text>
+            <text x="38" y="66" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">Cell V/T Sense + Foil Heater</text>
+            <text x="38" y="85" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">Cold-Chain: -25 °C Pre-Heat</text>
 
             <!-- Dual Safety Contactor Path -->
-            <rect x="230" y="28" width="166" height="74" rx="8" fill="#111827" stroke="#10B981" stroke-width="1.5"/>
-            <text x="242" y="49" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">DUAL CONTACTOR CUTOFF</text>
-            <text x="242" y="66" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10">Hardware OV/OC/OT Trip</text>
-            <text x="242" y="83" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">ISO 13849-1 Cat.3 PL d</text>
+            <rect x="250" y="24" width="206" height="80" rx="8" fill="#111827" stroke="#10B981" stroke-width="1.5"/>
+            <text x="264" y="47" fill="#10B981" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700">DUAL CONTACTOR CUTOFF</text>
+            <text x="264" y="66" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">Hardware OV / OC / OT Trip</text>
+            <text x="264" y="85" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">ISO 13849-1 Cat.3 PL d</text>
+
+            <!-- Vertical Connectors Upper -->
+            <line x1="127" y1="104" x2="127" y2="128" stroke="#F59E0B" stroke-width="2"/>
+            <line x1="353" y1="104" x2="353" y2="128" stroke="#10B981" stroke-width="2"/>
 
             <!-- AFE & MCU Core -->
-            <rect x="24" y="128" width="372" height="78" rx="8" fill="#0F172A" stroke="#06B6D4" stroke-width="1.8"/>
-            <text x="38" y="150" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">STM32G4 / NXP S32K + INDUSTRIAL AFE (BQ76952 / ADBMS)</text>
-            <text x="38" y="169" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="10.5">FreeRTOS / Zephyr &bull; MISRA-C:2012 &bull; Kalman SOC/SOH &bull; External Window Watchdog</text>
-            <text x="38" y="188" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">Coulomb Counting &plusmn;0.8% &bull; Pre-Charge Control &bull; Blackbox Fault Flash</text>
+            <rect x="24" y="128" width="432" height="96" rx="8" fill="#0F172A" stroke="#06B6D4" stroke-width="1.8"/>
+            <text x="40" y="152" fill="#06B6D4" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700">STM32G4 / NXP S32K + AFE (BQ76952 / ADBMS)</text>
+            <text x="40" y="173" fill="#F8FAFC" font-family="Inter, Segoe UI, sans-serif" font-size="11">FreeRTOS / Zephyr &bull; MISRA-C:2012 &bull; Kalman SOC/SOH</text>
+            <text x="40" y="192" fill="#CBD5E1" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">External Window Watchdog &bull; Coulomb Counting &plusmn;0.8%</text>
+            <text x="40" y="210" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">Pre-Charge Control &bull; Blackbox Fault Flash Storage</text>
 
-            <!-- Galvanic Isolation Barrier -->
-            <line x1="24" y1="222" x2="396" y2="222" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="5 4"/>
-            <text x="132" y="218" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="8.5">2.5 kVrms GALVANIC ISOLATION BARRIER</text>
+            <!-- Vertical Connector Lower -->
+            <line x1="240" y1="224" x2="240" y2="270" stroke="#06B6D4" stroke-width="2"/>
+
+            <!-- Galvanic Isolation Barrier (pill covers lines cleanly) -->
+            <line x1="24" y1="247" x2="456" y2="247" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="6 4"/>
+            <rect x="108" y="236" width="264" height="22" rx="11" fill="#0B1120" stroke="#F59E0B" stroke-width="1"/>
+            <text x="240" y="250.5" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" font-weight="700">2.5 kVrms GALVANIC ISOLATION BARRIER</text>
 
             <!-- Fieldbus & Edge -->
-            <rect x="24" y="234" width="372" height="54" rx="8" fill="#111827" stroke="#26334D" stroke-width="1.5"/>
-            <text x="38" y="255" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">ISOLATED CAN FD (2 Mbps) &bull; CANopen / UDS &bull; RS-485</text>
-            <text x="38" y="274" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">Signed Bootloader OTA &bull; AGV Traction Inverter Sync &bull; Fleet Diagnostics</text>
-
-            <!-- Connectors -->
-            <line x1="106" y1="102" x2="106" y2="128" stroke="#F59E0B" stroke-width="2"/>
-            <line x1="313" y1="102" x2="313" y2="128" stroke="#10B981" stroke-width="2"/>
-            <line x1="210" y1="206" x2="210" y2="234" stroke="#06B6D4" stroke-width="2"/>
+            <rect x="24" y="270" width="432" height="52" rx="8" fill="#111827" stroke="#26334D" stroke-width="1.5"/>
+            <text x="40" y="291" fill="#38BDF8" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="700">ISOLATED CAN FD (2 Mbps) &bull; CANopen / UDS &bull; RS-485</text>
+            <text x="40" y="310" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="10.5">Signed Bootloader OTA &bull; AGV Traction Sync &bull; Fleet Telemetry</text>
           </svg>
         </div>
       </div>
@@ -450,32 +530,44 @@
         <div class="vc-card">
           <span class="vc-mono" style="color:var(--vc-amber); font-size:0.78rem;">01 // POWER &amp; BMS</span>
           <h3 style="margin:8px 0 8px; font-size:1.1rem;">Smart BMS 48V–800V</h3>
-          <p style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+          <p data-lang="uk" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
             Архітектури Master-Slave та монолітні BMS (LiFePO4, NMC, LTO), активне/пасивне балансування до 2A, керування передзарядом і підігрівом комірок нижче 0 °C.
+          </p>
+          <p data-lang="en" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+            Monolithic and Master-Slave BMS architectures (LiFePO4, NMC, LTO), up to 2A balancing, controlled pre-charge, and closed-loop cell heating below 0 °C.
           </p>
         </div>
 
         <div class="vc-card">
           <span class="vc-mono" style="color:var(--vc-cyan); font-size:0.78rem;">02 // SAFETY FIRMWARE</span>
           <h3 style="margin:8px 0 8px; font-size:1.1rem;">RTOS &amp; MISRA-C:2012</h3>
-          <p style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+          <p data-lang="uk" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
             Детерміноване ПЗ на базі FreeRTOS / Zephyr для STM32G4/H7 та NXP S32K. Статичний аналіз коду, зовнішні віконні Watchdog-таймери, захищений UDS/CAN Bootloader.
+          </p>
+          <p data-lang="en" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+            Deterministic FreeRTOS / Zephyr firmware for STM32G4/H7 and NXP S32K. Static MISRA-C compliance, external window watchdogs, and signed UDS/CAN bootloaders.
           </p>
         </div>
 
         <div class="vc-card">
           <span class="vc-mono" style="color:var(--vc-emerald); font-size:0.78rem;">03 // FUNCTIONAL SAFETY</span>
           <h3 style="margin:8px 0 8px; font-size:1.1rem;">HARA &amp; ISO 13849 PL d</h3>
-          <p style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+          <p data-lang="uk" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
             Двоканальні апаратні тракти Safe Cutoff без участі MCU при КЗ чи перегріві, діагностичне покриття DC &ge; 90%, підготовка доказової бази для лабораторій TÜV / SGS.
+          </p>
+          <p data-lang="en" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+            Dual-channel hardware Safe Cutoff independent of MCU during short-circuit or over-temp events, diagnostic coverage DC &ge; 90%, and TÜV / SGS readiness packages.
           </p>
         </div>
 
         <div class="vc-card">
           <span class="vc-mono" style="color:#38BDF8; font-size:0.78rem;">04 // PCB, EMC &amp; HIL</span>
           <h3 style="margin:8px 0 8px; font-size:1.1rem;">Multi-Layer PCB &amp; HIL</h3>
-          <p style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+          <p data-lang="uk" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
             6–8 шарові плати з міддю 2–4 oz, pre-compliance фільтрація завад CISPR/EN 61000, кліматичні випробування та Python/CANoe стенди симуляції відмов комірок.
+          </p>
+          <p data-lang="en" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+            6–8 layer heavy-copper (2–4 oz) PCBs, CISPR/EN 61000 EMC filtering, environmental chamber validation, and automated Python/CANoe fault-injection HIL benches.
           </p>
         </div>
       </div>
@@ -500,14 +592,29 @@
             <span class="vc-mono" style="font-size:0.78rem; color:var(--vc-emerald);">EVT Hardware Ready</span>
           </div>
           <h3 style="margin:12px 0 6px;">VC-BMS48 Cold-Chain Reference Core</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
+          <p data-lang="uk" style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
             Модульна платформа керування 12S–16S (36V–58.4V) промисловими батареями до 250A безперервного струму з підтримкою морозильних складів.
           </p>
+          <p data-lang="en" style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
+            Modular control core for 12S–16S (36V–58.4V) industrial battery packs up to 250A continuous discharge, engineered for deep-freeze logistics fleets.
+          </p>
           <ul class="spec-list">
-            <li><span>Мікроконтролер + AFE</span><span class="spec-tag">STM32G474 + TI BQ76952</span></li>
-            <li><span>Робочий діапазон температур</span><span class="spec-tag">-30 °C ... +65 °C (PWM Heater)</span></li>
-            <li><span>Гальванічно ізольовані шини</span><span class="spec-tag">2x CAN FD (2 Mbps) + RS-485</span></li>
-            <li><span>Безпековий тракт контакторів</span><span class="spec-tag">Dual High-Side + Feedback Sense</span></li>
+            <li>
+              <span><span data-lang="uk">Мікроконтролер + AFE</span><span data-lang="en">MCU + Battery AFE</span></span>
+              <span class="spec-tag">STM32G474 + TI BQ76952</span>
+            </li>
+            <li>
+              <span><span data-lang="uk">Робочий діапазон температур</span><span data-lang="en">Operating Temperature</span></span>
+              <span class="spec-tag">-30 °C ... +65 °C (PWM Heater)</span>
+            </li>
+            <li>
+              <span><span data-lang="uk">Гальванічно ізольовані шини</span><span data-lang="en">Isolated Fieldbus</span></span>
+              <span class="spec-tag">2x CAN FD (2 Mbps) + RS-485</span>
+            </li>
+            <li>
+              <span><span data-lang="uk">Безпековий тракт контакторів</span><span data-lang="en">Safety Contactor Path</span></span>
+              <span class="spec-tag">Dual High-Side + Feedback Sense</span>
+            </li>
           </ul>
         </div>
 
@@ -517,14 +624,29 @@
             <span class="vc-mono" style="font-size:0.78rem; color:var(--vc-emerald);">Zephyr / Linux Ready</span>
           </div>
           <h3 style="margin:12px 0 6px;">VC-Edge Industrial Telemetry Unit</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
+          <p data-lang="uk" style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
             Периферійний шлюз агрегації діагностики парку батарей та приводів із криптографічним захистом ключів і буферизацією при втраті зв’язку.
           </p>
+          <p data-lang="en" style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
+            Industrial edge gateway aggregating battery and drive telemetry with hardware-rooted key storage and deterministic store-and-forward buffering.
+          </p>
           <ul class="spec-list">
-            <li><span>Обчислювальне ядро</span><span class="spec-tag">STM32H743 / NXP i.MX93</span></li>
-            <li><span>Промислові інтерфейси</span><span class="spec-tag">Dual Ethernet, CANopen, Modbus</span></li>
-            <li><span>Кібербезпека та оновлення</span><span class="spec-tag">TPM 2.0 + A/B Signed OTA</span></li>
-            <li><span>Механічне виконання</span><span class="spec-tag">DIN-Rail / IP67 Die-Cast Alu</span></li>
+            <li>
+              <span><span data-lang="uk">Обчислювальне ядро</span><span data-lang="en">Compute Core</span></span>
+              <span class="spec-tag">STM32H743 / NXP i.MX93</span>
+            </li>
+            <li>
+              <span><span data-lang="uk">Промислові інтерфейси</span><span data-lang="en">Industrial Interfaces</span></span>
+              <span class="spec-tag">Dual Ethernet, CANopen, Modbus</span>
+            </li>
+            <li>
+              <span><span data-lang="uk">Кібербезпека та оновлення</span><span data-lang="en">Security &amp; Updates</span></span>
+              <span class="spec-tag">TPM 2.0 + A/B Signed OTA</span>
+            </li>
+            <li>
+              <span><span data-lang="uk">Механічне виконання</span><span data-lang="en">Mechanical Enclosure</span></span>
+              <span class="spec-tag">DIN-Rail / IP67 Die-Cast Alu</span>
+            </li>
           </ul>
         </div>
       </div>
@@ -543,29 +665,56 @@
       <div class="vc-grid-3">
         <div class="vc-card">
           <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-text-muted);">CASE 01 // INTRALOGISTICS OEM (DACH)</div>
-          <h3 style="margin:8px 0 8px; font-size:1.06rem;">Морозостійкий блок керування живленням для складських шатлів</h3>
-          <p style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+          <h3 style="margin:8px 0 8px; font-size:1.06rem;">
+            <span data-lang="uk">Морозостійкий блок керування живленням для складських шатлів</span>
+            <span data-lang="en">Cold-Storage Power &amp; BMS Controller for Warehouse Shuttles</span>
+          </h3>
+          <p data-lang="uk" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
             Усунено відмови шини CAN при інеї та імпульсних завадах тягового привода 3.5 кВт; впроваджено алгоритм безпечного розігріву комірок перед рекуперацією.
           </p>
-          <div class="case-metric">0 втрат пакетів CAN FD за 1,200 год при -25 °C &bull; PoC за 8 тижнів</div>
+          <p data-lang="en" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+            Eliminated CAN bus dropouts under condensation and 3.5 kW traction inverter transients; implemented safe cell pre-heating prior to regenerative braking.
+          </p>
+          <div class="case-metric">
+            <span data-lang="uk">0 втрат пакетів CAN FD за 1,200 год при -25 °C &bull; PoC за 8 тижнів</span>
+            <span data-lang="en">0 CAN FD frame losses over 1,200h at -25 °C &bull; PoC in 8 weeks</span>
+          </div>
         </div>
 
         <div class="vc-card">
           <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-text-muted);">CASE 02 // COMMERCIAL ESS VENDOR (PL/SE)</div>
-          <h3 style="margin:8px 0 8px; font-size:1.06rem;">Master-BMS контролер для 400V промислового накопичувача</h3>
-          <p style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+          <h3 style="margin:8px 0 8px; font-size:1.06rem;">
+            <span data-lang="uk">Master-BMS контролер для 400V промислового накопичувача</span>
+            <span data-lang="en">Master-BMS Controller for 400V Commercial Energy Storage</span>
+          </h3>
+          <p data-lang="uk" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
             Розроблено плату верхнього рівня на NXP S32K, ізольований стек daisy-chain до 12 батарейних модулів та повний пакет документації IEC 62619.
           </p>
-          <div class="case-metric">Пройдено pre-compliance EMC (EN 61000-6-2/4) з першої ревізії PCB</div>
+          <p data-lang="en" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+            Designed NXP S32K master controller board, isolated daisy-chain stack for up to 12 battery modules, and complete IEC 62619 safety compliance dossier.
+          </p>
+          <div class="case-metric">
+            <span data-lang="uk">Пройдено pre-compliance EMC (EN 61000-6-2/4) з першої ревізії PCB</span>
+            <span data-lang="en">Passed pre-compliance EMC (EN 61000-6-2/4) on 1st PCB spin</span>
+          </div>
         </div>
 
         <div class="vc-card">
           <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-text-muted);">CASE 03 // HEAVY MOBILE MACHINERY (EU)</div>
-          <h3 style="margin:8px 0 8px; font-size:1.06rem;">Автоматизований HIL-стенд симуляції аварій батарейної збірки</h3>
-          <p style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+          <h3 style="margin:8px 0 8px; font-size:1.06rem;">
+            <span data-lang="uk">Автоматизований HIL-стенд симуляції аварій батарейної збірки</span>
+            <span data-lang="en">Automated Battery Pack Fault-Injection HIL Verification Bench</span>
+          </h3>
+          <p data-lang="uk" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
             Створено 16-канальний емулятор напруг комірок і датчиків NTC під керуванням PyTest для нічного регресійного тестування кожної збірки Firmware.
           </p>
-          <div class="case-metric">Час повного циклу V&amp;V скорочено з 4 днів вручну до 35 хвилин у CI</div>
+          <p data-lang="en" style="margin:0; font-size:0.88rem; color:var(--vc-text-secondary);">
+            Built a 16-channel cell voltage &amp; NTC thermistor emulator controlled by PyTest for nightly automated regression testing of every firmware commit.
+          </p>
+          <div class="case-metric">
+            <span data-lang="uk">Час повного циклу V&amp;V скорочено з 4 днів вручну до 35 хвилин у CI</span>
+            <span data-lang="en">Full V&amp;V regression reduced from 4 manual days to 35 min in CI</span>
+          </div>
         </div>
       </div>
     </section>
@@ -579,35 +728,48 @@
           <span data-lang="en">Stage-Gated Engineering Aligned with the Cone of Uncertainty</span>
         </h2>
         <p data-lang="uk">Після кожної фази замовник отримує відчутний артефакт і приймає рішення <strong>Go / Iterate / Stop</strong>. Власний інжиніринг чітко окреслених етапів фіксуємо у <strong>Fixed Price</strong>, зовнішні компоненти й лабораторії — прозоро за <strong>T&amp;M</strong>.</p>
+        <p data-lang="en">Every phase ends with a tangible engineering deliverable and a client <strong>Go / Iterate / Stop</strong> gate. In-house engineering scope is contracted as <strong>Fixed Price</strong>, while external BOM procurement and certification labs are billed transparently as <strong>T&amp;M</strong>.</p>
       </div>
 
       <div class="gates-grid">
         <div class="gate-box">
-          <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">PHASE 01 &middot; 2–3 WEEKS</div>
-          <h3 style="margin:8px 0 6px; font-size:1.05rem;">R&amp;D &amp; HARA Scope</h3>
-          <p style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Узгодження системних вимог, аналіз небезпек HARA, вибір елементної бази (BOM risk check) та Architecture Description.</p>
-          <span class="gate-pill">Gate 1: Architecture &amp; HARA Sign-off</span>
+          <div>
+            <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">PHASE 01 &middot; 2–3 WEEKS</div>
+            <h3 style="margin:8px 0 6px; font-size:1.05rem;">R&amp;D &amp; HARA Scope</h3>
+            <p data-lang="uk" style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Узгодження системних вимог, аналіз небезпек HARA, вибір елементної бази (BOM risk check) та Architecture Description.</p>
+            <p data-lang="en" style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">System requirements alignment, HARA hazard analysis, component lifecycle &amp; lead-time audit, and Architecture Description.</p>
+          </div>
+          <span class="gate-pill">Gate 1: Architecture &amp; HARA</span>
         </div>
 
         <div class="gate-box">
-          <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">PHASE 02 &middot; 6–8 WEEKS</div>
-          <h3 style="margin:8px 0 6px; font-size:1.05rem;">Hardware-Backed PoC</h3>
-          <p style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Перевірка критичних ризиків (підігрів, аварійне розмикання, CAN FD обмін із інвертором клієнта) на референс-залізі та першій ревізії плати.</p>
-          <span class="gate-pill">Gate 2: Live Bench &amp; Cold Test Demo</span>
+          <div>
+            <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">PHASE 02 &middot; 6–8 WEEKS</div>
+            <h3 style="margin:8px 0 6px; font-size:1.05rem;">Hardware-Backed PoC</h3>
+            <p data-lang="uk" style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Перевірка критичних ризиків (підігрів, аварійне розмикання, CAN FD обмін із інвертором клієнта) на референс-залізі та першій ревізії плати.</p>
+            <p data-lang="en" style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">De-risking cold-start heating, hardware cutoff, and CAN FD sync with client traction inverter on EVT hardware.</p>
+          </div>
+          <span class="gate-pill">Gate 2: Live Cold-Bench Demo</span>
         </div>
 
         <div class="gate-box">
-          <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">PHASE 03 &middot; 8–10 WEEKS</div>
-          <h3 style="margin:8px 0 6px; font-size:1.05rem;">MVP &amp; HIL Verification</h3>
-          <p style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Серійна ревізія PCB (DVT) у цільовому форм-факторі, повний MISRA-C код, бутлоадер, прогони fault-injection та pre-compliance EMC.</p>
-          <span class="gate-pill">Gate 3: DVT &amp; V&amp;V Report Approval</span>
+          <div>
+            <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">PHASE 03 &middot; 8–10 WEEKS</div>
+            <h3 style="margin:8px 0 6px; font-size:1.05rem;">MVP &amp; HIL Verification</h3>
+            <p data-lang="uk" style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Серійна ревізія PCB (DVT) у цільовому форм-факторі, повний MISRA-C код, бутлоадер, прогони fault-injection та pre-compliance EMC.</p>
+            <p data-lang="en" style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Target form-factor DVT board, full MISRA-C firmware, signed bootloader, HIL fault-injection suite, and pre-compliance EMC.</p>
+          </div>
+          <span class="gate-pill">Gate 3: DVT &amp; V&amp;V Approval</span>
         </div>
 
         <div class="gate-box">
-          <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-emerald);">PHASE 04 &middot; 4–6 WEEKS</div>
-          <h3 style="margin:8px 0 6px; font-size:1.05rem;">Series &amp; IP Handover</h3>
-          <p style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Супровід сертифікації в лабораторії, передача вихідних файлів Altium, Git-репозиторію, стендових тестів і запуск пілотної партії на EMS.</p>
-          <span class="gate-pill" style="color:var(--vc-emerald); border-color:rgba(16,185,129,0.4); background:var(--vc-emerald-glow);">Gate 4: Full IP &amp; Production Release</span>
+          <div>
+            <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-emerald);">PHASE 04 &middot; 4–6 WEEKS</div>
+            <h3 style="margin:8px 0 6px; font-size:1.05rem;">Series &amp; IP Handover</h3>
+            <p data-lang="uk" style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Супровід сертифікації в лабораторії, передача вихідних файлів Altium, Git-репозиторію, стендових тестів і запуск пілотної партії на EMS.</p>
+            <p data-lang="en" style="margin:0; font-size:0.86rem; color:var(--vc-text-secondary);">Certification lab support, full transfer of Altium sources, Git repository, HIL testbench scripts, and EMS pilot batch launch.</p>
+          </div>
+          <span class="gate-pill" style="color:var(--vc-emerald); border-color:rgba(16,185,129,0.4); background:var(--vc-emerald-glow);">Gate 4: Full IP Handover</span>
         </div>
       </div>
     </section>
@@ -626,9 +788,15 @@
         <div class="vc-card">
           <span class="vc-badge">Engagement &amp; Partnerships</span>
           <h3 style="margin:12px 0 4px;">Serhii Ivanchenko</h3>
-          <div style="font-size:0.88rem; color:var(--vc-text-muted); margin-bottom:8px;">Іванченко Сергій Тарасович &middot; Co-Founder &amp; Engagement Lead</div>
-          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0 0 12px;">
+          <div style="font-size:0.88rem; color:var(--vc-text-muted); margin-bottom:8px;">
+            <span data-lang="uk">Іванченко Сергій Тарасович &middot; Co-Founder &amp; Engagement Lead</span>
+            <span data-lang="en">Co-Founder &amp; Engagement Lead</span>
+          </div>
+          <p data-lang="uk" style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0 0 12px;">
             Комерційна модель, NDA, партнерства в ЄС та координація первинних discovery-сесій. Учасник стенду <strong>Hall 4 · 4-518b</strong> на <em>embedded world 2027</em>.
+          </p>
+          <p data-lang="en" style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0 0 12px;">
+            Commercial models, mutual NDAs, EU partnerships, and discovery coordination. On-site at <strong>Hall 4 · Booth 4-518b</strong> during <em>embedded world 2027</em>.
           </p>
           <div class="vc-mono" style="font-size:0.8rem; color:var(--vc-cyan);">s.ivanchenko@voltcore-embedded.io</div>
         </div>
@@ -636,9 +804,15 @@
         <div class="vc-card">
           <span class="vc-badge vc-badge-amber">System Architecture &amp; FuSa</span>
           <h3 style="margin:12px 0 4px;">Dmytro Bondarenko</h3>
-          <div style="font-size:0.88rem; color:var(--vc-text-muted); margin-bottom:8px;">Дмитро Бондаренко &middot; Principal System Architect</div>
-          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0 0 12px;">
+          <div style="font-size:0.88rem; color:var(--vc-text-muted); margin-bottom:8px;">
+            <span data-lang="uk">Дмитро Бондаренко &middot; Principal System Architect</span>
+            <span data-lang="en">Principal System Architect &amp; FuSa Lead</span>
+          </div>
+          <p data-lang="uk" style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0 0 12px;">
             11+ років у силовій електроніці та безпеково-критичних системах (ISO 13849, IEC 61508). Веде технічне discovery, HARA та архітектуру системи.
+          </p>
+          <p data-lang="en" style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0 0 12px;">
+            11+ years in power electronics and safety-critical systems (ISO 13849, IEC 61508). Leads technical discovery, HARA, and Architecture Description.
           </p>
           <div class="vc-mono" style="font-size:0.8rem; color:var(--vc-amber);">d.bondarenko@voltcore-embedded.io</div>
         </div>
@@ -646,9 +820,15 @@
         <div class="vc-card">
           <span class="vc-badge vc-badge-emerald">Delivery &amp; Quality Governance</span>
           <h3 style="margin:12px 0 4px;">Olena Kovalchuk, PMP</h3>
-          <div style="font-size:0.88rem; color:var(--vc-text-muted); margin-bottom:8px;">Олена Ковальчук &middot; Delivery Manager</div>
-          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0 0 12px;">
+          <div style="font-size:0.88rem; color:var(--vc-text-muted); margin-bottom:8px;">
+            <span data-lang="uk">Олена Ковальчук &middot; Delivery Manager</span>
+            <span data-lang="en">Delivery Manager, PMP</span>
+          </div>
+          <p data-lang="uk" style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0 0 12px;">
             Керування фазами та Gates, прозора звітність у Jira, контроль ланцюжка постачання компонентів через хаб у Вроцлаві та графіка релізів.
+          </p>
+          <p data-lang="en" style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0 0 12px;">
+            Stage-gate governance, transparent Jira execution, BOM &amp; EMS procurement via our Wrocław hub, and sprint capacity planning.
           </p>
           <div class="vc-mono" style="font-size:0.8rem; color:var(--vc-emerald);">o.kovalchuk@voltcore-embedded.io</div>
         </div>
@@ -664,14 +844,16 @@
             <span data-lang="uk">Заплануймо 30-хвилинний технічний розбір вашої задачі</span>
             <span data-lang="en">Book a 30-Minute Technical Architecture Call</span>
           </h2>
-          <p style="color:var(--vc-text-secondary); margin:0 0 20px;">
-            <span data-lang="uk">Підписуємо взаємний NDA до обміну схемами чи специфікаціями. Відповідаємо з інженерною оцінкою застосовності протягом <strong>1 робочого дня (SLA &lt; 24 год)</strong>.</span>
-            <span data-lang="en">Mutual NDA signed prior to sharing schematics or RFI specs. Direct engineering response within <strong>1 business day (SLA &lt; 24h)</strong>.</span>
+          <p data-lang="uk" style="color:var(--vc-text-secondary); margin:0 0 20px;">
+            Підписуємо взаємний NDA до обміну схемами чи специфікаціями. Відповідаємо з інженерною оцінкою застосовності протягом <strong>1 робочого дня (SLA &lt; 24 год)</strong>.
+          </p>
+          <p data-lang="en" style="color:var(--vc-text-secondary); margin:0 0 20px;">
+            Mutual NDA signed prior to sharing schematics or RFI specs. Direct engineering response within <strong>1 business day (SLA &lt; 24h)</strong>.
           </p>
 
           <div class="vc-card" style="margin-bottom:16px;">
             <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan); margin-bottom:8px;">DIRECT CORPORATE CONTACTS</div>
-            <div style="font-size:0.93rem; line-height:1.85;">
+            <div class="contact-list">
               <div><strong>Email (CRM Intake):</strong> <a href="mailto:contact@voltcore-embedded.io">contact@voltcore-embedded.io</a></div>
               <div><strong>Engagement Lead:</strong> <a href="mailto:s.ivanchenko@voltcore-embedded.io">s.ivanchenko@voltcore-embedded.io</a></div>
               <div><strong>Kyiv R&amp;D Lab:</strong> <span class="vc-mono">+380 44 390 47 21</span> &middot; Politekhnichna St. 14B, Kyiv, 03056, UA</div>
@@ -682,11 +864,13 @@
           </div>
 
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a class="vc-btn vc-btn-outline" href="../04-poster-and-cards/serhii-ivanchenko.vcf" download>
-              <span>&darr; Завантажити vCard (.vcf)</span>
+            <a class="vc-btn vc-btn-outline" href="../01-company/index.html">
+              <span data-lang="uk">&larr; Паспорт компанії (Етап 1)</span>
+              <span data-lang="en">&larr; Company Profile (Stage 1)</span>
             </a>
-            <a class="vc-btn vc-btn-outline" href="../03-presentation/index.html">
-              <span>Презентація компанії &rarr;</span>
+            <a class="vc-btn vc-btn-outline" href="../index.html">
+              <span data-lang="uk">Головне досьє атестації &rarr;</span>
+              <span data-lang="en">Assessment Hub &rarr;</span>
             </a>
           </div>
         </div>
@@ -696,15 +880,24 @@
           <h3 style="margin:0 0 14px;">Technical Discovery Request (CRM Intake)</h3>
           <form id="leadForm" onsubmit="handleLeadSubmit(event)">
             <div class="form-field">
-              <label for="leadName">Ім’я та роль / Name &amp; Title *</label>
+              <label for="leadName">
+                <span data-lang="uk">Ім’я та посада *</span>
+                <span data-lang="en">Full Name &amp; Role *</span>
+              </label>
               <input type="text" id="leadName" required placeholder="e.g. Dr. Markus Weber, Head of Mechatronics">
             </div>
             <div class="form-field">
-              <label for="leadEmail">Робочий Email / Corporate Email *</label>
+              <label for="leadEmail">
+                <span data-lang="uk">Робочий Email *</span>
+                <span data-lang="en">Corporate Email *</span>
+              </label>
               <input type="email" id="leadEmail" required placeholder="m.weber@company.de">
             </div>
             <div class="form-field">
-              <label for="leadTopic">Напрям задачі / Engineering Scope</label>
+              <label for="leadTopic">
+                <span data-lang="uk">Напрям інженерної задачі</span>
+                <span data-lang="en">Engineering Scope</span>
+              </label>
               <select id="leadTopic">
                 <option value="48V-800V Smart BMS (Custom / Cold-Chain)">48V–800V Smart BMS (Custom / Cold-Chain)</option>
                 <option value="Functional Safety (ISO 13849 PL d / IEC 61508)">Functional Safety (ISO 13849 PL d / IEC 61508)</option>
@@ -713,11 +906,15 @@
               </select>
             </div>
             <div class="form-field">
-              <label for="leadMsg">Короткий опис обмежень (напруга, температура, строки) / Key Constraints *</label>
+              <label for="leadMsg">
+                <span data-lang="uk">Ключові обмеження (напруга, температура, строки) *</span>
+                <span data-lang="en">Key Technical Constraints (voltage, temp, timeline) *</span>
+              </label>
               <textarea id="leadMsg" rows="3" required placeholder="e.g. 48V LiFePO4 pack for cold-storage AGV (-25°C), isolated CAN FD, target PoC in Q2 2027..."></textarea>
             </div>
-            <button type="submit" class="vc-btn vc-btn-primary" style="width:100%; justify-content:center;">
-              Надіслати запит у VoltCore CRM &rarr;
+            <button type="submit" class="vc-btn vc-btn-primary" style="width:100%;">
+              <span data-lang="uk">Надіслати запит у VoltCore CRM &rarr;</span>
+              <span data-lang="en">Submit Discovery Request to CRM &rarr;</span>
             </button>
           </form>
 
@@ -744,6 +941,7 @@
 
     function handleLeadSubmit(e) {
       e.preventDefault();
+      var isEn = document.body.classList.contains('lang-en');
       var name = document.getElementById('leadName').value.trim();
       var email = document.getElementById('leadEmail').value.trim();
       var topic = document.getElementById('leadTopic').value;
@@ -752,13 +950,19 @@
 
       var box = document.getElementById('crmConfirm');
       box.style.display = 'block';
-      box.innerHTML =
-        '<strong>Заявку зареєстровано у CRM: <code>' + ticketId + '</code></strong><br>' +
-        'Відповідальний: <strong>Serhii Ivanchenko</strong> (<code>s.ivanchenko@voltcore-embedded.io</code>, SLA &lt; 24h).<br>' +
-        '<div style="margin-top:8px;"><a class="vc-mono" href="mailto:contact@voltcore-embedded.io?subject=' +
-        encodeURIComponent('[' + ticketId + '] ' + topic + ' — ' + name) +
-        '&body=' + encodeURIComponent('From: ' + name + ' (' + email + ')\nScope: ' + topic + '\n\n' + msg) +
-        '">Дублювати прямим листом у поштовому клієнті &rarr;</a></div>';
+      box.innerHTML = isEn
+        ? '<strong>Discovery ticket logged in CRM: <code>' + ticketId + '</code></strong><br>' +
+          'Assigned owner: <strong>Serhii Ivanchenko</strong> (<code>s.ivanchenko@voltcore-embedded.io</code>, SLA &lt; 24h).<br>' +
+          '<div style="margin-top:8px;"><a class="vc-mono" href="mailto:contact@voltcore-embedded.io?subject=' +
+          encodeURIComponent('[' + ticketId + '] ' + topic + ' — ' + name) +
+          '&body=' + encodeURIComponent('From: ' + name + ' (' + email + ')\nScope: ' + topic + '\n\n' + msg) +
+          '">Open pre-filled email in mail client &rarr;</a></div>'
+        : '<strong>Заявку зареєстровано у CRM: <code>' + ticketId + '</code></strong><br>' +
+          'Відповідальний: <strong>Serhii Ivanchenko</strong> (<code>s.ivanchenko@voltcore-embedded.io</code>, SLA &lt; 24h).<br>' +
+          '<div style="margin-top:8px;"><a class="vc-mono" href="mailto:contact@voltcore-embedded.io?subject=' +
+          encodeURIComponent('[' + ticketId + '] ' + topic + ' — ' + name) +
+          '&body=' + encodeURIComponent('From: ' + name + ' (' + email + ')\nScope: ' + topic + '\n\n' + msg) +
+          '">Дублювати прямим листом у поштовому клієнті &rarr;</a></div>';
     }
   </script>
 </body>

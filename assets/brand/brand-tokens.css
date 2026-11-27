@@ -36,6 +36,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -47,7 +48,13 @@ body {
   color: var(--vc-text-primary);
   font-family: var(--vc-font-sans);
   line-height: 1.6;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
 }
 
 a {
@@ -60,10 +67,27 @@ a:hover {
   color: #38BDF8;
 }
 
+code {
+  overflow-wrap: anywhere;
+}
+
+.vc-brand-logo {
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+}
+
 .vc-container {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+@media (max-width: 600px) {
+  .vc-container {
+    padding: 0 16px;
+  }
 }
 
 .vc-mono {
@@ -84,6 +108,7 @@ a:hover {
   background: var(--vc-cyan-glow);
   color: var(--vc-cyan);
   border: 1px solid var(--vc-border-accent);
+  max-width: 100%;
 }
 
 .vc-badge-amber {
@@ -104,6 +129,8 @@ a:hover {
   border-radius: var(--vc-radius-md);
   padding: 24px;
   box-shadow: var(--vc-shadow);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .vc-card-accent {
@@ -128,15 +155,24 @@ a:hover {
   gap: 16px;
 }
 
+.vc-grid-2 > *,
+.vc-grid-3 > *,
+.vc-grid-4 > * {
+  min-width: 0;
+}
+
 @media (max-width: 920px) {
   .vc-grid-2,
   .vc-grid-3,
   .vc-grid-4 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .vc-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--vc-border);
   border-radius: var(--vc-radius-md);
@@ -170,9 +206,18 @@ a:hover {
   border-bottom: none;
 }
 
+@media (max-width: 600px) {
+  .vc-table th,
+  .vc-table td {
+    padding: 10px 11px;
+    font-size: 0.84rem;
+  }
+}
+
 .vc-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 10px 18px;
   border-radius: var(--vc-radius-sm);
@@ -181,6 +226,7 @@ a:hover {
   cursor: pointer;
   border: 1px solid transparent;
   transition: all 0.16s ease;
+  max-width: 100%;
 }
 
 .vc-btn-primary {

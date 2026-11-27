@@ -143,8 +143,17 @@
       gap: 12px;
     }
     @media (max-width: 960px) {
+      .doc-header {
+        position: static;
+      }
       .kpi-strip, .chain-flow {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-box {
+        padding: 20px;
+      }
+      .hero-title {
+        font-size: 1.65rem;
       }
     }
   </style>
@@ -153,7 +162,7 @@
 
   <header class="doc-header">
     <div class="vc-container doc-header-inner">
-      <a href="../index.html"><img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded Logo" height="42"></a>
+      <a href="../index.html"><img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded Logo" class="vc-brand-logo"></a>
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
         <span class="vc-badge">Етап 01 / 10 · Паспорт компанії</span>
         <span class="vc-badge vc-badge-emerald">Лекції 01, 02, 07, 08</span>
