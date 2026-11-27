@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Операційна логістика · Відрядження до Нюрнберга (2027) — VoltCore Embedded</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
+  <style>
+    .doc-header {
+      border-bottom: 1px solid var(--vc-border);
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .doc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      margin: 28px 0;
+      padding: 30px;
+      border-radius: var(--vc-radius-lg);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.13) 0%, rgba(15, 23, 42, 0.96) 56%, rgba(16, 185, 129, 0.09) 100%);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .hero-title {
+      font-size: 2.05rem;
+      line-height: 1.2;
+      margin: 12px 0 8px;
+      font-weight: 800;
+    }
+    .hero-sub {
+      color: var(--vc-text-secondary);
+      max-width: 880px;
+      margin: 0;
+      font-size: 1rem;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .kpi-item {
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .kpi-val {
+      font-family: var(--vc-font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--vc-cyan);
+    }
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: var(--vc-text-muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    .section-block {
+      margin: 38px 0;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.32rem;
+      margin: 0 0 16px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-family: var(--vc-font-mono);
+      font-size: 0.85rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--vc-cyan-glow);
+      color: var(--vc-cyan);
+      border: 1px solid var(--vc-border-accent);
+    }
+    /* Slack / Teams Chat Simulator */
+    .chat-shell {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .chat-nav {
+      display: grid;
+      gap: 10px;
+    }
+    .chat-tab {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 13px 15px;
+      color: var(--vc-text-primary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .chat-tab:hover {
+      border-color: var(--vc-border-accent);
+    }
+    .chat-tab.active {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: var(--vc-cyan);
+    }
+    .chat-tab-date {
+      font-family: var(--vc-font-mono);
+      font-size: 0.75rem;
+      color: var(--vc-cyan);
+      margin-bottom: 4px;
+    }
+    .chat-tab-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+    .chat-tab-sub {
+      font-size: 0.8rem;
+      color: var(--vc-text-muted);
+      margin-top: 3px;
+    }
+    .chat-window {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.94) 0%, rgba(11, 17, 32, 0.97) 100%);
+      border: 1px solid var(--vc-border-accent);
+      border-radius: var(--vc-radius-md);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .chat-topbar {
+      padding: 13px 20px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--vc-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chat-channel {
+      font-family: var(--vc-font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--vc-text-primary);
+    }
+    .chat-messages {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+    .chat-msg {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      min-width: 0;
+    }
+    .chat-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--vc-font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex: 0 0 auto;
+    }
+    .av-si { background: var(--vc-cyan-glow); color: var(--vc-cyan); border: 1px solid var(--vc-border-accent); }
+    .av-ms { background: var(--vc-emerald-glow); color: var(--vc-emerald); border: 1px solid rgba(16, 185, 129, 0.45); }
+    .av-db { background: var(--vc-amber-glow); color: var(--vc-amber); border: 1px solid rgba(245, 158, 11, 0.45); }
+    .chat-bubble {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: rgba(30, 41, 59, 0.52);
+      border: 1px solid var(--vc-border);
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+    .chat-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .chat-author {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--vc-text-primary);
+    }
+    .chat-role {
+      font-size: 0.78rem;
+      color: var(--vc-text-muted);
+    }
+    .chat-time {
+      font-family: var(--vc-font-mono);
+      font-size: 0.74rem;
+      color: var(--vc-text-muted);
+    }
+    .chat-text {
+      font-size: 0.91rem;
+      color: var(--vc-text-secondary);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    .chat-text ul {
+      margin: 6px 0 4px;
+      padding-left: 18px;
+    }
+    .chat-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--vc-border);
+      font-family: var(--vc-font-mono);
+      font-size: 0.76rem;
+      color: var(--vc-cyan);
+    }
+    .num-right {
+      text-align: right !important;
+      font-family: var(--vc-font-mono);
+      white-space: nowrap;
+    }
+    .footer-note {
+      margin: 44px 0 36px;
+      padding: 20px 24px;
+      border-top: 1px solid var(--vc-border);
+      color: var(--vc-text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 920px) {
+      .doc-header { position: static; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chat-shell { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero-box { padding: 20px; }
+      .hero-title { font-size: 1.58rem; }
+      .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+      .chat-messages { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="vc-container doc-header-inner">
+      <a href="../index.html" style="display:flex; align-items:center; gap:12px;">
+        <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
+      </a>
+      <div class="header-actions">
+        <a class="vc-btn vc-btn-outline" href="../index.html">&larr; На головний портал</a>
+        <a class="vc-btn vc-btn-outline" href="../05-conference-2027/index.html">Виставка embedded world</a>
+        <a class="vc-btn vc-btn-primary" href="itinerary-and-vouchers.html">Маршрутний лист і ваучер (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-container">
+    <section class="hero-box">
+      <span class="vc-badge vc-badge-emerald">Операційна логістика · Ділове відрядження до Нюрнберга</span>
+      <h1 class="hero-title">Організація поїздки на виставку embedded world 2027</h1>
+      <p class="hero-sub">
+        Повна координація відрядження делегації <strong>VoltCore Embedded</strong> (Сергій Іванченко та Дмитро Бондаренко) до Німеччини на виставку <strong>embedded world 2027</strong>: робоче листування з координаторкою ділових поїздок <strong>Марією Савченко</strong>, залізничні та авіаквитки, оформлення спецбагажу під стендовий постер і демонстраційне обладнання, готель поблизу лінії метро <code>U1</code>, фінансовий звіт і підсумки поїздки.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="kpi-val">14–20.03.2027</div>
+          <div class="kpi-lbl">Повний цикл поїздки (4 ночі у Нюрнберзі: 15–19.03)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">2 фахівці</div>
+          <div class="kpi-lbl">Сергій Іванченко (керівник партнерств) та Дмитро Бондаренко (архітектор)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-emerald);">€3 320 · Сплачено</div>
+          <div class="kpi-lbl">Проїзд (€1 180), готель (€1 440) та добові з транспортом (€700)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-amber);">Спецбагаж IATA</div>
+          <div class="kpi-lbl">Тубус із постером 90 см + кейс Pelican 1510 (9,4 кг, без Li-ion батарей)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: CORPORATE CHAT WITH TRAVEL COORDINATOR -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">01</span> Робочий діалог із тревел-координаторкою (канал #ops-travel-ew2027)</h2>
+      <div class="chat-shell">
+        <div class="chat-nav" role="tablist" aria-label="Етапи координації поїздки">
+          <button type="button" class="chat-tab active" data-thread="0">
+            <div class="chat-tab-date">18.01.2027 · Запит на поїздку</div>
+            <div class="chat-tab-title">Подача заявки та вимоги до спецбагажу</div>
+            <div class="chat-tab-sub">Узгодження дат монтажу (15.03) і перевезення тубуса з демо-кейсом</div>
+          </button>
+
+          <button type="button" class="chat-tab" data-thread="1">
+            <div class="chat-tab-date">22.01.2027 · Варіанти логістики</div>
+            <div class="chat-tab-title">Підбір рейсів LOT і готелю біля лінії U1</div>
+            <div class="chat-tab-sub">Ночівлі в Novotel біля станції Messe, стикування поїзда УЗ та літака</div>
+          </button>
+
+          <button type="button" class="chat-tab" data-thread="2">
+            <div class="chat-tab-date">02.02.2027 · Документи готові</div>
+            <div class="chat-tab-title">Квитки, готельний ваучер та допуск IATA</div>
+            <div class="chat-tab-sub">Оплата кошторису (€3 320), підтвердження спецбагажу і добових</div>
+          </button>
+
+          <button type="button" class="chat-tab" data-thread="3">
+            <div class="chat-tab-date">22.03.2027 · Після повернення</div>
+            <div class="chat-tab-title">Звіт про відрядження та передача лідів</div>
+            <div class="chat-tab-sub">Фінансове закриття чеків і запуск переговорів із NordLift Robotics</div>
+          </button>
+        </div>
+
+        <div class="chat-window">
+          <div class="chat-topbar">
+            <span class="chat-channel" id="chatChannelTitle">#ops-travel-ew2027</span>
+            <span class="vc-badge vc-badge-emerald" id="chatBadge">Погоджено</span>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: COMPLETE ITINERARY -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">02</span> Повний маршрутний лист відрядження (14–20 березня 2027)</h2>
+      <div class="vc-table-wrap">
+        <table class="vc-table">
+          <thead>
+            <tr>
+              <th>Дата і час</th>
+              <th>Логістичний відрізок / Подія</th>
+              <th>Деталі транспорту та локації</th>
+              <th>Відповідальний / Бронювання</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="vc-mono"><strong>14.03 (Нд)</strong><br>19:13 &rarr; 08:40 (+1)</td>
+              <td><strong>Поїзд Київ — Варшава</strong></td>
+              <td>Поїзд Укрзалізниці № 67 (Київ-Пасажирський &rarr; Варшава-Центральна), 2 місця у спальному вагоні. Ранковий трансфер на таксі до аеропорту Шопена (WAW).</td>
+              <td class="vc-mono">UZ-749201-KW</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>15.03 (Пн)</strong><br>11:15 &rarr; 13:00</td>
+              <td><strong>Переліт Варшава — Нюрнберг</strong></td>
+              <td>Прямий рейс <strong>LOT Polish Airlines LO 405</strong> (WAW &rarr; NUE). Зареєстрований багаж: тубус 90 см із Roll-up постером + захисний кейс Pelican 1510 (9,4 кг).</td>
+              <td class="vc-mono">PNR: VCEW27</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>15.03 (Пн)</strong><br>13:45 &rarr; 18:00</td>
+              <td><strong>Заселення та монтаж стенда</strong></td>
+              <td>Метро з аеропорту (лінія U2 до Hauptbahnhof &rarr; U1 до станції <em>Messe</em>). Заселення в <strong>Novotel Nürnberg am Messezentrum</strong>. Монтаж стенда № 4-518b у павільйоні № 4 та перевірка демо-плати <code>VC-BMS48</code>.</td>
+              <td class="vc-mono">ACCOR-884129-NM</td>
+            </tr>
+            <tr style="background:rgba(6, 182, 212, 0.08);">
+              <td class="vc-mono"><strong>16–18.03 (Вт–Чт)</strong><br>09:00 &rarr; 18:00</td>
+              <td><strong>Три дні виставки embedded world</strong></td>
+              <td>Піша доступність 8 хв (550 м) до павільйону № 4. Робота на стенді № 4-518b, 8 зустрічей за планом; ключові переговори з <strong>Dr. Markus Weber (NordLift Robotics GmbH)</strong> — 17.03 о 11:30.</td>
+              <td class="vc-mono">Hall 4 · 4-518b</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>19.03 (Пт)</strong><br>13:45 &rarr; 15:25</td>
+              <td><strong>Зворотний переліт у Варшаву</strong></td>
+              <td>Виселення з готелю о 09:30, поїздка в аеропорт NUE (лінії U1 &rarr; U2 за єдиним проїзним VGN). Прямий рейс <strong>LOT LO 406</strong> (NUE &rarr; WAW) зі спецбагажем.</td>
+              <td class="vc-mono">PNR: VCEW27</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>19.03 (Пт)</strong><br>17:45 &rarr; 09:20 (+1)</td>
+              <td><strong>Поїзд Варшава — Київ</strong></td>
+              <td>Поїзд Укрзалізниці № 68 (Варшава-Центральна &rarr; Київ-Пасажирський). Прибуття до Києва вранці 20.03, повернення демо-кейса до лабораторії.</td>
+              <td class="vc-mono">UZ-749208-WK</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: VOUCHERS & SPECIAL BAGGAGE -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">03</span> Квитки, ваучер готелю та контроль авіабезпеки вантажу</h2>
+      <div class="vc-grid-2">
+        <div class="vc-card vc-card-accent">
+          <span class="vc-badge">Готельний ваучер · Сплачено</span>
+          <h3 style="margin:10px 0 6px;">Novotel Nürnberg am Messezentrum (4*)</h3>
+          <p style="font-size:0.9rem; color:var(--vc-text-secondary); margin:0 0 10px;">
+            <strong>Адреса:</strong> Münchener Straße 340, 90471 Nürnberg, Germany<br>
+            <strong>Період:</strong> 15.03.2027 (заїзд 14:00) — 19.03.2027 (виїзд 11:00), 4 ночі<br>
+            <strong>Бронювання:</strong> 2 одномісні номери Standard зі сніданком (<code>ACCOR-884129-NM</code>)<br>
+            <strong>Зручність для виставки:</strong> 550 м пішки до Виставкового центру або 1 зупинка по лінії метро <code>U1 (Messe)</code>.
+          </p>
+          <span class="vc-mono" style="font-size:0.82rem; color:var(--vc-amber);">Вартість: €180 / ніч &times; 4 ночі &times; 2 номери = €1 440</span>
+        </div>
+
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-emerald">Авіабезпека IATA · Без літію</span>
+          <h3 style="margin:10px 0 6px;">Спецбагаж: тубус 90 см + кейс Pelican 1510</h3>
+          <p style="font-size:0.9rem; color:var(--vc-text-secondary); margin:0 0 10px;">
+            1. <strong>Тубус 90 см (2,8 кг):</strong> оформлений на рейсах LOT як негабаритний виставковий багаж (<em>Bulky Luggage</em>) для перевезення постера 850×2000 мм.<br>
+            2. <strong>Захисний кейс Pelican 1510 (9,4 кг):</strong> містить плату <code>VC-BMS48</code>, шлюз <code>VC-Edge</code> і <strong>електронний емулятор комірок із живленням від мережі 230 В</strong>. Жодних літієвих батарей у вантажі немає — безперешкодне проходження контролю безпеки (IATA).
+          </p>
+          <a class="vc-btn vc-btn-outline" href="itinerary-and-vouchers.html">Переглянути друкований ваучер і декларацію &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: TRAVEL BUDGET & RECONCILIATION -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">04</span> Фінансовий звіт відрядження та звірка із загальним кошторисом виставки</h2>
+      <div class="vc-table-wrap">
+        <table class="vc-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Стаття витрат поїздки до Нюрнберга</th>
+              <th>Деталізація розрахунку</th>
+              <th class="num-right">План (EUR)</th>
+              <th class="num-right">Факт (EUR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="vc-mono">1</td>
+              <td><strong>Залізничні та авіаквитки + спецбагаж</strong></td>
+              <td>Поїзд УЗ Київ &harr; Варшава (€280) + авіа LOT WAW &harr; NUE зі спецбагажем (€820) + міські трансфери (€80)</td>
+              <td class="num-right">€1 180</td>
+              <td class="num-right">€1 165</td>
+            </tr>
+            <tr>
+              <td class="vc-mono">2</td>
+              <td><strong>Проживання у Нюрнберзі (4 ночі)</strong></td>
+              <td>Novotel Nürnberg am Messezentrum, 2 номери Standard зі сніданком (15–19.03.2027)</td>
+              <td class="num-right">€1 440</td>
+              <td class="num-right">€1 440</td>
+            </tr>
+            <tr>
+              <td class="vc-mono">3</td>
+              <td><strong>Добові витрати (Per Diem), транспорт VGN і зустрічі</strong></td>
+              <td>Добові норми Німеччини (2 особи &times; 5 днів &times; €60 = €600) + 2 проїзні квитки VGN зона A (€52) + ділові кави з клієнтами (€42)</td>
+              <td class="num-right">€700</td>
+              <td class="num-right">€694</td>
+            </tr>
+            <tr style="background:rgba(6, 182, 212, 0.08); font-weight:700;">
+              <td class="vc-mono">—</td>
+              <td>РАЗОМ ТРЕВЕЛ-ВИТРАТИ ВІДРЯДЖЕННЯ</td>
+              <td>Економія €21 завдяки ранньому бронюванню квитків LOT</td>
+              <td class="num-right" style="color:var(--vc-cyan);">€3 320</td>
+              <td class="num-right" style="color:var(--vc-emerald);">€3 299</td>
+            </tr>
+            <tr>
+              <td class="vc-mono">+</td>
+              <td><strong>Стенд та поліграфія (сплачено заздалегідь)</strong></td>
+              <td>Оренда стенда 6 м² (€5 400) + електрика, LAN, медіа-пакет (€790) + друк постера і 500 візиток (€340)</td>
+              <td class="num-right">€6 530</td>
+              <td class="num-right">€6 530</td>
+            </tr>
+            <tr style="background:rgba(245, 158, 11, 0.11); font-weight:700;">
+              <td class="vc-mono">Σ</td>
+              <td>ПОВНИЙ БЮДЖЕТ УЧАСТІ В EMBEDDED WORLD 2027</td>
+              <td>Звірено з операційним бюджетом компанії на 2027 рік (ліміт €10 000)</td>
+              <td class="num-right" style="color:var(--vc-amber);">€9 850</td>
+              <td class="num-right" style="color:var(--vc-emerald);">€9 829</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 05: POST-EXPO REPORT -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">05</span> Підсумковий звіт після виставки (Post-Expo Report)</h2>
+      <div class="vc-grid-3">
+        <div class="vc-card">
+          <span class="vc-badge">Воронка переговорів</span>
+          <h3 style="margin:10px 0 6px;">19 контактів &rarr; 3 кваліфіковані запити</h3>
+          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0;">
+            За 3 дні на стенді № 4-518b проведено 8 запланованих переговорів і 11 живих демонстрацій плати <code>VC-BMS48</code>. Зібрано 14 електронних контактів через QR-код; 3 компанії перейшли у стадію технічного опрацювання.
+          </p>
+        </div>
+
+        <div class="vc-card vc-card-accent">
+          <span class="vc-badge vc-badge-emerald">Головний бізнес-результат</span>
+          <h3 style="margin:10px 0 6px;">Проєкт із NordLift Robotics GmbH</h3>
+          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0;">
+            Під час зустрічі 17.03 керівник мехатроніки <strong>Dr. Markus Weber</strong> підтвердив критичну проблему відмов батарей у морозильних складах (-25 °C). Погоджено підписання взаємного NDA та проведення розширеного технічного дзвінка з нашими інженерами безпеки.
+          </p>
+        </div>
+
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-amber">Стан обладнання та бюджету</span>
+          <h3 style="margin:10px 0 6px;">Зразки повернуто, бюджет дотримано</h3>
+          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0;">
+            Кейс <code>Pelican 1510</code> і стендовий тубус повернулися до Києва без пошкоджень і затримок на митниці. Фактичні витрати поїздки склали <strong>€9 829</strong> (на €21 нижче за затверджений бюджет у €9 850).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>VoltCore Embedded · Операційна логістика поїздки до Нюрнберга (embedded world 2027)</span>
+      <span class="vc-mono"><a href="../index.html">&larr; На головний портал</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var threads = [
+        {
+          channel: '#ops-travel-ew2027 · Заявка на відрядження',
+          badge: 'Прийнято в роботу',
+          messages: [
+            {
+              avClass: 'av-si',
+              initials: 'СІ',
+              author: 'Сергій Іванченко',
+              role: 'Co-Founder & Engagement Lead',
+              time: '18.01.2027 · 09:45',
+              text: 'Маріє, привіт! Організатори з NürnbergMesse підтвердили наш стенд № 4-518b у павільйоні № 4, рахунок на €6 190 вже сплачено. Потрібно оформити відрядження для нас із Дмитром на <strong>embedded world 2027</strong> у Нюрнберзі.<br>Ключова умова по датах: монтаж стенда — у понеділок <strong>15 березня з 08:00 до 18:00</strong>, сама виставка — <strong>16–18 березня</strong>. Відповідно, нам потрібно прилетіти в Нюрнберг 15.03 не пізніше обіду, а вилітати назад у п’ятницю 19.03.'
+            },
+            {
+              avClass: 'av-db',
+              initials: 'ДБ',
+              author: 'Дмитро Бондаренко',
+              role: 'Principal System Architect & FuSa Lead',
+              time: '18.01.2027 · 10:02',
+              text: 'Важливе доповнення по багажу: веземо із собою два виставкових місця:<ol style="margin:6px 0 4px; padding-left:18px;"><li>Жорсткий тубус 90 см (вага ~2,8 кг) зі стендовим постером Roll-up 850×2000 мм.</li><li>Захисний кейс <strong>Pelican 1510</strong> (9,4 кг) із дослідною платою <code>VC-BMS48</code>, шлюзом <code>VC-Edge</code> та пасивним емулятором комірок.</li></ol>Наголошую для авіаперевізника: <strong>літієвих батарей у кейсі немає</strong>, стенд живиться від розетки 230 В на виставці.'
+            },
+            {
+              avClass: 'av-ms',
+              initials: 'МС',
+              author: 'Марія Савченко',
+              role: 'Operations, Finance & Travel Coordinator',
+              time: '18.01.2027 · 10:18',
+              text: 'Прийняла в роботу! Бюджетний ліміт на поїздку у нас €3 320 (€1 180 проїзд, €1 440 готель, €700 добові й транспорт). Підберу нічний поїзд Київ — Варшава на 14.03, прямий ранковий рейс до Нюрнберга із запасом часу під пересадку, готель біля гілки метро <code>U1</code> і оформлю спецбагаж під тубус. Повернуся з варіантами до 22 січня.',
+              file: 'Travel_Request_EW2027_Draft.xlsx'
+            }
+          ]
+        },
+        {
+          channel: '#ops-travel-ew2027 · Погодження маршруту й готелю',
+          badge: 'На узгодженні',
+          messages: [
+            {
+              avClass: 'av-ms',
+              initials: 'МС',
+              author: 'Марія Савченко',
+              role: 'Operations, Finance & Travel Coordinator',
+              time: '22.01.2027 · 14:10',
+              text: 'Колеги, підібрала оптимальний маршрут без ризикових стикувань:<ul><li><strong>Туди (14–15.03):</strong> поїзд УЗ № 67 Київ (19:13) &rarr; Варшава-Центральна (08:40), таксі в аеропорт Шопена (~20 хв) і прямий рейс <strong>LOT LO 405</strong> Варшава (11:15) &rarr; Нюрнберг (13:00). О 14:30 ви вже в готелі, до 18:00 спокійно встигаєте змонтувати стенд № 4-518b.</li><li><strong>Назад (19–20.03):</strong> прямий рейс <strong>LOT LO 406</strong> Нюрнберг (13:45) &rarr; Варшава (15:25), поїзд УЗ № 68 Варшава (17:45) &rarr; Київ (09:20).</li><li><strong>Готель:</strong> <em>Novotel Nürnberg am Messezentrum</em> (4 ночі, 15–19.03, 2 окремі номери зі сніданком) — всього 550 м пішки до павільйону № 4 та 1 зупинка по лінії метро <code>U1 (Messe)</code>.</li></ul>По вартості: залізниця + авіа зі спецбагажем + трансфери виходять у <strong>€1 165</strong> (економія €15 від плану), готель — рівно <strong>€1 440</strong>. Підтверджуєте?'
+            },
+            {
+              avClass: 'av-si',
+              initials: 'СІ',
+              author: 'Сергій Іванченко',
+              role: 'Co-Founder & Engagement Lead',
+              time: '22.01.2027 · 14:28',
+              text: 'Маршрут ідеальний! Особливо те, що готель у пішій доступності від виставки й прямо біля лінії <code>U1</code> — не доведеться щоранку возити важкий ноутбук і зразки через усе місто. Можна бронювати й оплачувати.'
+            },
+            {
+              avClass: 'av-db',
+              initials: 'ДБ',
+              author: 'Дмитро Бондаренко',
+              role: 'Principal System Architect & FuSa Lead',
+              time: '22.01.2027 · 14:35',
+              text: 'Погоджую. Підготував також технічний опис демонстраційного кейса англійською на випадок перевірки на безпеці в аеропорту Варшави та Нюрнберга.',
+              file: 'Pelican1510_IATA_NoLithium_Declaration.pdf'
+            }
+          ]
+        },
+        {
+          channel: '#ops-travel-ew2027 · Бронювання підтверджено',
+          badge: 'Усі документи готові',
+          messages: [
+            {
+              avClass: 'av-ms',
+              initials: 'МС',
+              author: 'Марія Савченко',
+              role: 'Operations, Finance & Travel Coordinator',
+              time: '02.02.2027 · 11:30',
+              text: 'Усе оплачено та підтверджено! Зібрала єдиний PDF-пакет із квитками та ваучером:<ul><li>Залізничні квитки УЗ: <code>UZ-749201-KW</code> та <code>UZ-749208-WK</code>.</li><li>Авіаквитки LOT (бронь <code>VCEW27</code>) + оплачене місце негабаритного спецбагажу під тубус 90 см та місце для кейса <code>Pelican 1510</code>.</li><li>Підтверджений ваучер готелю <em>Novotel Nürnberg am Messezentrum</em> (<code>ACCOR-884129-NM</code>).</li><li>Добові (Per Diem €600 на двох) переказано на корпоративні картки; також додано 2 проїзні квитки <strong>VGN зона A</strong> для метро U1/U2 у Нюрнберзі.</li></ul>Гарної та продуктивної виставки!',
+              file: 'Travel_Pack_TRV-VC-2027-0315.pdf'
+            },
+            {
+              avClass: 'av-si',
+              initials: 'СІ',
+              author: 'Сергій Іванченко',
+              role: 'Co-Founder & Engagement Lead',
+              time: '02.02.2027 · 11:42',
+              text: 'Дякуємо, Маріє! Документи завантажили на телефони й роздрукували копію декларації в кейс.'
+            }
+          ]
+        },
+        {
+          channel: '#ops-travel-ew2027 · Закриття відрядження',
+          badge: 'Звіт закрито',
+          messages: [
+            {
+              avClass: 'av-si',
+              initials: 'СІ',
+              author: 'Сергій Іванченко',
+              role: 'Co-Founder & Engagement Lead',
+              time: '22.03.2027 · 10:15',
+              text: 'Повернулися до Києва, демо-стенд і тубус доїхали без жодних пошкоджень. Виставка пройшла дуже результативно: провели 8 запланованих зустрічей, а <strong>Dr. Markus Weber</strong> з німецького виробника складських роботів <em>NordLift Robotics GmbH</em> зацікавився розробкою морозостійкої BMS на 48 В. Передаю квитанції для авансового звіту.'
+            },
+            {
+              avClass: 'av-ms',
+              initials: 'МС',
+              author: 'Марія Савченко',
+              role: 'Operations, Finance & Travel Coordinator',
+              time: '22.03.2027 · 15:40',
+              text: 'Звіт по відрядженню закрито! Фактичні витрати по всій участі в <em>embedded world 2027</em> (разом зі стендом, поліграфією, поїздкою, готелем і добовими) склали <strong>€9 829</strong> при затвердженому бюджеті €9 850 — залишилися в межах плану з невеликою економією €21.',
+              file: 'Post_Expo_Expense_Report_EW2027.pdf'
+            }
+          ]
+        }
+      ];
+
+      var tabs = document.querySelectorAll('.chat-tab');
+      var container = document.getElementById('chatMessages');
+      var titleEl = document.getElementById('chatChannelTitle');
+      var badgeEl = document.getElementById('chatBadge');
+
+      function renderThread(idx) {
+        var t = threads[idx];
+        titleEl.textContent = t.channel;
+        badgeEl.textContent = t.badge;
+        container.innerHTML = t.messages.map(function (m) {
+          var fileHtml = m.file ? '<div class="chat-file">&#128206; ' + m.file + '</div>' : '';
+          return (
+            '<div class="chat-msg">' +
+              '<div class="chat-avatar ' + m.avClass + '">' + m.initials + '</div>' +
+              '<div class="chat-bubble">' +
+                '<div class="chat-meta">' +
+                  '<div><span class="chat-author">' + m.author + '</span> <span class="chat-role">&middot; ' + m.role + '</span></div>' +
+                  '<span class="chat-time">' + m.time + '</span>' +
+                '</div>' +
+                '<div class="chat-text">' + m.text + '</div>' +
+                fileHtml +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (b) { b.classList.remove('active'); });
+          tab.classList.add('active');
+          renderThread(Number(tab.getAttribute('data-thread')));
+        });
+      });
+
+      renderThread(0);
+    })();
+  </script>
+</body>
+</html>

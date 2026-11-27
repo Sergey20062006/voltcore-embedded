@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Маршрутний лист, ваучер та декларація багажу — VoltCore Embedded (Нюрнберг, 2027)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --bg-soft: #F8FAFC;
+      --cyan: #0891B2;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --amber: #D97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: #0B1120;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    .toolbar {
+      max-width: 880px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar a,
+    .toolbar button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      background: #0F172A;
+      color: #F8FAFC;
+    }
+    .toolbar button.primary {
+      background: #06B6D4;
+      color: #041019;
+      border-color: #06B6D4;
+    }
+    .sheet {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 38px 42px;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+      overflow: hidden;
+    }
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+      flex-wrap: wrap;
+    }
+    .doc-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .doc-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .doc-meta {
+      text-align: right;
+      font-size: 0.84rem;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+    }
+    .box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .box h2 {
+      margin: 0 0 8px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tr-last td { border-bottom: none; }
+    .iata-box {
+      padding: 14px 18px;
+      border-radius: 8px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      font-size: 0.86rem;
+      margin-top: 18px;
+    }
+    .foot {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 680px) {
+      .sheet { padding: 24px 18px; }
+      .doc-meta { text-align: left; }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; padding: 12mm; border-radius: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">&larr; Назад до розділу відрядження</a>
+    <button type="button" class="primary" onclick="window.print()">Друк / Зберегти PDF</button>
+  </div>
+
+  <main class="sheet">
+    <div class="doc-top">
+      <div>
+        <div class="doc-title">VoltCore Embedded · Дорожній пакет відрядження</div>
+        <p class="doc-sub">
+          Місія: участь у виставці <strong>embedded world 2027</strong> (Нюрнберг, Павільйон № 4, стенд № 4-518b)<br>
+          Координаторка: Марія Савченко (<span class="mono">m.savchenko@voltcore-embedded.io</span>)
+        </p>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Номер пакета:</strong> <span class="mono">TRV-VC-2027-0315</span></div>
+        <div><strong>Дати відрядження:</strong> <span class="mono">14.03 – 20.03.2027</span></div>
+        <div><strong>Бюджет поїздки:</strong> <span class="mono">€3 320.00 (Approved)</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h2>Делегація (2 учасники)</h2>
+        <strong>1. Serhii Ivanchenko</strong> (Co-Founder &amp; Engagement Lead)<br>
+        Перепустка експонента: <span class="mono">EW27-EX-4518B-01</span><br><br>
+        <strong>2. Dmytro Bondarenko</strong> (Principal System Architect &amp; FuSa Lead)<br>
+        Перепустка експонента: <span class="mono">EW27-EX-4518B-02</span>
+      </div>
+      <div class="box">
+        <h2>Готельний ваучер (4 ночі · Сплачено)</h2>
+        <strong>Novotel Nürnberg am Messezentrum</strong><br>
+        Адреса: Münchener Straße 340, 90471 Nürnberg, Germany<br>
+        Заїзд / Виїзд: <strong>15.03.2027 (14:00) – 19.03.2027 (11:00)</strong><br>
+        Номери: 2 × Standard Single (зі сніданком) · Бронь: <span class="mono">ACCOR-884129-NM</span><br>
+        До виставки: ~550 м (8 хв пішки) або 1 зупинка метро <strong>U1 (станція Messe)</strong>
+      </div>
+    </div>
+
+    <h2 style="font-size:0.98rem; margin:8px 0 8px;">1. Маршрутний лист (Київ &harr; Варшава &harr; Нюрнберг)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Дата / Час</th>
+            <th>Транспорт / Рейс</th>
+            <th>Маршрут і деталі</th>
+            <th>Бронювання</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">14.03 · 19:13<br>&rarr; 15.03 · 08:40</td>
+            <td>Поїзд УЗ № 67<br>«Київ — Варшава»</td>
+            <td>Київ-Пасажирський &rarr; Варшава-Центральна (2 місця у спальному вагоні). О 09:00 трансфер до аеропорту Шопена (WAW).</td>
+            <td class="mono">UZ-749201-KW</td>
+          </tr>
+          <tr>
+            <td class="mono">15.03 · 11:15<br>&rarr; 13:00</td>
+            <td>LOT Polish Airlines<br>Рейс <strong>LO 405</strong></td>
+            <td>Варшава (WAW) &rarr; Нюрнберг (NUE). Зареєстрований спецбагаж: тубус 90 см (Roll-up) + захисний кейс Pelican 1510 (9,4 кг).</td>
+            <td class="mono">PNR: VCEW27</td>
+          </tr>
+          <tr>
+            <td class="mono">15.03 · 13:45<br>&rarr; 18:00</td>
+            <td>Метро VGN<br>Лінії U2 &rarr; U1</td>
+            <td>Аеропорт NUE (U2 до Hauptbahnhof) &rarr; U1 до станції <em>Messe</em>. Заселення в Novotel, монтаж і запуск демо на стенді № 4-518b.</td>
+            <td class="mono">VGN-7DAY-x2</td>
+          </tr>
+          <tr>
+            <td class="mono">16–18.03<br>09:00–18:00</td>
+            <td>Пішки / Метро U1<br>(Messezentrum)</td>
+            <td>Робота на стенді № 4-518b у павільйоні № 4. Ключова зустріч із Dr. Markus Weber (NordLift Robotics GmbH) — <strong>17.03 о 11:30</strong>.</td>
+            <td class="mono">Hall 4 · 4-518b</td>
+          </tr>
+          <tr>
+            <td class="mono">19.03 · 13:45<br>&rarr; 15:25</td>
+            <td>LOT Polish Airlines<br>Рейс <strong>LO 406</strong></td>
+            <td>Нюрнберг (NUE) &rarr; Варшава (WAW) з поверненням тубуса та демо-кейса у спецбагажі. Трансфер на вокзал Варшава-Центральна.</td>
+            <td class="mono">PNR: VCEW27</td>
+          </tr>
+          <tr class="tr-last">
+            <td class="mono">19.03 · 17:45<br>&rarr; 20.03 · 09:20</td>
+            <td>Поїзд УЗ № 68<br>«Варшава — Київ»</td>
+            <td>Варшава-Центральна &rarr; Київ-Пасажирський. Повернення делегації та передача зразків до київської лабораторії.</td>
+            <td class="mono">UZ-749208-WK</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="iata-box">
+      <strong>Декларація демонстраційного вантажу (відповідність правилам авіабезпеки IATA):</strong><br>
+      Кейс <strong>Pelican 1510</strong> (загальна вага 9,4 кг) містить дослідну друковану плату керування батареєю <code>VC-BMS48</code>, промисловий шлюз <code>VC-Edge</code>, USB-адаптери шини CAN FD та пасивний електронний емулятор батарейних комірок із живленням від мережі 230 В на стенді. <strong>Жодних літієвих (Li-ion / LiFePO4) елементів живлення у багажі немає.</strong> Тубус 90 см (2,8 кг) оформлено як спортивно-виставковий негабарит (<em>Bulky Luggage</em>) на рейсах LOT.
+    </div>
+
+    <div class="foot">
+      <span>VoltCore Embedded Sp. z o.o. / ТОВ «ВольтКор Ембеддед» · Дорожній лист та ваучери відрядження</span>
+      <span class="mono">TRV-VC-2027-0315</span>
+    </div>
+  </main>
+</body>
+</html>
