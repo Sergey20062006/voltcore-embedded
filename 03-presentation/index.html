@@ -3,135 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VoltCore Embedded — Discovery Presentation (embedded world 2027)</title>
+  <title>VoltCore Embedded — Презентація інженерної компанії та R&amp;D-підходу</title>
   <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
   <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
   <style>
     html, body { height: 100%; margin: 0; overflow: hidden; }
     body { display: flex; flex-direction: column; background: #070C18; }
 
-    /* ---------- Chrome (controls) ---------- */
+    /* ---------- Navigation Chrome ---------- */
     .progress { height: 4px; background: #111827; flex: 0 0 4px; }
     .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--vc-cyan), var(--vc-amber)); transition: width .25s ease; }
     #stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
     .controls {
       flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; padding: 8px 16px; background: #0B1120; border-top: 1px solid var(--vc-border);
-      font-size: 0.84rem;
+      gap: 10px; flex-wrap: wrap; padding: 9px 18px; background: #0B1120; border-top: 1px solid var(--vc-border);
+      font-size: 0.85rem;
     }
     .controls .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
     .controls button, .controls a.btn {
-      font-family: var(--vc-font-sans); font-size: 0.82rem; font-weight: 600; color: var(--vc-text-primary);
+      font-family: var(--vc-font-sans); font-size: 0.84rem; font-weight: 600; color: var(--vc-text-primary);
       background: rgba(15,23,42,.9); border: 1px solid var(--vc-border-accent); border-radius: 8px;
-      padding: 6px 12px; cursor: pointer; text-decoration: none;
+      padding: 6px 13px; cursor: pointer; text-decoration: none;
     }
     .controls button:hover, .controls a.btn:hover { background: var(--vc-cyan-glow); color: var(--vc-cyan); }
-    .counter { font-family: var(--vc-font-mono); color: var(--vc-cyan); font-weight: 700; min-width: 64px; text-align: center; }
-    .notes-drawer {
-      flex: 0 0 auto; max-height: 28vh; overflow-y: auto; background: #0F172A; border-top: 2px solid var(--vc-amber);
-      padding: 10px 20px 12px; font-size: 0.92rem; color: var(--vc-text-secondary); display: block;
-    }
-    .notes-drawer.hidden { display: none; }
-    .notes-title { font-family: var(--vc-font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--vc-amber); margin-bottom: 4px; }
-    .notes-body { overflow-wrap: anywhere; }
+    .counter { font-family: var(--vc-font-mono); color: var(--vc-cyan); font-weight: 700; min-width: 68px; text-align: center; }
 
-    /* ---------- Slide canvas 1280x720 ---------- */
+    /* ---------- Fixed 1280x720 Slide Canvas ---------- */
     .slide {
       position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; display: none;
       transform-origin: center center; overflow: hidden;
       background:
-        radial-gradient(circle at 10% 6%, rgba(6,182,212,.13), transparent 34%),
-        radial-gradient(circle at 92% 12%, rgba(245,158,11,.08), transparent 30%),
+        radial-gradient(circle at 10% 6%, rgba(6,182,212,.14), transparent 34%),
+        radial-gradient(circle at 92% 12%, rgba(245,158,11,.09), transparent 30%),
         #0B1120;
       border: 1px solid var(--vc-border); border-radius: 14px; color: var(--vc-text-primary);
-      font-size: 22px; line-height: 1.45;
+      font-size: 20px; line-height: 1.42;
     }
     .slide.active { display: block; }
-    .slide-inner { position: absolute; inset: 0; padding: 40px 64px 70px; display: flex; flex-direction: column; min-width: 0; }
+    .slide-inner { position: absolute; inset: 0; padding: 36px 56px 56px; display: flex; flex-direction: column; min-width: 0; }
     .slide-foot {
-      position: absolute; left: 64px; right: 64px; bottom: 20px; display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--vc-font-mono); font-size: 13px; color: var(--vc-text-muted);
+      position: absolute; left: 56px; right: 56px; bottom: 16px; display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--vc-font-mono); font-size: 13px; color: var(--vc-text-muted); border-top: 1px solid rgba(38,51,77,.55); padding-top: 8px;
     }
-    .slide-foot img { height: 24px; width: auto; display: block; }
-    .eyebrow { font-family: var(--vc-font-mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--vc-cyan); margin: 0 0 8px; }
-    .slide h2 { font-size: 40px; line-height: 1.15; margin: 0 0 22px; font-weight: 800; letter-spacing: -0.01em; }
-    .slide h3 { margin: 0 0 6px; font-size: 22px; }
+    .eyebrow { font-family: var(--vc-font-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--vc-cyan); margin: 0 0 6px; }
+    .slide h2 { font-size: 34px; line-height: 1.15; margin: 0 0 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .slide h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.25; }
     .content { flex: 1 1 auto; min-height: 0; min-width: 0; }
     .muted { color: var(--vc-text-secondary); }
+    .dim { color: var(--vc-text-muted); }
     .accent { color: var(--vc-cyan); }
     .amber { color: var(--vc-amber); }
     .em { color: var(--vc-emerald); }
-    .row { display: grid; gap: 18px; min-width: 0; }
+    .mono { font-family: var(--vc-font-mono); }
+
+    .row { display: grid; gap: 16px; min-width: 0; }
     .row > * { min-width: 0; }
     .c2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .c3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
     .c4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
     .c5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
-    .box { background: rgba(17,24,39,.92); border: 1px solid var(--vc-border); border-radius: 12px; padding: 16px 18px; overflow-wrap: anywhere; }
+
+    .box { background: rgba(17,24,39,.92); border: 1px solid var(--vc-border); border-radius: 12px; padding: 15px 18px; overflow-wrap: anywhere; }
     .box.acc { border-color: var(--vc-border-accent); }
-    .box p { margin: 0; font-size: 18px; color: var(--vc-text-secondary); }
-    .tag { display: inline-block; font-family: var(--vc-font-mono); font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--vc-border-accent); background: var(--vc-cyan-glow); color: var(--vc-cyan); text-transform: uppercase; letter-spacing: .04em; }
+    .box.amber-b { border-color: rgba(245,158,11,.45); }
+    .box.em-b { border-color: rgba(16,185,129,.45); }
+    .box p { margin: 0; font-size: 16.5px; color: var(--vc-text-secondary); line-height: 1.42; }
+    .box ul { margin: 6px 0 0; padding-left: 18px; font-size: 15.5px; color: var(--vc-text-secondary); line-height: 1.42; }
+    .box li { margin-bottom: 4px; }
+
+    .tag { display: inline-block; font-family: var(--vc-font-mono); font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--vc-border-accent); background: var(--vc-cyan-glow); color: var(--vc-cyan); text-transform: uppercase; letter-spacing: .04em; }
     .tag.a { background: var(--vc-amber-glow); color: var(--vc-amber); border-color: rgba(245,158,11,.4); }
     .tag.e { background: var(--vc-emerald-glow); color: var(--vc-emerald); border-color: rgba(16,185,129,.4); }
-    .mono { font-family: var(--vc-font-mono); }
-    .kpi { font-family: var(--vc-font-mono); font-size: 34px; font-weight: 700; color: var(--vc-cyan); line-height: 1.1; }
+    .kpi { font-family: var(--vc-font-mono); font-size: 31px; font-weight: 700; color: var(--vc-cyan); line-height: 1.1; margin-bottom: 6px; }
 
-    /* title slide */
-    .title-slide h1 { font-size: 54px; line-height: 1.1; margin: 22px 0 18px; font-weight: 800; letter-spacing: -0.02em; }
-    .title-slide .vc-brand-logo { height: 54px; }
+    /* Title slide */
+    .title-slide h1 { font-size: 46px; line-height: 1.12; margin: 18px 0 14px; font-weight: 800; letter-spacing: -0.02em; }
+    .title-slide .vc-brand-logo { height: 52px; }
 
-    /* chips */
-    .chips { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 8px; }
-    .chip {
-      text-align: left; font-family: var(--vc-font-sans); font-size: 24px; font-weight: 600; color: var(--vc-text-primary);
-      background: rgba(17,24,39,.92); border: 2px solid var(--vc-border); border-radius: 14px; padding: 22px 24px; cursor: pointer;
-      line-height: 1.3; min-width: 0; overflow-wrap: anywhere;
-    }
-    .chip small { display: block; font-size: 15px; font-weight: 400; color: var(--vc-text-muted); margin-top: 6px; }
-    .chip[aria-pressed="true"] { border-color: var(--vc-cyan); background: var(--vc-cyan-glow); color: #fff; box-shadow: 0 0 0 3px rgba(6,182,212,.18); }
-    .chip[aria-pressed="true"]::before { content: "✓ "; color: var(--vc-cyan); }
+    /* Tables */
+    .slide table { width: 100%; border-collapse: collapse; font-size: 16px; table-layout: fixed; }
+    .slide th, .slide td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--vc-border); vertical-align: top; overflow-wrap: anywhere; line-height: 1.38; }
+    .slide th { font-family: var(--vc-font-mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; background: rgba(30,41,59,.88); color: var(--vc-text-primary); }
 
-    /* table */
-    .slide table { width: 100%; border-collapse: collapse; font-size: 19px; table-layout: fixed; }
-    .slide th, .slide td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--vc-border); vertical-align: top; overflow-wrap: anywhere; }
-    .slide th { font-family: var(--vc-font-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; background: rgba(30,41,59,.85); color: var(--vc-text-primary); }
+    /* Delivery chain cards */
+    .step-card { background: rgba(17,24,39,.92); border: 1px solid var(--vc-border); border-top: 4px solid var(--vc-cyan); border-radius: 12px; padding: 14px; overflow-wrap: anywhere; display: flex; flex-direction: column; justify-content: space-between; }
+    .step-card .mono { font-size: 12.5px; color: var(--vc-cyan); }
+    .step-card h3 { font-size: 18px; margin: 6px 0 6px; }
+    .step-card p { margin: 0; font-size: 15px; color: var(--vc-text-secondary); line-height: 1.38; }
+    .step-out { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(38,51,77,.85); font-family: var(--vc-font-mono); font-size: 12.5px; color: var(--vc-amber); line-height: 1.3; }
 
-    /* chain */
-    .step-card { background: rgba(17,24,39,.92); border: 1px solid var(--vc-border); border-top: 4px solid var(--vc-cyan); border-radius: 12px; padding: 14px 14px 16px; overflow-wrap: anywhere; }
-    .step-card .mono { font-size: 13px; color: var(--vc-cyan); }
-    .step-card h3 { font-size: 20px; margin: 6px 0 6px; }
-    .step-card p { margin: 0; font-size: 16px; color: var(--vc-text-muted); line-height: 1.4; }
-
-    /* slide 6 schematic */
-    .schem { background: #0B1120; border: 1px solid var(--vc-border-accent); border-radius: 14px; padding: 12px; }
+    /* Slide 5 schematic */
+    .schem { background: #0B1120; border: 1px solid var(--vc-border-accent); border-radius: 14px; padding: 10px; }
     .schem svg { width: 100%; height: auto; display: block; }
-    .spec { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px dashed rgba(38,51,77,.9); font-size: 18px; }
+    .spec { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px dashed rgba(38,51,77,.9); font-size: 15.5px; }
     .spec:last-child { border-bottom: 0; }
-    .spec b { font-family: var(--vc-font-mono); font-size: 15px; color: var(--vc-cyan); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+    .spec b { font-family: var(--vc-font-mono); font-size: 14px; color: var(--vc-cyan); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 
-    /* gates */
-    .gate-pill { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 6px; font-family: var(--vc-font-mono); font-size: 13px; background: var(--vc-amber-glow); color: var(--vc-amber); border: 1px solid rgba(245,158,11,.4); }
+    /* Gates */
+    .gate-pill { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 6px; font-family: var(--vc-font-mono); font-size: 12.5px; background: var(--vc-amber-glow); color: var(--vc-amber); border: 1px solid rgba(245,158,11,.4); align-self: flex-start; }
 
-    /* checklist */
-    .check { display: flex; align-items: flex-start; gap: 14px; padding: 11px 16px; margin-bottom: 9px; background: rgba(17,24,39,.92); border: 1px solid var(--vc-border); border-radius: 12px; cursor: pointer; font-size: 21px; min-width: 0; }
-    .check input { width: 22px; height: 22px; margin-top: 4px; accent-color: #06B6D4; flex: 0 0 auto; }
-    .check span { min-width: 0; overflow-wrap: anywhere; }
-    .check.done { border-color: var(--vc-border-accent); background: var(--vc-cyan-glow); }
-    .check small { display: block; font-size: 14px; color: var(--vc-text-muted); }
+    /* RFI list */
+    .rfi-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 16px; }
+    .rfi-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; background: rgba(17,24,39,.92); border: 1px solid var(--vc-border); border-radius: 10px; font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+    .rfi-num { flex: 0 0 26px; height: 26px; border-radius: 6px; background: var(--vc-cyan-glow); border: 1px solid var(--vc-border-accent); color: var(--vc-cyan); font-family: var(--vc-font-mono); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 
-    /* steps list on slide 12 */
-    .next { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed var(--vc-border); min-width: 0; }
+    /* Next steps on slide 12 */
+    .next { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px dashed var(--vc-border); min-width: 0; }
     .next:last-of-type { border-bottom: 0; }
-    .next .n { flex: 0 0 38px; height: 38px; border-radius: 50%; background: var(--vc-cyan); color: #041019; font-weight: 800; display: flex; align-items: center; justify-content: center; font-family: var(--vc-font-mono); }
-    .next div { min-width: 0; overflow-wrap: anywhere; font-size: 19px; }
-    .next small { display: block; color: var(--vc-text-muted); font-size: 15px; }
-    .qrplate { background: #fff; border-radius: 14px; padding: 12px; display: inline-block; }
-    .qrplate img { width: 150px; height: 150px; display: block; }
-    .urlcap { font-family: var(--vc-font-mono); font-size: 13px; color: var(--vc-text-secondary); overflow-wrap: anywhere; }
+    .next .n { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--vc-cyan); color: #041019; font-weight: 800; display: flex; align-items: center; justify-content: center; font-family: var(--vc-font-mono); font-size: 16px; }
+    .next div { min-width: 0; overflow-wrap: anywhere; font-size: 17px; }
+    .next small { display: block; color: var(--vc-text-muted); font-size: 14px; }
+    .qrplate { background: #fff; border-radius: 12px; padding: 10px; display: inline-block; }
+    .qrplate img { width: 144px; height: 144px; display: block; }
+    .urlcap { font-family: var(--vc-font-mono); font-size: 12.5px; color: var(--vc-text-secondary); overflow-wrap: anywhere; line-height: 1.35; }
 
-    aside.notes { display: none; }
-
-    /* Narrow screens: chrome wraps, slide is scaled by JS */
     @media (max-width: 700px) {
       .controls { padding: 6px 8px; }
       .controls .hint { display: none; }
@@ -142,7 +127,7 @@
     @media print {
       html, body { height: auto; overflow: visible; background: #0B1120; }
       body { display: block; }
-      .progress, .controls, .notes-drawer { display: none !important; }
+      .progress, .controls { display: none !important; }
       #stage { position: static; overflow: visible; }
       .slide, .slide.active {
         display: block !important; position: relative; left: 0; top: 0; transform: none !important;
@@ -157,344 +142,442 @@
 
   <div id="stage">
 
-    <!-- 1. Title -->
+    <!-- 1. Титульний слайд -->
     <section class="slide title-slide" data-i="1">
       <div class="slide-inner">
         <div class="content" style="display:flex; flex-direction:column; justify-content:center;">
           <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
-          <h1>Safety-Critical <span class="accent">Smart BMS</span> &amp; Industrial CAN FD R&amp;D</h1>
-          <p class="muted" style="font-size:26px; margin:0 0 26px; max-width:960px;">Cold-proof power electronics and functional-safety firmware for AGV / AMR fleets &mdash; from schematic to certified series.</p>
-          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:30px;">
-            <span class="tag">ISO 13849-1 PL d</span><span class="tag">IEC 61508 SIL 2</span><span class="tag">IEC 62619</span><span class="tag a">embedded world 2027 &middot; Hall 4 &middot; Booth 4-518b</span>
+          <h1>Інженерна R&amp;D-розробка безпеково-критичних <span class="accent">Smart BMS</span> та промислових CAN FD контролерів</h1>
+          <p class="muted" style="font-size:23px; margin:0 0 22px; max-width:980px;">
+            Повний фізичний цикл розробки для виробників автономних складських роботів (AGV/AMR) і промислових накопичувачів енергії: від HARA-аналізу, схемотехніки та RTOS-коду до HIL-стендів і серійного впровадження.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;">
+            <span class="tag">ISO 13849-1 PL d</span>
+            <span class="tag">IEC 61508 SIL 2</span>
+            <span class="tag">IEC 62619</span>
+            <span class="tag">MISRA-C:2012</span>
+            <span class="tag a">embedded world 2027 &middot; Hall 4 &middot; Booth 4-518b</span>
           </div>
-          <div class="mono" style="font-size:20px;"><span class="amber">Serhii Ivanchenko</span> &middot; Co-Founder &amp; Engagement Lead</div>
+          <div class="row c3" style="max-width:980px;">
+            <div class="box" style="padding:12px 16px;">
+              <div class="mono accent" style="font-size:13px;">ПРОФІЛЬ</div>
+              <div style="font-size:16px; font-weight:700;">48V–800V BMS &amp; Power Edge</div>
+            </div>
+            <div class="box" style="padding:12px 16px;">
+              <div class="mono amber" style="font-size:13px;">КОНТАКТНА ОСОБА</div>
+              <div style="font-size:16px; font-weight:700;">Іванченко Сергій Тарасович</div>
+            </div>
+            <div class="box" style="padding:12px 16px;">
+              <div class="mono em" style="font-size:13px;">ІНТЕЛЕКТУАЛЬНА ВЛАСНІСТЬ</div>
+              <div style="font-size:16px; font-weight:700;">100% Foreground IP замовнику</div>
+            </div>
+          </div>
         </div>
-        <div class="slide-foot"><span>16&ndash;18 March 2027 &middot; N&uuml;rnbergMesse</span><span>contact@voltcore-embedded.io</span></div>
+        <div class="slide-foot"><span>VoltCore Embedded &middot; Київ R&amp;D Lab + Вроцлав EU Hub</span><span>Слайд 01 / 12 &middot; contact@voltcore-embedded.io</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Engagement Lead (Сергій Іванченко). Вітаюся англійською, представляю компанію одним реченням: ми робимо морозостійкі Smart BMS та CAN FD контролери з функціональною безпекою для AGV/AMR.</p>
-        <p>Одразу кажу, що це не презентація «про нас», а коротка розмова-діагностика: на слайді 2 попрошу клієнта обрати, що його привело. Дивлюся на реакцію: хто з нашої теми справді болить, а хто просто проходив повз.</p>
-        <p>Не перевантажую сертифікаціями — вони тут лише як контекст довіри.</p>
-      </aside>
     </section>
 
-    <!-- 2. What brings you -->
+    <!-- 2. Хто ми і чому сервісна R&D-модель -->
     <section class="slide" data-i="2">
       <div class="slide-inner">
-        <p class="eyebrow">Discovery &middot; Step 1</p>
-        <h2>What brings you to our booth?</h2>
+        <p class="eyebrow">01 &middot; Про компанію та модель співпраці</p>
+        <h2>Сервісний R&amp;D-партнер без конфлікту інтересів</h2>
         <div class="content">
-          <p class="muted" style="margin:0 0 14px; font-size:20px;">Pick everything that applies &mdash; we will shape the next 15 minutes around your answers.</p>
-          <div class="chips" id="chips">
-            <button type="button" class="chip" data-key="cold" aria-pressed="false">Cold-start battery failures (&minus;25&nbsp;&deg;C)<small>Packs that derate, lock out or fail below freezing</small></button>
-            <button type="button" class="chip" data-key="cert" aria-pressed="false">ISO 13849 PL d / IEC 62619 certification<small>Safety case, evidence and lab readiness</small></button>
-            <button type="button" class="chip" data-key="can" aria-pressed="false">CAN FD integration with traction inverter<small>Timing, isolation, diagnostics and fault handling</small></button>
-            <button type="button" class="chip" data-key="lock" aria-pressed="false">Lock-in to black-box BMS suppliers<small>No source, no schematics, no second source</small></button>
-          </div>
-        </div>
-        <div class="slide-foot"><span>Your answers are stored locally in this browser</span><span>Slide 2</span></div>
-      </div>
-      <aside class="notes">
-        <p>Роль: Engagement Lead. Це ключовий інтерактивний слайд за Лекцією 10: презентація — інструмент discovery, а не брошура.</p>
-        <p>Прошу клієнта (Dr. Markus Weber) натиснути кілька карток. Не коментую одразу — просто бачу, на чому він зупиняється. Реакція клієнта — це дані для наступних слайдів.</p>
-        <p>Якщо обрано «cold-start» — на слайдах 4–7 акцентую морозостійкість. Якщо «cert» — переходжу до слайда 8 раніше. Якщо «lock-in» — наголошу на 100% Foreground IP.</p>
-      </aside>
-    </section>
-
-    <!-- 3. Who we are -->
-    <section class="slide" data-i="3">
-      <div class="slide-inner">
-        <p class="eyebrow">Company</p>
-        <h2>Who we are</h2>
-        <div class="content">
-          <div class="row c4" style="margin-bottom:20px;">
-            <div class="box acc"><div class="kpi">18 FTE</div><p>FW, HW, Mech, FuSa, V&amp;V</p></div>
-            <div class="box acc"><div class="kpi">UA + PL</div><p>Kyiv R&amp;D / HIL lab + Wroc&#322;aw EU hub</p></div>
-            <div class="box acc"><div class="kpi">100%</div><p>Foreground IP handed to you</p></div>
-            <div class="box acc"><div class="kpi amber">&minus;40%</div><p>Time-to-PoC with our Background IP</p></div>
+          <div class="row c4" style="margin-bottom:18px;">
+            <div class="box acc"><div class="kpi">18 FTE</div><p>Штатні команди Firmware, Hardware, Mechanics, FuSa та HIL V&amp;V</p></div>
+            <div class="box acc"><div class="kpi">UA + PL</div><p>Лабораторія у Києві + європейська юрособа й логістика у Вроцлаві</p></div>
+            <div class="box acc"><div class="kpi em">100%</div><p>Увесь кастомний код, Altium-схеми та Gerber/BOM переходять вам</p></div>
+            <div class="box acc"><div class="kpi amber">&minus;40%</div><p>Швидший вихід на робочий PoC завдяки готовим референс-вузлам</p></div>
           </div>
           <div class="row c2">
-            <div class="box"><h3 class="accent">Service model, not a competitor</h3><p>We are a B2B engineering service. We do not build AGVs or sell battery packs, so there is no conflict of interest with your product.</p></div>
-            <div class="box"><h3 class="accent">Reference cores to start fast</h3><p>Proven <b>VC-BMS48</b> hardware and firmware blocks are adapted to your envelope, currents and fieldbus &mdash; instead of billing from a blank sheet.</p></div>
+            <div class="box">
+              <h3 class="accent">Чому саме сервісна B2B-модель</h3>
+              <ul>
+                <li><strong>Жодної конкуренції з клієнтом:</strong> ми не випускаємо власних роботів чи серійних акумуляторів, а створюємо технологічну перевагу для вашого продукту.</li>
+                <li><strong>Європейський контур контрактів:</strong> договори у праві ЄС через <em>VoltCore Embedded Sp. z o.o.</em>, розрахунки у EUR, експрес-закупівля компонентів із Mouser / DigiKey за 48 годин.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3 class="amber">Background IP для старту, Foreground IP — ваш</h3>
+              <ul>
+                <li><strong>Не починаємо з чистого аркуша:</strong> адаптуємо перевірені вузли <code>VC-BMS48</code>, стек ізольованого CAN FD та PyTest-сценарії HIL під ваші струми й габарити.</li>
+                <li><strong>Повна незалежність (Zero Lock-In):</strong> на фіналі ви отримуєте вихідні проєкти Altium Designer, Git-репозиторій та скрипти тестування з правом на будь-якого EMS-виробника.</li>
+              </ul>
+            </div>
           </div>
         </div>
-        <div class="slide-foot"><span>Kyiv, UA &middot; Wroc&#322;aw, PL</span><span>Slide 3</span></div>
+        <div class="slide-foot"><span>Лекції 01, 07 &middot; Бізнес-модель та локація</span><span>Слайд 02 / 12</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Engagement Lead. Коротко (до 60 секунд) закріплюю довіру: 18 фахівців, лабораторія в Києві та європейський хаб у Вроцлаві для контрактів у EUR і швидкої закупівлі компонентів.</p>
-        <p>Головний меседж для німецького OEM: ми сервісна компанія, не конкурент, і весь кастомний проєкт переходить у вашу власність.</p>
-        <p>Дивлюся, чи клієнт перепитує про IP — це сигнал, що lock-in для нього болюча тема.</p>
-      </aside>
     </section>
 
-    <!-- 4. Pains -->
-    <section class="slide" data-i="4">
+    <!-- 3. Типові проблеми клієнтів та їх інженерні рішення -->
+    <section class="slide" data-i="3">
       <div class="slide-inner">
-        <p class="eyebrow">Discovery &middot; Step 2</p>
-        <h2>Typical pains of cold-storage AGV / AMR fleets</h2>
+        <p class="eyebrow">02 &middot; Проблематика галузі</p>
+        <h2>Чому серійні AGV/AMR-парки стикаються з відмовами живлення</h2>
         <div class="content">
           <table>
-            <thead><tr><th style="width:27%">Symptom</th><th style="width:38%">Root cause</th><th style="width:35%">Business impact</th></tr></thead>
+            <thead>
+              <tr>
+                <th style="width:22%">Типовий симптом</th>
+                <th style="width:28%">Технічна першопричина</th>
+                <th style="width:30%">Інженерне рішення VoltCore</th>
+                <th style="width:20%">Ефект для бізнесу</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td>Pack derates or trips at &minus;20&nbsp;&deg;C</td><td>No safe pre-heat strategy; charge below 0&nbsp;&deg;C risks lithium plating</td><td>Idle robots at shift start, lost throughput</td></tr>
-              <tr><td>Random CAN bus dropouts</td><td>Condensation, inverter transients, weak galvanic isolation</td><td>Emergency stops, field service visits</td></tr>
-              <tr><td>Certification stalls</td><td>No HARA, no diagnostic coverage evidence for the cutoff path</td><td>Delayed market entry in the EU</td></tr>
-              <tr><td>Cannot fix or second-source the BMS</td><td>Black-box supplier, no schematics or source code</td><td>Supply risk and high unit cost</td></tr>
+              <tr>
+                <td><strong>Падіння ємності й аварії при &minus;20&nbsp;&deg;C</strong></td>
+                <td>Заряд LiFePO4 нижче 0&nbsp;&deg;C викликає літієве осадження; відсутнє кероване прогрівання</td>
+                <td>PWM-контур нагрівальних плівок із контролем NTC перед дозволом рекуперації й заряду</td>
+                <td>Безперервна робота роботів у морозильних камерах</td>
+              </tr>
+              <tr>
+                <td><strong>Періодичні обриви шини CAN у русі</strong></td>
+                <td>Конденсат при виїзді з холоду, синфазні завади від тягового інвертора 3–5 кВт</td>
+                <td>Гальванічна ізоляція 2.5 kVrms, синфазні дроселі, апаратні тайм-аути й буфер помилок</td>
+                <td>Усунення аварійних зупинок на маршруті</td>
+              </tr>
+              <tr>
+                <td><strong>Затримка сертифікації в ЄС</strong></td>
+                <td>Відсутня документація HARA/FMEDA, а захист батареї залежить лише від ПЗ мікроконтролера</td>
+                <td>Двоканальний апаратний тракт Safe Cutoff (ISO 13849 PL d) незалежно від MCU</td>
+                <td>Передбачуваний аудит у лабораторіях T&Uuml;V / SGS</td>
+              </tr>
+              <tr>
+                <td><strong>Залежність від «чорної скриньки»</strong></td>
+                <td>Покупна BMS без вихідного коду й схем, неможливо оновити логіку чи змінити вендора</td>
+                <td>Власна прозора платформа зі 100% передачею схем, BOM і коду MISRA-C</td>
+                <td>Контроль собівартості та резервні постачальники</td>
+              </tr>
             </tbody>
           </table>
-          <p class="muted" style="margin:14px 0 0; font-size:19px;">Which row looks most like your fleet today?</p>
         </div>
-        <div class="slide-foot"><span>Based on typical intralogistics projects</span><span>Slide 4</span></div>
+        <div class="slide-foot"><span>На основі досвіду з інтралогістичними та ESS-проєктами в ЄС</span><span>Слайд 03 / 12</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Principal Architect (Дмитро Бондаренко) може підключитися тут, якщо клієнт веде технічну розмову; Сергій ставить питання, Дмитро відповідає по суті.</p>
-        <p>Цей слайд — діагностика болю за Лекцією 11: від широкого інтересу до конкретної потреби. Питання наприкінці — «який рядок найбільше схожий на ваш парк?».</p>
-        <p>Слухаю, не продаю. Фіксую відповіді в нотатках — вони підуть у RFI.</p>
-      </aside>
     </section>
 
-    <!-- 5. Delivery chain -->
+    <!-- 4. Фізичний Delivery Chain -->
+    <section class="slide" data-i="4">
+      <div class="slide-inner">
+        <p class="eyebrow">03 &middot; Інженерні спроможності</p>
+        <h2>Єдина команда на весь фізичний цикл (Delivery Chain)</h2>
+        <div class="content">
+          <div class="row c5" style="margin-bottom:16px;">
+            <div class="step-card">
+              <div><div class="mono">ЕТАП A</div><h3>Systems &amp; FuSa</h3><p>Системні вимоги, аналіз небезпек HARA / FMEA, архітектура системи та бюджет ризиків.</p></div>
+              <div class="step-out">Артефакт: Architecture Description + HARA</div>
+            </div>
+            <div class="step-card">
+              <div><div class="mono">ЕТАП B</div><h3>HW &amp; Power PCB</h3><p>Схемотехніка силових ключів і AFE, 6–8 шарові плати Altium (2–4 oz), EMC-фільтрація, аудит EOL/NRND.</p></div>
+              <div class="step-out">Артефакт: Схеми, Gerber, BOM</div>
+            </div>
+            <div class="step-card">
+              <div><div class="mono">ЕТАП C</div><h3>Safety Firmware</h3><p>STM32G4/H7, NXP S32K, FreeRTOS / Zephyr, MISRA-C:2012, зовнішні Watchdog, підписаний OTA Bootloader.</p></div>
+              <div class="step-out">Артефакт: MISRA-код + CI</div>
+            </div>
+            <div class="step-card">
+              <div><div class="mono">ЕТАП D</div><h3>Механіка й тепло</h3><p>3D-компонування шин у SolidWorks, розрахунок тепловідводу, нагрівальні плівки, корпуси IP67.</p></div>
+              <div class="step-out">Артефакт: STEP-моделі + теплокарта</div>
+            </div>
+            <div class="step-card" style="border-top-color:var(--vc-emerald);">
+              <div><div class="mono em">ЕТАП E</div><h3>EMS та HIL V&amp;V</h3><p>Комплектація через Вроцлав, монтаж EVT/DVT-партій, тести аварій (fault injection) на HIL-стенді.</p></div>
+              <div class="step-out" style="color:var(--vc-emerald);">Артефакт: Звіт V&amp;V для T&Uuml;V</div>
+            </div>
+          </div>
+          <div class="box acc">
+            <p><strong class="accent">Ключова перевага:</strong> апаратна частина, прошивка безпеки та стендова верифікація живуть в <strong>одному беклозі Jira</strong> під єдиним Delivery-управлінням — зникає типовий розрив відповідальності між розробниками плати й програмістами.</p>
+          </div>
+        </div>
+        <div class="slide-foot"><span>Лекція 02 &middot; Фізичний delivery chain вбудованої системи</span><span>Слайд 04 / 12</span></div>
+      </div>
+    </section>
+
+    <!-- 5. Референс-платформа VC-BMS48 -->
     <section class="slide" data-i="5">
       <div class="slide-inner">
-        <p class="eyebrow">Capabilities</p>
-        <h2>One team across the whole physical delivery chain</h2>
+        <p class="eyebrow">04 &middot; Базова апаратна платформа</p>
+        <h2>VC-BMS48 Cold-Chain Core: архітектура та характеристики</h2>
         <div class="content">
-          <div class="row c5">
-            <div class="step-card"><div class="mono">A &middot; STAGE</div><h3>Systems &amp; FuSa</h3><p>Requirements, HARA / FMEA, system architecture</p></div>
-            <div class="step-card"><div class="mono">B &middot; STAGE</div><h3>HW &amp; Power PCB</h3><p>AFE, contactors, isolation, 6&ndash;8 layer layout, EMC</p></div>
-            <div class="step-card"><div class="mono">C &middot; STAGE</div><h3>Safety Firmware</h3><p>RTOS, MISRA-C:2012, watchdogs, signed bootloader</p></div>
-            <div class="step-card"><div class="mono">D &middot; STAGE</div><h3>Mech &amp; Thermal</h3><p>Busbars, heater foils, IP67 enclosure</p></div>
-            <div class="step-card" style="border-top-color:var(--vc-emerald);"><div class="mono em">E &middot; STAGE</div><h3>EMS &amp; HIL V&amp;V</h3><p>Prototype builds, fault-injection benches</p></div>
-          </div>
-          <div class="box acc" style="margin-top:22px;"><p style="font-size:20px;">Hardware and firmware sit in <b class="accent">one team and one backlog</b> &mdash; no hand-off gap between the PCB and the code that protects it.</p></div>
-        </div>
-        <div class="slide-foot"><span>Lecture 02 &middot; physical delivery chain</span><span>Slide 5</span></div>
-      </div>
-      <aside class="notes">
-        <p>Роль: Engagement Lead. Показую, що ми закриваємо весь фізичний ланцюг, а не лише софт: від системної безпеки до EMS-складання та HIL-стендів.</p>
-        <p>Підкреслюю одну команду й один беклог — це знімає типовий біль, коли плата й прошивка від різних підрядників.</p>
-        <p>Якщо клієнт цікавиться конкретним етапом, не заглиблююсь — відкладаю до зустрічі з Архітектором.</p>
-      </aside>
-    </section>
-
-    <!-- 6. VC-BMS48 -->
-    <section class="slide" data-i="6">
-      <div class="slide-inner">
-        <p class="eyebrow">Reference platform</p>
-        <h2>VC-BMS48 Cold-Chain Reference Core</h2>
-        <div class="content">
-          <div class="row" style="grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); align-items:start;">
+          <div class="row" style="grid-template-columns: minmax(0,1.02fr) minmax(0,0.98fr); align-items:start;">
             <div class="schem">
-              <svg viewBox="0 0 480 342" style="width:100%; height:auto; display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="VC-BMS48 Architecture Diagram">
+              <svg viewBox="0 0 480 342" style="width:100%; height:auto; display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Схема VC-BMS48">
                 <rect x="6" y="6" width="468" height="330" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1.5"/>
                 <rect x="24" y="24" width="206" height="80" rx="8" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
                 <text x="38" y="47" fill="#F59E0B" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700">16S LiFePO4 PACK (48V)</text>
-                <text x="38" y="66" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">Cell V/T Sense + Foil Heater</text>
-                <text x="38" y="85" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">Cold-Chain: -25 °C Pre-Heat</text>
+                <text x="38" y="66" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11">Cell V/T Sense + Foil Heater</text>
+                <text x="38" y="85" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">Cold-Chain: -25 °C Pre-Heat</text>
                 <rect x="250" y="24" width="206" height="80" rx="8" fill="#111827" stroke="#10B981" stroke-width="1.5"/>
-                <text x="264" y="47" fill="#10B981" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700">DUAL CONTACTOR CUTOFF</text>
-                <text x="264" y="66" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">Hardware OV / OC / OT Trip</text>
-                <text x="264" y="85" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">ISO 13849-1 Cat.3 PL d</text>
+                <text x="264" y="47" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">DUAL CONTACTOR CUTOFF</text>
+                <text x="264" y="66" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11">Hardware OV / OC / OT Trip</text>
+                <text x="264" y="85" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">ISO 13849-1 Cat.3 PL d</text>
                 <line x1="127" y1="104" x2="127" y2="128" stroke="#F59E0B" stroke-width="2"/>
                 <line x1="353" y1="104" x2="353" y2="128" stroke="#10B981" stroke-width="2"/>
                 <rect x="24" y="128" width="432" height="96" rx="8" fill="#0F172A" stroke="#06B6D4" stroke-width="1.8"/>
-                <text x="40" y="152" fill="#06B6D4" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700">STM32G4 / NXP S32K + AFE (BQ76952 / ADBMS)</text>
-                <text x="40" y="173" fill="#F8FAFC" font-family="Inter, Segoe UI, sans-serif" font-size="11">FreeRTOS / Zephyr &#8226; MISRA-C:2012 &#8226; Kalman SOC/SOH</text>
-                <text x="40" y="192" fill="#CBD5E1" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">External Window Watchdog &#8226; Coulomb Counting ±0.8%</text>
-                <text x="40" y="210" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">Pre-Charge Control &#8226; Blackbox Fault Flash Storage</text>
+                <text x="40" y="152" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="700">STM32G4 / NXP S32K + AFE (BQ76952 / ADBMS)</text>
+                <text x="40" y="173" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11">FreeRTOS / Zephyr &#8226; MISRA-C:2012 &#8226; Kalman SOC/SOH</text>
+                <text x="40" y="192" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="9.8">External Window Watchdog &#8226; Coulomb Counting ±0.8%</text>
+                <text x="40" y="210" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">Pre-Charge Control &#8226; Blackbox Fault Flash Storage</text>
                 <line x1="240" y1="224" x2="240" y2="270" stroke="#06B6D4" stroke-width="2"/>
                 <line x1="24" y1="247" x2="456" y2="247" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="6 4"/>
                 <rect x="108" y="236" width="264" height="22" rx="11" fill="#0B1120" stroke="#F59E0B" stroke-width="1"/>
-                <text x="240" y="250.5" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" font-weight="700">2.5 kVrms GALVANIC ISOLATION BARRIER</text>
+                <text x="240" y="250.5" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700">2.5 kVrms GALVANIC ISOLATION BARRIER</text>
                 <rect x="24" y="270" width="432" height="52" rx="8" fill="#111827" stroke="#26334D" stroke-width="1.5"/>
-                <text x="40" y="291" fill="#38BDF8" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="700">ISOLATED CAN FD (2 Mbps) &#8226; CANopen / UDS &#8226; RS-485</text>
-                <text x="40" y="310" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="10.5">Signed Bootloader OTA &#8226; AGV Traction Sync &#8226; Fleet Telemetry</text>
+                <text x="40" y="291" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700">ISOLATED CAN FD (2 Mbps) &#8226; CANopen / UDS &#8226; RS-485</text>
+                <text x="40" y="310" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10.5">Signed Bootloader OTA &#8226; AGV Traction Sync &#8226; Fleet Telemetry</text>
               </svg>
             </div>
-            <div class="box">
-              <div class="spec"><span>MCU + battery AFE</span><b>STM32G474 + TI BQ76952</b></div>
-              <div class="spec"><span>Operating temperature</span><b>&minus;30 &deg;C &hellip; +65 &deg;C</b></div>
-              <div class="spec"><span>Isolated fieldbus</span><b>2&times; CAN FD (2 Mbps) + RS-485</b></div>
-              <div class="spec"><span>Safety contactor path</span><b>Dual high-side + feedback</b></div>
-              <div class="spec"><span>Pack range</span><b>12S&ndash;16S, up to 250 A</b></div>
+            <div class="box acc">
+              <span class="tag e" style="margin-bottom:8px;">EVT-залізо готове до кастомізації</span>
+              <div class="spec"><span>Контролер + AFE</span><b>STM32G474 + TI BQ76952</b></div>
+              <div class="spec"><span>Конфігурація збірки</span><b>12S–16S (36–58.4 V), до 250 A</b></div>
+              <div class="spec"><span>Робочий діапазон</span><b>&minus;30 &deg;C &hellip; +65 &deg;C (PWM-підігрів)</b></div>
+              <div class="spec"><span>Ізольовані інтерфейси</span><b>2&times; CAN FD (2 Mbps) + RS-485</b></div>
+              <div class="spec"><span>Аварійне відключення</span><b>Dual High-Side + Hardware Trip</b></div>
+              <div class="spec"><span>Точність оцінки SOC</span><b>&plusmn;0.8% (EKF + кулонометрія)</b></div>
+              <div class="spec"><span>Діагностика парку</span><b>Blackbox у Flash + UDS-сервіси</b></div>
             </div>
           </div>
         </div>
-        <div class="slide-foot"><span>EVT hardware ready</span><span>Slide 6</span></div>
+        <div class="slide-foot"><span>Готові вузли скорочують розробку PoC на 3–4 місяці</span><span>Слайд 05 / 12</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Principal Architect. Дмитро коротко проводить по схемі зверху вниз: батарея з нагрівом, незалежний апаратний тракт аварійного розмикання, MCU з AFE, гальванічна ізоляція, CAN FD.</p>
-        <p>Ключовий меседж: аварійне відключення працює без участі MCU — саме це дає PL d.</p>
-        <p>Дивлюся, чи Lukas Hahn (FuSa) починає питати про діагностичне покриття — тоді переходжу до слайда 8.</p>
-      </aside>
     </section>
 
-    <!-- 7. Evidence -->
+    <!-- 6. VC-Edge та HIL-інфраструктура -->
+    <section class="slide" data-i="6">
+      <div class="slide-inner">
+        <p class="eyebrow">05 &middot; Телеметрія та стендова верифікація</p>
+        <h2>Шлюз VC-Edge та автоматизована HIL-лабораторія</h2>
+        <div class="content">
+          <div class="row c2">
+            <div class="box acc">
+              <span class="tag a">Периферійна телеметрія</span>
+              <h3 style="margin-top:10px;">VC-Edge Industrial Telemetry Unit</h3>
+              <p style="margin-bottom:10px;">Промисловий шлюз для агрегації телеметрії парку батарей і приводів із захищеним оновленням та буферизацією у зонах без Wi-Fi.</p>
+              <div class="spec"><span>Обчислювальне ядро</span><b>STM32H743 / NXP i.MX93</b></div>
+              <div class="spec"><span>Інтерфейси</span><b>Dual Ethernet, CANopen, Modbus</b></div>
+              <div class="spec"><span>Кібербезпека</span><b>TPM 2.0 + A/B підписаний OTA</b></div>
+              <div class="spec"><span>Конструктив</span><b>DIN-Rail / литий корпус IP67</b></div>
+            </div>
+            <div class="box em-b">
+              <span class="tag e">Лабораторія верифікації</span>
+              <h3 style="margin-top:10px;">Власний HIL-стенд і кліматичні тести</h3>
+              <p style="margin-bottom:10px;">Перевіряємо поведінку BMS при відмовах комірок, обривах NTC і перевантаженнях ще до відправки зразків замовникові.</p>
+              <div class="spec"><span>Кліматична камера</span><b>&minus;40 &deg;C &hellip; +85 &deg;C</b></div>
+              <div class="spec"><span>Електронне навантаження</span><b>Програмоване до 10 кВт</b></div>
+              <div class="spec"><span>Симуляція комірок</span><b>16-канальний емулятор + NTC</b></div>
+              <div class="spec"><span>Автоматизація CI</span><b>Python / PyTest + Vector CANoe</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot"><span>Безперервність лабораторії в Києві: власна СЕС 45 кВт&middot;год + подвійна оптика / Starlink</span><span>Слайд 06 / 12</span></div>
+      </div>
+    </section>
+
+    <!-- 7. Доказові кейси -->
     <section class="slide" data-i="7">
       <div class="slide-inner">
-        <p class="eyebrow">Evidence</p>
-        <h2>Delivered projects with measurable outcomes</h2>
+        <p class="eyebrow">06 &middot; Підтверджений досвід</p>
+        <h2>Реалізовані проєкти з вимірюваним результатом</h2>
         <div class="content">
           <div class="row c3">
-            <div class="box acc"><div class="mono" style="font-size:13px; color:var(--vc-text-muted);">CASE 01 &middot; INTRALOGISTICS OEM (DACH)</div><h3 style="margin-top:8px;">Cold-storage power &amp; BMS controller</h3><p>Removed CAN dropouts under condensation and 3.5&nbsp;kW inverter transients; safe cell pre-heat before regeneration.</p><div class="kpi" style="margin-top:14px; font-size:28px;">0 frame losses</div><p class="em mono" style="font-size:15px;">1,200 h at &minus;25&nbsp;&deg;C &middot; PoC in 8 weeks</p></div>
-            <div class="box acc"><div class="mono" style="font-size:13px; color:var(--vc-text-muted);">CASE 02 &middot; ESS VENDOR (PL/SE)</div><h3 style="margin-top:8px;">Master-BMS for 400V storage</h3><p>NXP S32K master board, isolated daisy-chain for up to 12 modules, complete IEC 62619 dossier.</p><div class="kpi" style="margin-top:14px; font-size:28px;">1st spin</div><p class="em mono" style="font-size:15px;">Pre-compliance EMC passed</p></div>
-            <div class="box acc"><div class="mono" style="font-size:13px; color:var(--vc-text-muted);">CASE 03 &middot; MOBILE MACHINERY (EU)</div><h3 style="margin-top:8px;">Fault-injection HIL bench</h3><p>16-channel cell and NTC emulator driven by PyTest for nightly regression of every firmware commit.</p><div class="kpi" style="margin-top:14px; font-size:28px;">4 d &rarr; 35 min</div><p class="em mono" style="font-size:15px;">Full V&amp;V cycle in CI</p></div>
+            <div class="box acc">
+              <div class="mono dim" style="font-size:12.5px;">КЕЙС 01 &middot; INTRALOGISTICS OEM (DACH)</div>
+              <h3 style="margin-top:8px;">Морозостійкий BMS для складських шатлів</h3>
+              <p>Усунено збої шини CAN при інеї та імпульсних завадах привода 3.5 кВт; реалізовано безпечний передпідігрів комірок перед рекуперацією.</p>
+              <div class="kpi" style="margin-top:14px; font-size:28px;">0 втрат CAN FD</div>
+              <p class="em mono" style="font-size:14px;">За 1,200 год при &minus;25&nbsp;&deg;C &middot; PoC за 8 тижнів</p>
+            </div>
+            <div class="box acc">
+              <div class="mono dim" style="font-size:12.5px;">КЕЙС 02 &middot; COMMERCIAL ESS (PL / SE)</div>
+              <h3 style="margin-top:8px;">Master-BMS контролер для 400V накопичувача</h3>
+              <p>Спроєктовано плату верхнього рівня на NXP S32K, ізольований стек daisy-chain до 12 модулів та доказовий пакет IEC 62619.</p>
+              <div class="kpi" style="margin-top:14px; font-size:28px;">1-ша ревізія</div>
+              <p class="em mono" style="font-size:14px;">Пройдено pre-compliance EMC (EN 61000-6-2/4)</p>
+            </div>
+            <div class="box acc">
+              <div class="mono dim" style="font-size:12.5px;">КЕЙС 03 &middot; MOBILE MACHINERY (EU)</div>
+              <h3 style="margin-top:8px;">Автоматизований HIL-стенд аварій</h3>
+              <p>Побудовано 16-канальний емулятор напруг комірок і датчиків температури під PyTest для нічної регресії кожної збірки Firmware.</p>
+              <div class="kpi" style="margin-top:14px; font-size:28px;">4 дні &rarr; 35 хв</div>
+              <p class="em mono" style="font-size:14px;">Повний цикл регресійного V&amp;V у CI</p>
+            </div>
+          </div>
+          <div class="box" style="margin-top:16px;">
+            <p>Детальні умови та назви замовників захищені NDA — на технічній зустрічі ми демонструємо знеособлені звіти випробувань та робочу плату <code>VC-BMS48</code> наживо або по відеозв’язку з лабораторії.</p>
           </div>
         </div>
-        <div class="slide-foot"><span>Client names under NDA</span><span>Slide 7</span></div>
+        <div class="slide-foot"><span>Лекція 07 &middot; Доказова база замість декларацій</span><span>Слайд 07 / 12</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Engagement Lead. Три кейси як доказова база (Лекція 07: верифіковане, а не декларативне). Не називаю клієнтів — вони під NDA, і це нормально.</p>
-        <p>Обираю кейс залежно від слайда 2: холод — кейс 01, сертифікація — кейс 02, якість і регресія — кейс 03.</p>
-        <p>Не розтягую: 60–90 секунд, потім до функціональної безпеки.</p>
-      </aside>
     </section>
 
-    <!-- 8. Functional safety -->
+    <!-- 8. Функціональна безпека (HARA -> PL d) -->
     <section class="slide" data-i="8">
       <div class="slide-inner">
-        <p class="eyebrow">Functional safety</p>
-        <h2>From hazard analysis to a cutoff that does not trust the MCU</h2>
+        <p class="eyebrow">07 &middot; Функціональна безпека (FuSa)</p>
+        <h2>Від аналізу небезпек HARA до тракту, який не залежить від MCU</h2>
         <div class="content">
-          <div class="row c4" style="margin-bottom:20px;">
-            <div class="step-card"><div class="mono">01</div><h3>HARA</h3><p>Hazards, severity, exposure, controllability</p></div>
-            <div class="step-card"><div class="mono">02</div><h3>Safety goals</h3><p>Allowed pack states and safe-state definition</p></div>
-            <div class="step-card"><div class="mono">03</div><h3>Dual-channel cutoff</h3><p>Hardware OV / OC / OT trip, independent of MCU</p></div>
-            <div class="step-card" style="border-top-color:var(--vc-emerald);"><div class="mono em">04</div><h3>Evidence</h3><p>DC &ge; 90%, FMEDA, test reports for the lab</p></div>
+          <div class="row c4" style="margin-bottom:18px;">
+            <div class="step-card"><div><div class="mono">КРОК 01</div><h3>HARA для PoC</h3><p>Аналіз небезпек, оцінка тяжкості наслідків, частоти впливу й керованості; фокус PoC на критичних ризиках.</p></div></div>
+            <div class="step-card"><div><div class="mono">КРОК 02</div><h3>Safety Goals</h3><p>Чіткі безпекові цілі: заборона заряду нижче 0&nbsp;&deg;C, граничні вікна OV/UV/OC/OT та час реакції.</p></div></div>
+            <div class="step-card"><div><div class="mono">КРОК 03</div><h3>Апаратний Cutoff</h3><p>Двоканальне розмикання контакторів без участі прошивки MCU при КЗ або виході за межі температури.</p></div></div>
+            <div class="step-card" style="border-top-color:var(--vc-emerald);"><div><div class="mono em">КРОК 04</div><h3>Докази для T&Uuml;V</h3><p>Розрахунок DC &ge; 90%, таблиці FMEDA, лог fault-injection тестів та матриця трасування вимог.</p></div></div>
           </div>
           <div class="row c3">
-            <div class="box"><h3 class="accent">ISO 13849-1</h3><p>Category 3, target PL d for the contactor cutoff path.</p></div>
-            <div class="box"><h3 class="accent">MISRA-C:2012</h3><p>Static analysis in CI, external window watchdog.</p></div>
-            <div class="box"><h3 class="accent">T&Uuml;V / SGS ready</h3><p>Documentation package prepared for the certification lab.</p></div>
+            <div class="box"><h3 class="accent">ISO 13849-1 Cat. 3 PL d</h3><p>Контроль зворотного зв’язку (welded-contactor sense) та незалежний компараторний тракт захисту.</p></div>
+            <div class="box"><h3 class="accent">MISRA-C:2012 + Watchdog</h3><p>Обов’язковий статичний аналіз у CI, перевірка цілісності стека і зовнішній віконний Watchdog-таймер.</p></div>
+            <div class="box"><h3 class="amber">Економія на фазі PoC</h3><p>Згідно з <em>Лекцією 14</em>, ми включаємо в PoC лише те, що закриває вимоги HARA — без зайвих витрат на ранній стадії.</p></div>
           </div>
         </div>
-        <div class="slide-foot"><span>Lecture 14 &middot; HARA for PoC</span><span>Slide 8</span></div>
+        <div class="slide-foot"><span>Лекція 14 &middot; HARA для PoC та підготовка до сертифікації</span><span>Слайд 08 / 12</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Principal Architect. Цей слайд для Lukas Hahn (Lead Functional Safety). Дмитро пояснює логіку: HARA → цілі безпеки → апаратний двоканальний тракт → докази для лабораторії.</p>
-        <p>Підкреслюю: HARA на етапі PoC визначає, що саме треба довести на залізі, — це економить бюджет (Лекція 14).</p>
-        <p>Чекаю питання про діагностичне покриття та FMEDA — це знак, що клієнт серйозно налаштований на сертифікацію.</p>
-      </aside>
     </section>
 
-    <!-- 9. Way of work -->
+    <!-- 9. Фази та Gates (Way of Work) -->
     <section class="slide" data-i="9">
       <div class="slide-inner">
-        <p class="eyebrow">Way of work</p>
-        <h2>Four phases, four gates &mdash; you decide Go / Iterate / Stop</h2>
+        <p class="eyebrow">08 &middot; Процес розробки (Way of Work)</p>
+        <h2>Чотири фази з контрольними точками (Gates) та правом зупинки</h2>
         <div class="content">
-          <div class="row c4">
-            <div class="step-card"><div class="mono">PHASE 01 &middot; 2&ndash;3 WEEKS</div><h3>R&amp;D &amp; HARA</h3><p>Requirements, hazard analysis, BOM risk check, architecture description.</p><span class="gate-pill">Gate 1</span></div>
-            <div class="step-card"><div class="mono">PHASE 02 &middot; 6&ndash;8 WEEKS</div><h3>Hardware PoC</h3><p>Pre-heat, cutoff and CAN FD sync proven on EVT hardware.</p><span class="gate-pill">Gate 2</span></div>
-            <div class="step-card"><div class="mono">PHASE 03 &middot; 8&ndash;10 WEEKS</div><h3>MVP &amp; HIL</h3><p>DVT board, full firmware, fault-injection suite, pre-compliance EMC.</p><span class="gate-pill">Gate 3</span></div>
-            <div class="step-card" style="border-top-color:var(--vc-emerald);"><div class="mono em">PHASE 04 &middot; 4&ndash;6 WEEKS</div><h3>Series &amp; IP handover</h3><p>Certification support, Altium sources, Git repo, pilot batch on EMS.</p><span class="gate-pill" style="color:var(--vc-emerald); border-color:rgba(16,185,129,.4); background:var(--vc-emerald-glow);">Gate 4</span></div>
+          <div class="row c4" style="margin-bottom:18px;">
+            <div class="step-card">
+              <div><div class="mono">ФАЗА 01 &middot; 2–3 ТИЖНІ</div><h3>R&amp;D та HARA</h3><p>Збір системних вимог, аналіз небезпек HARA, аудит строків постачання BOM, перша архітектура.</p></div>
+              <span class="gate-pill">Gate 1: Затвердження AD та HARA</span>
+            </div>
+            <div class="step-card">
+              <div><div class="mono">ФАЗА 02 &middot; 6–8 ТИЖНІВ</div><h3>Апаратний PoC</h3><p>Макет на EVT-залізі: перевірка підігріву при &minus;25&nbsp;&deg;C, Safe Cutoff та обміну CAN FD з вашим інвертором.</p></div>
+              <span class="gate-pill">Gate 2: Демо на холодному стенді</span>
+            </div>
+            <div class="step-card">
+              <div><div class="mono">ФАЗА 03 &middot; 8–10 ТИЖНІВ</div><h3>MVP та HIL V&amp;V</h3><p>Серійна ревізія DVT у цільовому корпусі, повна прошивка MISRA-C, тести fault injection, pre-compliance EMC.</p></div>
+              <span class="gate-pill">Gate 3: Приймання DVT і звіту V&amp;V</span>
+            </div>
+            <div class="step-card" style="border-top-color:var(--vc-emerald);">
+              <div><div class="mono em">ФАЗА 04 &middot; 4–6 ТИЖНІВ</div><h3>Серія та передача IP</h3><p>Супровід сертифікації, передача Altium, Git-коду, HIL-тестів і запуск пілотної партії на EMS.</p></div>
+              <span class="gate-pill" style="color:var(--vc-emerald); border-color:rgba(16,185,129,.4); background:var(--vc-emerald-glow);">Gate 4: Повний трансфер IP</span>
+            </div>
           </div>
-          <div class="box acc" style="margin-top:22px;"><p style="font-size:20px;">Uncertainty is highest at the start, so we commit to <b class="accent">short phases with a decision point</b> instead of one opaque fixed bid.</p></div>
+          <div class="box acc">
+            <p><strong class="accent">Управління конусом невизначеності (Лекція 13):</strong> на старті невизначеність найвища, тому замість одного негнучкого контракту «на все одразу» ви фінансуєте короткі фази й на кожному <strong>Gate</strong> приймаєте зважене рішення: <strong>Go / Iterate / Stop</strong>.</p>
+          </div>
         </div>
-        <div class="slide-foot"><span>Lecture 13 &middot; phases, gates, cone of uncertainty</span><span>Slide 9</span></div>
+        <div class="slide-foot"><span>Лекція 13 &middot; Фази, Gates та конус невизначеності</span><span>Слайд 09 / 12</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Delivery Manager (Олена Ковальчук) за потреби, інакше Сергій. Пояснюю: після кожної фази клієнт отримує відчутний артефакт і сам приймає рішення Go / Iterate / Stop.</p>
-        <p>Посилаюся на конус невизначеності (Лекція 13): на початку ризик найбільший, тому не просимо підписати один великий фіксований бюджет наосліп.</p>
-        <p>Для Hannah Lindner (закупівлі) це зручний аргумент: контрольована експозиція ризику.</p>
-      </aside>
     </section>
 
-    <!-- 10. Commercial -->
+    <!-- 10. Комерційна модель -->
     <section class="slide" data-i="10">
       <div class="slide-inner">
-        <p class="eyebrow">Commercial model</p>
-        <h2>Pay for risk where it lives</h2>
+        <p class="eyebrow">09 &middot; Комерційна модель</p>
+        <h2>Прозорий розподіл ризиків: власний інжиніринг vs зовнішні витрати</h2>
         <div class="content">
-          <div class="row c3" style="margin-bottom:20px;">
-            <div class="box acc"><span class="tag">Fixed Price</span><h3 style="margin-top:12px;">In-house engineering</h3><p>Well-defined phase scope that we control: architecture, schematics, firmware, HIL bench.</p></div>
-            <div class="box acc"><span class="tag a">Time &amp; Materials</span><h3 style="margin-top:12px;">External cost</h3><p>Components, prototype builds, vendors and certification labs &mdash; billed transparently at cost.</p></div>
-            <div class="box acc"><span class="tag e">T&amp;M capped (&plusmn;30%)</span><h3 style="margin-top:12px;">Uncertain R&amp;D</h3><p>Optional ceiling for early research where scope cannot yet be frozen.</p></div>
+          <div class="row c3" style="margin-bottom:16px;">
+            <div class="box acc">
+              <span class="tag">Fixed Price (FP)</span>
+              <h3 style="margin-top:10px;">Власний інжиніринг</h3>
+              <p>Застосовуємо там, де обсяг робіт чітко окреслений і під нашим повним контролем: архітектура, схемотехніка, прошивка, тести.</p>
+            </div>
+            <div class="box amber-b">
+              <span class="tag a">Time &amp; Materials (T&amp;M)</span>
+              <h3 style="margin-top:10px;">Вендори та комплектація</h3>
+              <p>Компоненти (BOM), EMS-монтаж прототипів, доставка та сертифікаційні лабораторії — за фактичними рахунками без прихованих націнок.</p>
+            </div>
+            <div class="box em-b">
+              <span class="tag e">Capped T&amp;M (&plusmn;30%)</span>
+              <h3 style="margin-top:10px;">Ранній R&amp;D-пошук</h3>
+              <p>Для дослідницької фази, де вимоги ще уточнюються: гнучкість по годинах із жорсткою верхньою межею бюджету.</p>
+            </div>
           </div>
           <table>
-            <thead><tr><th style="width:26%">Phase</th><th style="width:34%">Typical model</th><th style="width:40%">Why</th></tr></thead>
+            <thead>
+              <tr><th style="width:24%">Фаза проєкту</th><th style="width:28%">Комерційна модель</th><th style="width:48%">Обґрунтування (за Лекціями 13–14)</th></tr>
+            </thead>
             <tbody>
-              <tr><td>01 R&amp;D &amp; HARA</td><td>T&amp;M capped</td><td>Scope still moving</td></tr>
-              <tr><td>02 Hardware PoC</td><td>FP + T&amp;M parts</td><td>Engineering fixed, parts at cost</td></tr>
-              <tr><td>03&ndash;04 MVP &amp; Series</td><td>FP engineering + T&amp;M vendors</td><td>Scope known after Gate 2</td></tr>
+              <tr><td><strong>01 · R&amp;D та HARA</strong></td><td class="mono accent">Capped T&amp;M</td><td>Обсяг вимог і ризиків ще уточнюється; верхня межа захищає бюджет клієнта</td></tr>
+              <tr><td><strong>02 · Апаратний PoC</strong></td><td class="mono amber">FP (інжиніринг) + T&amp;M (залізо)</td><td>Робота команди фіксується за HARA-скоупом; закупівля деталей і PCB — по факту</td></tr>
+              <tr><td><strong>03–04 · MVP і Серія</strong></td><td class="mono em">FP + T&amp;M вендорів</td><td>Після Gate 2 архітектура заморожена; інжиніринг фіксований, EMS/лабораторії — T&amp;M</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="slide-foot"><span>Lectures 13&ndash;14 &middot; hybrid contract</span><span>Slide 10</span></div>
+        <div class="slide-foot"><span>Лекції 13–14 &middot; Комбіновані та гібридні моделі ціноутворення</span><span>Слайд 10 / 12</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Engagement Lead з боку комерції, Hannah Lindner — адресат. Пояснюю гібридну модель з Лекцій 13–14: Fixed Price там, де ми контролюємо обсяг, T&amp;M — де витрати зовнішні (компоненти, вендори, лабораторії).</p>
-        <p>Для ранньої R&amp;D-фази пропоную T&amp;M з верхньою межею ±30% — клієнт захищений від перевитрат.</p>
-        <p>Конкретні цифри не називаю — вони підуть у Proposal після RFI.</p>
-      </aside>
     </section>
 
-    <!-- 11. Questions -->
+    <!-- 11. Команда та дані для RFI -->
     <section class="slide" data-i="11">
       <div class="slide-inner">
-        <p class="eyebrow">Discovery &middot; Step 3</p>
-        <h2>Questions for you</h2>
+        <p class="eyebrow">10 &middot; Команда та підготовка до оцінки</p>
+        <h2>Хто веде ваш проєкт і що потрібно для точної оцінки (RFI)</h2>
         <div class="content">
-          <div class="row c2" style="gap:0 22px;">
-            <div id="checks-a"></div>
-            <div id="checks-b"></div>
+          <div class="row c3" style="margin-bottom:14px;">
+            <div class="box" style="border-left:4px solid var(--vc-cyan); padding:12px 15px;">
+              <div class="mono accent" style="font-size:12px;">ENGAGEMENT LEAD</div>
+              <h3 style="font-size:18px; margin:4px 0;">Іванченко Сергій</h3>
+              <p style="font-size:14.5px;">Комунікація, NDA, комерційна модель, узгодження рамок партнерства.</p>
+            </div>
+            <div class="box" style="border-left:4px solid var(--vc-amber); padding:12px 15px;">
+              <div class="mono amber" style="font-size:12px;">PRINCIPAL ARCHITECT &amp; FuSa</div>
+              <h3 style="font-size:18px; margin:4px 0;">Дмитро Бондаренко</h3>
+              <p style="font-size:14.5px;">Технічне discovery, HARA, системна архітектура, вимоги ISO 13849 / IEC 62619.</p>
+            </div>
+            <div class="box" style="border-left:4px solid var(--vc-emerald); padding:12px 15px;">
+              <div class="mono em" style="font-size:12px;">DELIVERY MANAGER, PMP</div>
+              <h3 style="font-size:18px; margin:4px 0;">Олена Ковальчук</h3>
+              <p style="font-size:14.5px;">Фази й Gates, декомпозиція в Jira (Precondition + архітектура), контроль 80% ємності.</p>
+            </div>
+          </div>
+
+          <p class="mono accent" style="font-size:13px; margin:0 0 8px; text-transform:uppercase;">7 вхідних параметрів (RFI), за якими ми готуємо Proposal v1.0 протягом 5 днів:</p>
+          <div class="rfi-grid">
+            <div class="rfi-item"><span class="rfi-num">1</span><div><b>Параметри батареї:</b> номінальна напруга, хімія (LiFePO4 / NMC), ємність, піковий струм.</div></div>
+            <div class="rfi-item"><span class="rfi-num">2</span><div><b>Температурні межі:</b> діапазон зберігання, заряду та розряду (напр., &minus;25&nbsp;&deg;C).</div></div>
+            <div class="rfi-item"><span class="rfi-num">3</span><div><b>Шина та протокол:</b> CAN FD / CANopen / Modbus, швидкості, вимоги до ізоляції.</div></div>
+            <div class="rfi-item"><span class="rfi-num">4</span><div><b>Цільова сертифікація:</b> ISO 13849 PL d, IEC 62619, UN 38.3, ринки збуту (ЄС / США).</div></div>
+            <div class="rfi-item"><span class="rfi-num">5</span><div><b>Планові обсяги:</b> кількість зразків PoC/DVT та прогнозна річна серія (шт./рік).</div></div>
+            <div class="rfi-item"><span class="rfi-num">6</span><div><b>Цільові строки:</b> бажана дата запуску PoC, виставки або пілотного флоту.</div></div>
+            <div class="rfi-item" style="grid-column: 1 / -1;"><span class="rfi-num">7</span><div><b>Поточне рішення й обмеження:</b> яка BMS використовується зараз, її ключові відмови, габарити посадкового місця.</div></div>
           </div>
         </div>
-        <div class="slide-foot"><span>Tick what we have covered &mdash; saved locally</span><span>Slide 11</span></div>
+        <div class="slide-foot"><span>Лекції 10–12 &middot; Розмежування ролей та структурований RFI</span><span>Слайд 11 / 12</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Principal Architect веде питання, Сергій фіксує. Це структуроване discovery за Лекцією 11: від широкого інтересу до конкретних параметрів.</p>
-        <p>Йду по пунктах і відмічаю галочки по мірі отримання відповідей. Те, що клієнт не знає або не готовий розкрити, залишається без галочки — це сформує RFI.</p>
-        <p>Межі розкриття: не просимо конфіденційних даних до підписання NDA.</p>
-      </aside>
     </section>
 
-    <!-- 12. Next steps -->
+    <!-- 12. Наступні кроки та контакти -->
     <section class="slide" data-i="12">
       <div class="slide-inner">
-        <p class="eyebrow">Next steps</p>
-        <h2>From today&rsquo;s conversation to a Proposal</h2>
+        <p class="eyebrow">11 &middot; Старт співпраці</p>
+        <h2>Наступні кроки від знайомства до першого спринту</h2>
         <div class="content">
-          <div class="row" style="grid-template-columns: minmax(0,1.2fr) minmax(0,0.8fr); align-items:start;">
-            <div>
-              <div class="next"><div class="n">1</div><div><b>Mutual NDA</b><small>Signed before any schematics or specs are exchanged</small></div></div>
-              <div class="next"><div class="n">2</div><div><b>60-min technical discovery</b><small>With our Principal Architect and your safety engineer</small></div></div>
-              <div class="next"><div class="n">3</div><div><b>RFI</b><small>Written clarification of requirements and constraints</small></div></div>
-              <div class="next"><div class="n">4</div><div><b>Proposal v1.0</b><small>Phases, gates, estimate and commercial model</small></div></div>
-              <div class="box acc" style="margin-top:12px; padding:12px 16px;">
-                <div class="mono" style="font-size:12px; color:var(--vc-amber); text-transform:uppercase; letter-spacing:.06em;">Your discovery notes</div>
-                <div id="summary" style="font-size:17px; margin-top:4px;"></div>
-              </div>
+          <div class="row" style="grid-template-columns: minmax(0,1.15fr) minmax(0,0.85fr); align-items:start;">
+            <div class="box">
+              <div class="next"><div class="n">1</div><div><b>Взаємний NDA (1–2 робочі дні)</b><small>Підписуємо перед обміном схемами, механікою та деталями продукту</small></div></div>
+              <div class="next"><div class="n">2</div><div><b>60-хв технічне Discovery з Архітектором</b><small>Фіксуємо системні обмеження, межі безпеки та цільові ризики HARA</small></div></div>
+              <div class="next"><div class="n">3</div><div><b>Заповнення RFI та Architecture Sketch</b><small>Уточнюємо відкриті питання й визначаємо, що перевіряємо на етапі PoC</small></div></div>
+              <div class="next"><div class="n">4</div><div><b>Proposal v1.0 і запуск проєкту в Jira</b><small>Комерційна модель, фази з Gates, беклог Precondition та старт першого спринту</small></div></div>
             </div>
             <div style="display:flex; flex-direction:column; gap:14px; min-width:0;">
-              <div class="box" style="display:flex; gap:16px; align-items:center;">
-                <div class="qrplate" style="flex:0 0 auto;"><img src="../04-poster-and-cards/qr-company-site.svg" alt="QR code: VoltCore Embedded company site"></div>
-                <div style="min-width:0;"><div class="mono" style="font-size:14px; color:var(--vc-cyan); margin-bottom:6px;">SCAN &rarr; ONE-PAGER</div><div class="urlcap">https://sergey20062006.github.io/voltcore-embedded/company-site/</div></div>
+              <div class="box acc" style="display:flex; gap:16px; align-items:center;">
+                <div class="qrplate" style="flex:0 0 auto;"><img src="../04-poster-and-cards/qr-company-site.svg" alt="QR-код на сайт VoltCore Embedded"></div>
+                <div style="min-width:0;">
+                  <div class="mono" style="font-size:13px; color:var(--vc-cyan); margin-bottom:6px;">СКАНУЙТЕ &rarr; САЙТ КОМПАНІЇ</div>
+                  <div class="urlcap">https://sergey20062006.github.io/voltcore-embedded/company-site/</div>
+                </div>
               </div>
-              <div class="box" style="font-size:17px; overflow-wrap:anywhere;">
-                <div><b>Serhii Ivanchenko</b> &middot; Engagement Lead</div>
-                <div class="mono accent" style="font-size:15px;">s.ivanchenko@voltcore-embedded.io</div>
-                <div class="mono accent" style="font-size:15px;">contact@voltcore-embedded.io</div>
-                <div class="mono muted" style="font-size:14px; margin-top:4px;">+380 44 390 47 21 &middot; +48 71 880 84 19</div>
-                <div class="amber mono" style="font-size:14px; margin-top:4px;">Hall 4 &middot; Booth 4-518b</div>
+              <div class="box" style="font-size:16px; overflow-wrap:anywhere;">
+                <div style="font-weight:700; font-size:18px; margin-bottom:4px;">Іванченко Сергій Тарасович</div>
+                <div class="dim" style="font-size:14.5px; margin-bottom:8px;">Co-Founder &amp; Engagement Lead &middot; VoltCore Embedded</div>
+                <div class="mono accent" style="font-size:14.5px;">s.ivanchenko@voltcore-embedded.io</div>
+                <div class="mono accent" style="font-size:14.5px;">contact@voltcore-embedded.io</div>
+                <div class="mono muted" style="font-size:14px; margin-top:6px;">+380 44 390 47 21 (UA) &middot; +48 71 880 84 19 (PL)</div>
+                <div class="amber mono" style="font-size:14px; margin-top:6px;">embedded world 2027 &middot; Hall 4 &middot; Booth 4-518b</div>
               </div>
             </div>
           </div>
         </div>
-        <div class="slide-foot"><span>Thank you &mdash; embedded world 2027</span><span>Slide 12</span></div>
+        <div class="slide-foot"><span>Дякуємо за інтерес до VoltCore Embedded &middot; Готові до технічного діалогу</span><span>Слайд 12 / 12</span></div>
       </div>
-      <aside class="notes">
-        <p>Роль: Engagement Lead. Закриваю розмову конкретикою: NDA → технічне discovery → RFI → Proposal v1.0. Це перехід від дискусії до проєкту за Лекціями 11 і 12.</p>
-        <p>Блок «Your discovery notes» автоматично підтягує те, що клієнт обрав на слайді 2, та скільки пунктів питань закрито на слайді 11 — я використовую це як основу для follow-up листа протягом 24 годин.</p>
-        <p>Пропоную відсканувати QR (сайт-візитка) і домовляюся про слот для зустрічі, пропонуючи 2–3 варіанти часу.</p>
-      </aside>
     </section>
 
-  </div>
-
-  <div class="notes-drawer" id="notesDrawer">
-    <div class="notes-title">Нотатки доповідача (N)</div>
-    <div class="notes-body" id="notesBody"></div>
   </div>
 
   <div class="controls">
@@ -504,11 +587,10 @@
       <button type="button" id="btnNext">Далі &rarr;</button>
     </div>
     <div class="group">
-      <span class="hint muted mono" style="font-size:.74rem;">&larr; &rarr; Space &middot; Home/End &middot; N</span>
-      <button type="button" id="btnNotes">Нотатки (N)</button>
+      <span class="hint muted mono" style="font-size:.75rem;">&larr; &rarr; Space &middot; Home / End</span>
       <button type="button" id="btnPrint">Друк / PDF</button>
-      <a class="btn" href="../company-site/index.html">Сайт</a>
-      <a class="btn" href="../index.html">Досьє</a>
+      <a class="btn" href="../company-site/index.html">Сайт компанії</a>
+      <a class="btn" href="../index.html">Головне досьє</a>
     </div>
   </div>
 
@@ -517,92 +599,10 @@
     var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
     var total = slides.length;
     var stage = document.getElementById('stage');
-    var drawer = document.getElementById('notesDrawer');
-    var notesBody = document.getElementById('notesBody');
     var counter = document.getElementById('counter');
     var bar = document.getElementById('progressBar');
     var cur = 0;
 
-    var QUESTIONS = [
-      ['Pack voltage and capacity', 'e.g. 48 V / 120 Ah, 16S LiFePO4'],
-      ['Operating temperature range', 'storage, charge and discharge limits'],
-      ['Inverter protocol (CAN FD / CANopen)', 'bit rates, message set, isolation needs'],
-      ['Target certification', 'ISO 13849 PL d, IEC 62619, markets'],
-      ['Annual volumes', 'prototype, pilot and series quantities'],
-      ['Target PoC date', 'and any hard trade-show or customer deadline'],
-      ['Current BMS and its pain points', 'supplier, failures, missing documentation']
-    ];
-    var INTEREST_LABELS = {
-      cold: 'Cold-start battery failures',
-      cert: 'ISO 13849 / IEC 62619 certification',
-      can: 'CAN FD integration with traction inverter',
-      lock: 'Lock-in to black-box BMS suppliers'
-    };
-
-    function load(key, fallback) {
-      try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
-    }
-    function save(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-    }
-
-    var interests = load('vc-discovery-interests', []);
-    var checks = load('vc-discovery-checklist', []);
-
-    /* ---- Slide 2 chips ---- */
-    var chipEls = document.querySelectorAll('#chips .chip');
-    Array.prototype.forEach.call(chipEls, function (c) {
-      var k = c.getAttribute('data-key');
-      c.setAttribute('aria-pressed', interests.indexOf(k) > -1 ? 'true' : 'false');
-      c.addEventListener('click', function () {
-        var i = interests.indexOf(k);
-        if (i > -1) interests.splice(i, 1); else interests.push(k);
-        c.setAttribute('aria-pressed', i > -1 ? 'false' : 'true');
-        save('vc-discovery-interests', interests);
-        updateSummary();
-      });
-    });
-
-    /* ---- Slide 11 checklist ---- */
-    function buildChecks() {
-      var a = document.getElementById('checks-a');
-      var b = document.getElementById('checks-b');
-      QUESTIONS.forEach(function (q, idx) {
-        var lab = document.createElement('label');
-        lab.className = 'check' + (checks.indexOf(idx) > -1 ? ' done' : '');
-        var inp = document.createElement('input');
-        inp.type = 'checkbox';
-        inp.checked = checks.indexOf(idx) > -1;
-        var span = document.createElement('span');
-        span.innerHTML = '<b></b><small></small>';
-        span.querySelector('b').textContent = (idx + 1) + '. ' + q[0];
-        span.querySelector('small').textContent = q[1];
-        lab.appendChild(inp); lab.appendChild(span);
-        inp.addEventListener('change', function () {
-          var p = checks.indexOf(idx);
-          if (inp.checked && p === -1) checks.push(idx);
-          if (!inp.checked && p > -1) checks.splice(p, 1);
-          lab.className = 'check' + (inp.checked ? ' done' : '');
-          save('vc-discovery-checklist', checks);
-          updateSummary();
-        });
-        (idx < 4 ? a : b).appendChild(lab);
-      });
-    }
-    buildChecks();
-
-    /* ---- Slide 12 summary ---- */
-    function updateSummary() {
-      var el = document.getElementById('summary');
-      if (!el) return;
-      var names = interests.map(function (k) { return INTEREST_LABELS[k]; }).filter(Boolean);
-      var html = '<div><b>Interests:</b> ' + (names.length ? names.join('; ') : '<span class="muted">none selected on slide 2</span>') + '</div>' +
-                 '<div><b>Questions covered:</b> ' + checks.length + ' / ' + QUESTIONS.length + '</div>';
-      el.innerHTML = html;
-    }
-    updateSummary();
-
-    /* ---- Scaling ---- */
     function fit() {
       var w = stage.clientWidth, h = stage.clientHeight;
       var s = Math.min(w / 1280, h / 720);
@@ -612,47 +612,34 @@
       });
     }
 
-    /* ---- Navigation ---- */
     function show(i, fromHash) {
       cur = Math.max(0, Math.min(total - 1, i));
       slides.forEach(function (sl, idx) { sl.classList.toggle('active', idx === cur); });
-      var n = (cur + 1);
+      var n = cur + 1;
       counter.textContent = (n < 10 ? '0' : '') + n + ' / ' + total;
       bar.style.width = ((cur + 1) / total * 100) + '%';
-      var notes = slides[cur].querySelector('aside.notes');
-      notesBody.innerHTML = notes ? notes.innerHTML : '';
-      drawer.scrollTop = 0;
       if (!fromHash) {
         try { history.replaceState(null, '', '#' + n); } catch (e) { location.hash = '#' + n; }
       }
-      if (cur === total - 1) updateSummary();
       fit();
     }
+
     function fromHash() {
       var m = /^#(\d+)$/.exec(location.hash || '');
       return m ? parseInt(m[1], 10) - 1 : 0;
     }
-    function toggleNotes() {
-      drawer.classList.toggle('hidden');
-      fit();
-    }
 
     document.getElementById('btnPrev').addEventListener('click', function () { show(cur - 1); });
     document.getElementById('btnNext').addEventListener('click', function () { show(cur + 1); });
-    document.getElementById('btnNotes').addEventListener('click', toggleNotes);
     document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
 
     document.addEventListener('keydown', function (e) {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var k = e.key;
       if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); show(cur + 1); }
       else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(cur - 1); }
       else if (k === 'Home') { e.preventDefault(); show(0); }
       else if (k === 'End') { e.preventDefault(); show(total - 1); }
-      else if (k === 'n' || k === 'N') { toggleNotes(); }
     });
 
     window.addEventListener('hashchange', function () { show(fromHash(), true); });
