@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Клієнтська зустріч · NordLift Robotics GmbH — VoltCore Embedded</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
+  <style>
+    .doc-header {
+      border-bottom: 1px solid var(--vc-border);
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .doc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      margin: 28px 0;
+      padding: 30px;
+      border-radius: var(--vc-radius-lg);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.13) 0%, rgba(15, 23, 42, 0.96) 56%, rgba(245, 158, 11, 0.09) 100%);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .hero-title {
+      font-size: 2.05rem;
+      line-height: 1.2;
+      margin: 12px 0 8px;
+      font-weight: 800;
+    }
+    .hero-sub {
+      color: var(--vc-text-secondary);
+      max-width: 880px;
+      margin: 0;
+      font-size: 1rem;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .kpi-item {
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .kpi-val {
+      font-family: var(--vc-font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--vc-cyan);
+    }
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: var(--vc-text-muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    .section-block {
+      margin: 38px 0;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.32rem;
+      margin: 0 0 16px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-family: var(--vc-font-mono);
+      font-size: 0.85rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--vc-cyan-glow);
+      color: var(--vc-cyan);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .party-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .party-item {
+      padding: 12px 14px;
+      border-radius: var(--vc-radius-sm);
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--vc-border);
+    }
+    .party-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--vc-text-primary);
+    }
+    .party-role {
+      font-family: var(--vc-font-mono);
+      font-size: 0.78rem;
+      color: var(--vc-cyan);
+      margin: 2px 0 4px;
+    }
+    .party-desc {
+      font-size: 0.86rem;
+      color: var(--vc-text-secondary);
+    }
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .agenda-card {
+      background: var(--vc-surface);
+      border: 1px solid var(--vc-border);
+      border-top: 3px solid var(--vc-cyan);
+      border-radius: var(--vc-radius-sm);
+      padding: 16px;
+    }
+    .agenda-card:nth-child(3) {
+      border-top-color: var(--vc-amber);
+    }
+    .agenda-card:nth-child(4) {
+      border-top-color: var(--vc-emerald);
+    }
+    /* Interactive Transcript */
+    .transcript-shell {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .t-nav {
+      display: grid;
+      gap: 10px;
+    }
+    .t-tab {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 13px 15px;
+      color: var(--vc-text-primary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .t-tab:hover {
+      border-color: var(--vc-border-accent);
+    }
+    .t-tab.active {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: var(--vc-cyan);
+    }
+    .t-tab-time {
+      font-family: var(--vc-font-mono);
+      font-size: 0.75rem;
+      color: var(--vc-cyan);
+      margin-bottom: 4px;
+    }
+    .t-tab-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+    .t-pane {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.94) 0%, rgba(11, 17, 32, 0.97) 100%);
+      border: 1px solid var(--vc-border-accent);
+      border-radius: var(--vc-radius-md);
+      padding: 22px;
+      min-width: 0;
+    }
+    .t-head {
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--vc-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .t-turns {
+      display: grid;
+      gap: 14px;
+    }
+    .t-turn {
+      padding: 12px 15px;
+      border-radius: var(--vc-radius-sm);
+      border-left: 3px solid var(--vc-cyan);
+      background: rgba(30, 41, 59, 0.45);
+    }
+    .t-turn.client {
+      border-left-color: var(--vc-amber);
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .t-speaker {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+      font-size: 0.84rem;
+    }
+    .t-speaker strong {
+      color: var(--vc-text-primary);
+    }
+    .t-side {
+      font-family: var(--vc-font-mono);
+      font-size: 0.74rem;
+      color: var(--vc-text-muted);
+    }
+    .t-say {
+      font-size: 0.92rem;
+      color: var(--vc-text-secondary);
+      line-height: 1.58;
+    }
+    .footer-note {
+      margin: 44px 0 36px;
+      padding: 20px 24px;
+      border-top: 1px solid var(--vc-border);
+      color: var(--vc-text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 920px) {
+      .doc-header { position: static; }
+      .kpi-strip, .agenda-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .transcript-shell { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero-box { padding: 20px; }
+      .hero-title { font-size: 1.58rem; }
+      .kpi-strip, .agenda-grid { grid-template-columns: minmax(0, 1fr); }
+      .t-pane { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="vc-container doc-header-inner">
+      <a href="../index.html" style="display:flex; align-items:center; gap:12px;">
+        <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
+      </a>
+      <div class="header-actions">
+        <a class="vc-btn vc-btn-outline" href="../index.html">&larr; На головний портал</a>
+        <a class="vc-btn vc-btn-outline" href="../06-travel/index.html">Поїздка до Нюрнберга</a>
+        <a class="vc-btn vc-btn-primary" href="meeting-minutes.html">Протокол зустрічі (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-container">
+    <section class="hero-box">
+      <span class="vc-badge vc-badge-amber">Переговори із замовником · Проєкт NL-BMS48</span>
+      <h1 class="hero-title">Технічне discovery з компанією NordLift Robotics GmbH</h1>
+      <p class="hero-sub">
+        Після особистого знайомства на стенді № 4-518b у Нюрнберзі та підписання двостороннього договору про нерозголошення (NDA) команди <strong>VoltCore Embedded</strong> і <strong>NordLift Robotics GmbH</strong> (німецький виробник автономних складських роботів-навантажувачів) провели 60-хвилинний технічний розбір задач для розробки морозостійкої системи керування батареєю <code>48V / 120Ah Smart BMS</code>.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="kpi-val">29.03.2027 · 60 хв</div>
+          <div class="kpi-lbl">Онлайн-зустріч Microsoft Teams (після підписання NDA 25.03)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">NordLift Robotics</div>
+          <div class="kpi-lbl">Гамбург, Німеччина · 420+ роботів у клієнтських парках, 180 шт./рік</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-amber);">48V / 120Ah · -25 °C</div>
+          <div class="kpi-lbl">LiFePO4 батарея, шина CAN FD та сертифікація ISO 13849-1 PL d</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-emerald);">Старт підготовки RFI</div>
+          <div class="kpi-lbl">Узгоджено вимоги до прототипу (PoC) і графік підготовки оферти</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: CLIENT CONTEXT & PARTICIPANTS -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">01</span> Профіль замовника та учасники переговорів</h2>
+      <div class="vc-card vc-card-accent" style="margin-bottom:20px;">
+        <span class="vc-badge" style="margin-bottom:10px;">Бізнес-контекст замовника</span>
+        <h3 style="margin:0 0 8px;">Чому NordLift Robotics GmbH шукає нового R&amp;D-партнера</h3>
+        <p style="margin:0; font-size:0.93rem; color:var(--vc-text-secondary);">
+          <strong>NordLift Robotics GmbH</strong> виготовляє автономні складські роботи-навантажувачі вантажопідйомністю до 1,5 тонни для логістичних терміналів глибокого заморожування в Німеччині та Нідерландах (температура роботи від <code>-25 °C</code> до <code>+40 °C</code>). На поточному поколінні роботів встановлено серійний сторонній модуль керування батареєю без відкритих схем і коду, через який у холодних камерах фіксуються обриви зв’язку по шині CAN та блокування заряду, а замовник не може пройти незалежний аудит безпеки в лабораторії <strong>TÜV Rheinland</strong>.
+        </p>
+      </div>
+
+      <div class="vc-grid-2">
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-amber" style="margin-bottom:12px;">Команда замовника · NordLift Robotics GmbH</span>
+          <ul class="party-list">
+            <li class="party-item">
+              <div class="party-name">Dr. Markus Weber</div>
+              <div class="party-role">Head of Mechatronics &amp; Embedded Platform</div>
+              <div class="party-desc">Керівник мехатроніки та вбудованих систем. Ініціював зустріч після демонстрації плати <code>VC-BMS48</code> у Нюрнберзі; формулює технічні симптоми та вимоги шини CAN FD.</div>
+            </li>
+            <li class="party-item">
+              <div class="party-name">Lukas Hahn</div>
+              <div class="party-role">Lead Functional Safety Engineer</div>
+              <div class="party-desc">Провідний інженер із функціональної безпеки. Відповідає за оцінку небезпек (HARA), вимоги стандарту <code>ISO 13849-1 PL d</code> та підготовку роботів до сертифікації TÜV.</div>
+            </li>
+            <li class="party-item">
+              <div class="party-name">Hannah Lindner</div>
+              <div class="party-role">VP of Engineering &amp; Procurement</div>
+              <div class="party-desc">Віцепрезидентка з інжинірингу та закупівель. Погоджує бюджет, права власності на розробку (Foreground IP), контракт із польською юрособою та строки виходу на серію.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-emerald" style="margin-bottom:12px;">Команда виконавця · VoltCore Embedded</span>
+          <ul class="party-list">
+            <li class="party-item">
+              <div class="party-name">Іванченко Сергій Тарасович</div>
+              <div class="party-role">Co-Founder &amp; Engagement Lead</div>
+              <div class="party-desc">Співзасновник і керівник партнерських проєктів. Модерує зустріч, фіксує бізнес-обмеження замовника, умови передачі інтелектуальної власності та наступні кроки.</div>
+            </li>
+            <li class="party-item">
+              <div class="party-name">Дмитро Бондаренко</div>
+              <div class="party-role">Principal System Architect &amp; FuSa Lead</div>
+              <div class="party-desc">Головний системний архітектор. Проводить технічне опитування, пояснює апаратне розмикання контакторів без участі мікроконтролера та контур передпідігріву.</div>
+            </li>
+            <li class="party-item">
+              <div class="party-name">Олена Ковальчук, PMP</div>
+              <div class="party-role">Delivery Manager</div>
+              <div class="party-desc">Керівниця управління проєктами. Структурує фази розробки з контрольними точками приймання (Gates) і формує анкету первинного запиту (RFI) для точного кошторису.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: AGENDA -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">02</span> Порядок денний (Agenda) 60-хвилинної зустрічі</h2>
+      <div class="agenda-grid">
+        <div class="agenda-card">
+          <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">00:00 – 10:00</div>
+          <h3 style="margin:6px 0; font-size:1rem;">1. Контекст і цілі</h3>
+          <p style="margin:0; font-size:0.85rem; color:var(--vc-text-muted);">Підтвердження взаємного NDA, бізнес-цілі NordLift (180 роботів/рік) і вимоги 100% передачі власності на розробку.</p>
+        </div>
+        <div class="agenda-card">
+          <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">10:00 – 30:00</div>
+          <h3 style="margin:6px 0; font-size:1rem;">2. Технічне discovery</h3>
+          <p style="margin:0; font-size:0.85rem; color:var(--vc-text-muted);">Розбір відмов у морозильних складах (-25 °C), параметри батареї 48V/120Ah, завади від інвертора 3,5 кВт та габарити відсіку.</p>
+        </div>
+        <div class="agenda-card">
+          <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-amber);">30:00 – 48:00</div>
+          <h3 style="margin:6px 0; font-size:1rem;">3. Безпека та PoC</h3>
+          <p style="margin:0; font-size:0.85rem; color:var(--vc-text-muted);">Апаратне аварійне відключення за ISO 13849-1 PL d, аналіз небезпек HARA та критерії приймання першого прототипу (PoC).</p>
+        </div>
+        <div class="agenda-card">
+          <div class="vc-mono" style="font-size:0.76rem; color:var(--vc-emerald);">48:00 – 60:00</div>
+          <h3 style="margin:6px 0; font-size:1rem;">4. План і комерція</h3>
+          <p style="margin:0; font-size:0.85rem; color:var(--vc-text-muted);">Європейський контракт через Польщу, поетапне ціноутворення, перелік 7 питань анкети RFI та графік комерційної оферти.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: INTERACTIVE TRANSCRIPT -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">03</span> Ключові фрагменти технічної розмови (стенограма discovery)</h2>
+      <div class="transcript-shell">
+        <div class="t-nav" role="tablist" aria-label="Блоки технічної зустрічі">
+          <button type="button" class="t-tab active" data-block="0">
+            <div class="t-tab-time">Блок 1 · 00:00 – 10:00</div>
+            <div class="t-tab-title">Контекст проєкту та інтелектуальна власність</div>
+          </button>
+          <button type="button" class="t-tab" data-block="1">
+            <div class="t-tab-time">Блок 2 · 10:00 – 30:00</div>
+            <div class="t-tab-title">Відмови при -25 °C, струми й шина CAN FD</div>
+          </button>
+          <button type="button" class="t-tab" data-block="2">
+            <div class="t-tab-time">Блок 3 · 30:00 – 48:00</div>
+            <div class="t-tab-title">Функціональна безпека (ISO 13849 PL d) та TÜV</div>
+          </button>
+          <button type="button" class="t-tab" data-block="3">
+            <div class="t-tab-time">Блок 4 · 48:00 – 60:00</div>
+            <div class="t-tab-title">Етапи PoC, модель оплати та запуск RFI</div>
+          </button>
+        </div>
+
+        <div class="t-pane" id="transcriptPane"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CAPTURED SPECS & OPEN RFI QUESTIONS -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">04</span> Зафіксовані параметри проєкту NL-BMS48 та відкриті питання для RFI</h2>
+      <div class="vc-table-wrap">
+        <table class="vc-table">
+          <thead>
+            <tr>
+              <th>Категорія</th>
+              <th>Що вже підтверджено на зустрічі 29.03.2027</th>
+              <th>Що потрібно уточнити в анкеті RFI (до 02.04)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Акумулятор та струми</strong></td>
+              <td>16S LiFePO4, 48 В номінал (40–58,4 В), 120 А·год; номінальний струм 120 А, піковий пусковий струм 220 А (до 10 с).</td>
+              <td>Точна марка комірок і допустимий струм рекуперації при температурі від 0 °C до +5 °C.</td>
+            </tr>
+            <tr>
+              <td><strong>Тепловий контур (-25 °C)</strong></td>
+              <td>Робота в морозильних складах -25 °C ... +40 °C; обов’язкова заборона заряду нижче 0 °C і активний передпідігрів.</td>
+              <td>Опір і номінальна потужність наявних нагрівальних плівок у батарейному боксі (12 В чи 48 В живлення).</td>
+            </tr>
+            <tr>
+              <td><strong>Механіка та захист корпусу</strong></td>
+              <td>Посадковий відсік орієнтовно 280×190×65 мм, захист від конденсату при виїзді з морозильної камери.</td>
+              <td>3D-модель (формат STEP) батарейного відсіку та точний тип силових і сигнальних роз’ємів (TE / Amphenol).</td>
+            </tr>
+            <tr>
+              <td><strong>Шина зв’язку та інвертор</strong></td>
+              <td>Гальванічно ізольована шина CAN FD (500 кбіт/с / 2 Мбіт/с) із роботою поруч із тяговим інвертором 3,5 кВт.</td>
+              <td>Модель тягового контролера/інвертора та файл опису повідомлень шини (DBC або CANopen EDS).</td>
+            </tr>
+            <tr>
+              <td><strong>Безпека та сертифікація</strong></td>
+              <td>Цільові стандарти: ISO 13849-1 Cat. 3 PL d, батарейний стандарт IEC 62619, аудит у TÜV Rheinland.</td>
+              <td>Поточна матриця небезпек робота (верхній рівень HARA) та планова дата подачі на сертифікацію.</td>
+            </tr>
+            <tr>
+              <td><strong>Прототипи та обсяги</strong></td>
+              <td>Річна потреба NordLift — 180 нових роботів; обов’язкова 100% передача прав власності (Foreground IP).</td>
+              <td>Необхідна кількість дослідних зразків для PoC (3 чи 5 комплектів) та цільова дата старту пілоту.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 05: ACTION ITEMS & BRIDGE -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">05</span> Узгоджений план дій після зустрічі (Action Items)</h2>
+      <div class="vc-grid-2">
+        <div class="vc-card vc-card-accent">
+          <span class="vc-badge vc-badge-emerald">Відповідальність VoltCore Embedded</span>
+          <ul style="margin:12px 0 0; padding-left:18px; font-size:0.92rem; color:var(--vc-text-secondary); display:grid; gap:8px;">
+            <li><strong>30.03.2027 (С. Іванченко):</strong> надіслати офіційний підсумковий лист (Follow-up) із протоколом зустрічі та анкетою первинного запиту (RFI) для заповнення.</li>
+            <li><strong>06.04.2027 (Д. Бондаренко):</strong> підготувати попередній архітектурний опис модуля <code>NL-BMS48</code> із межами аналізу небезпек HARA для прототипу (PoC).</li>
+            <li><strong>07.04.2027 (О. Ковальчук і С. Іванченко):</strong> сформувати комерційну пропозицію (<code>Proposal v1.0</code>) із 4 фазами, контрольними точками (Gates) і розрахунком бюджету.</li>
+          </ul>
+        </div>
+
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-amber">Очікуємо від NordLift Robotics GmbH</span>
+          <ul style="margin:12px 0 16px; padding-left:18px; font-size:0.92rem; color:var(--vc-text-secondary); display:grid; gap:8px;">
+            <li><strong>02.04.2027 (Dr. M. Weber та L. Hahn):</strong> повернути заповнену анкету RFI, 3D-креслення відсіку (STEP) та опис шини CAN FD.</li>
+            <li><strong>09.04.2027 (H. Lindner):</strong> провести спільне рев’ю комерційної пропозиції та узгодити запуск першої фази робіт.</li>
+          </ul>
+          <a class="vc-btn vc-btn-primary" href="meeting-minutes.html">Відкрити офіційний протокол зустрічі (PDF) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>VoltCore Embedded &times; NordLift Robotics GmbH · Технічне discovery (Проєкт NL-BMS48)</span>
+      <span class="vc-mono"><a href="../index.html">&larr; На головний портал</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var blocks = [
+        {
+          title: 'Блок 1 · Контекст проєкту та права інтелектуальної власності',
+          badge: '00:00 – 10:00',
+          turns: [
+            {
+              side: 'VoltCore · С. Іванченко',
+              isClient: false,
+              text: 'Дякуємо, що знайшли час після нашої розмови в Нюрнберзі та підписали взаємний NDA 25 березня. Мета сьогоднішнього дзвінка — зафіксувати реальні умови роботи ваших роботів у морозильних складах, розібрати вимоги до безпеки з боку Лукаса та зрозуміти, як має виглядати перший робочий прототип (PoC).'
+            },
+            {
+              side: 'NordLift · H. Lindner (VP Engineering & Procurement)',
+              isClient: true,
+              text: 'Для нас принципово важливі дві речі ще до старту. По-перше, ми плануємо випускати близько 180 навантажувачів на рік і хочемо позбутися залежності від поточного постачальника BMS, який не дає ані схем, ані коду. Тобто всі результати розробки мають повністю належати NordLift. По-друге, нам потрібен договір у юрисдикції ЄС.'
+            },
+            {
+              side: 'VoltCore · С. Іванченко',
+              isClient: false,
+              text: 'Підтверджуємо обидва пункти: контракт укладаємо безпосередньо через нашу польську компанію <strong>VoltCore Embedded Sp. z o.o.</strong> у Вроцлаві з розрахунками в євро. Усі кастомні схеми Altium, перелік деталей та вихідний код прошивки (Foreground IP) на 100% переходять у власність NordLift Robotics.'
+            }
+          ]
+        },
+        {
+          side: 'block2',
+          title: 'Блок 2 · Технічні проблеми при -25 °C, струми та завади шини CAN FD',
+          badge: '10:00 – 30:00',
+          turns: [
+            {
+              side: 'NordLift · Dr. M. Weber (Head of Mechatronics)',
+              isClient: true,
+              text: 'Наша головна біль у польових умовах: коли робот виїжджає з камери заморозки -25 °C у зону завантаження +10 °C, на роз’ємах осідає конденсат, а при рекуперативному гальмуванні тягового привода 3,5 кВт чинна BMS або пропускає заряд у холодні комірки, або взагалі «відвалюється» по шині CAN, зупиняючи навантажувач посеред проходу.'
+            },
+            {
+              side: 'VoltCore · Д. Бондаренко (Principal System Architect)',
+              isClient: false,
+              text: 'Це класичний сценарій без гальванічної розв’язки та керованого передпідігріву. Уточніть, будь ласка, параметри самої батареї: яка конфігурація комірок, номінальний і піковий струм та які габарити є всередині батарейного блока?'
+            },
+            {
+              side: 'NordLift · Dr. M. Weber',
+              isClient: true,
+              text: 'Збірка 16S LiFePO4, 48 В номінал, ємність 120 А·год. Робочий струм під навантаженням — до 120 А, піковий пусковий при підйомі палети 1,5 т — до 220 А протягом 8–10 секунд. Посадкове місце під плату — приблизно 280×190×65 мм, у боксі вже закладені нагрівальні плівки, але керуються вони примітивним реле. Нам потрібна ізольована шина <strong>CAN FD</strong> на 2 Мбіт/с.'
+            },
+            {
+              side: 'VoltCore · Д. Бондаренко',
+              isClient: false,
+              text: 'Наша референс-платформа <code>VC-BMS48</code> якраз побудована на мікроконтролері <code>STM32G474</code> і вимірювальному чипі <code>TI BQ76952</code> із гальванічним бар’єром 2,5 кВ на шині CAN FD і окремим ШІМ-каналом керування нагрівачами. Додатково ми закриваємо плату вологозахисним компаундом, щоб уникнути проблем від конденсату.'
+            }
+          ]
+        },
+        {
+          title: 'Блок 3 · Функціональна безпека (ISO 13849-1 PL d) та підготовка до TÜV',
+          badge: '30:00 – 48:00',
+          turns: [
+            {
+              side: 'NordLift · L. Hahn (Lead Functional Safety Engineer)',
+              isClient: true,
+              text: 'Для мене критичне питання як для інженера з безпеки: наш робот сертифікується за <strong>ISO 13849-1 Cat. 3 PL d</strong>, а сама батарея — за <strong>IEC 62619</strong>. Як ми доведемо аудиторам TÜV Rheinland, що при зависанні мікроконтролера або короткому замиканні силові контактори гарантовано розімкнуться?'
+            },
+            {
+              side: 'VoltCore · Д. Бондаренко',
+              isClient: false,
+              text: 'Ми ніколи не покладаємо захисне відключення лише на програмний код. У нашій архітектурі використовується <strong>двоканальний апаратний тракт Safe Cutoff</strong>: апаратні компаратори мікросхеми AFE та незалежний зовнішній віконний Watchdog-таймер здатні розімкнути два послідовні силові ключі / контактори напряму, без участі основного MCU. Плюс додаємо схему контролю зворотного зв’язку на випадок злипання контактів.'
+            },
+            {
+              side: 'NordLift · L. Hahn',
+              isClient: true,
+              text: 'Чудово. А чи вкладеться це в розумний бюджет уже на етапі першого прототипу (PoC)? Не хотілося б витрачати місяці на повну сертифікаційну бюрократію, поки не перевіримо плату в холодильній камері.'
+            },
+            {
+              side: 'VoltCore · Д. Бондаренко',
+              isClient: false,
+              text: 'Саме так ми й працюємо: для прототипу (PoC) проводимо сфокусований аналіз небезпек <strong>HARA</strong>, закладаємо правильні апаратні тракти захисту на платі вже з першої ревізії, а повний пакет таблиць FMEDA та матриці трасування для TÜV готуємо на фазі передсерійного зразка (MVP) після підтвердження роботи в клімат-камері.'
+            }
+          ]
+        },
+        {
+          title: 'Блок 4 · Фази розробки, комерційна модель і запуск RFI',
+          badge: '48:00 – 60:00',
+          turns: [
+            {
+              side: 'NordLift · H. Lindner',
+              isClient: true,
+              text: 'Такий поетапний підхід нам підходить. Як ви структуруєте фінансову модель і що вам потрібно від нашої команди, щоб підготувати реалістичну комерційну пропозицію?'
+            },
+            {
+              side: 'VoltCore · О. Ковальчук (Delivery Manager)',
+              isClient: false,
+              text: 'Ми ділимо шлях на 4 зрозумілі фази з контрольними точками приймання (<strong>Gates</strong>): 1) Архітектура й аналіз небезпек HARA, 2) Апаратний прототип PoC у кліматичній камері, 3) Передсерійний зразок MVP та стендові тести HIL, 4) Передача документації на завод. Власний інжиніринг на чітких етапах фіксуємо за <strong>Fixed Price</strong>, а закупівлю компонентів і послуги зовнішніх лабораторій — прозоро за фактичними рахунками (<strong>T&amp;M</strong>).'
+            },
+            {
+              side: 'VoltCore · С. Іванченко',
+              isClient: false,
+              text: 'Завтра вранці я надішлю протокол цієї зустрічі й коротку анкету на 7 пунктів (RFI). Якщо ви зможете повернути її до 2 квітня разом із моделлю відсіку та описом шини інвертора, то до 7 квітня ми надамо детальну технічну й комерційну пропозицію <code>Proposal v1.0</code>.'
+            },
+            {
+              side: 'NordLift · Dr. M. Weber',
+              isClient: true,
+              text: 'Домовилися! До 2 квітня зберемо дані від нашої команди електроприводів і надішлемо заповнену анкету.'
+            }
+          ]
+        }
+      ];
+
+      var tabs = document.querySelectorAll('.t-tab');
+      var pane = document.getElementById('transcriptPane');
+
+      function renderBlock(idx) {
+        var b = blocks[idx];
+        var turnsHtml = b.turns.map(function (t) {
+          return (
+            '<div class="t-turn ' + (t.isClient ? 'client' : '') + '">' +
+              '<div class="t-speaker">' +
+                '<strong>' + t.side + '</strong>' +
+                '<span class="t-side">' + (t.isClient ? 'ЗАМОВНИК' : 'VOLTCORE') + '</span>' +
+              '</div>' +
+              '<div class="t-say">' + t.text + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        pane.innerHTML =
+          '<div class="t-head">' +
+            '<h3 style="margin:0; font-size:1.08rem;">' + b.title + '</h3>' +
+            '<span class="vc-badge">' + b.badge + '</span>' +
+          '</div>' +
+          '<div class="t-turns">' + turnsHtml + '</div>';
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          renderBlock(Number(tab.getAttribute('data-block')));
+        });
+      });
+
+      renderBlock(0);
+    })();
+  </script>
+</body>
+</html>

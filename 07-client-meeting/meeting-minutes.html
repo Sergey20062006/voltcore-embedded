@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Протокол зустрічі MOM-NL-2027-0329 — NordLift Robotics GmbH &times; VoltCore Embedded</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --bg-soft: #F8FAFC;
+      --cyan: #0891B2;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: #0B1120;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    .toolbar {
+      max-width: 880px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar a,
+    .toolbar button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      background: #0F172A;
+      color: #F8FAFC;
+    }
+    .toolbar button.primary {
+      background: #06B6D4;
+      color: #041019;
+      border-color: #06B6D4;
+    }
+    .sheet {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 38px 42px;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+      overflow: hidden;
+    }
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+      flex-wrap: wrap;
+    }
+    .doc-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .doc-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .doc-meta {
+      text-align: right;
+      font-size: 0.84rem;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+    }
+    .box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .box h2 {
+      margin: 0 0 8px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .section-h {
+      font-size: 1rem;
+      margin: 20px 0 8px;
+      font-weight: 700;
+    }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tr-last td { border-bottom: none; }
+    .nda-note {
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      font-size: 0.85rem;
+      margin-top: 16px;
+    }
+    .foot {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 680px) {
+      .sheet { padding: 24px 18px; }
+      .doc-meta { text-align: left; }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; padding: 12mm; border-radius: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">&larr; Назад до сторінки зустрічі</a>
+    <button type="button" class="primary" onclick="window.print()">Друк / Зберегти PDF</button>
+  </div>
+
+  <main class="sheet">
+    <div class="doc-top">
+      <div>
+        <div class="doc-title">Протокол технічної зустрічі (Meeting Minutes)</div>
+        <p class="doc-sub">
+          <strong>Проєкт NL-BMS48:</strong> морозостійка 48V Smart BMS для складських роботів<br>
+          <strong>Формат:</strong> 60-хв відеозустріч Microsoft Teams (після підписання NDA від 25.03.2027)
+        </p>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Документ №:</strong> <span class="mono">MOM-NL-2027-0329</span></div>
+        <div><strong>Дата / Час:</strong> <span class="mono">29.03.2027 · 11:00–12:00 CET</span></div>
+        <div><strong>Статус:</strong> <span class="mono" style="color:var(--emerald);">Погоджено сторонами</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h2>Замовник: NordLift Robotics GmbH (Гамбург)</h2>
+        &bull; <strong>Dr. Markus Weber</strong> — керівник мехатроніки та вбудованих платформ<br>
+        &bull; <strong>Hannah Lindner</strong> — віцепрезидентка з інжинірингу та закупівель<br>
+        &bull; <strong>Lukas Hahn</strong> — провідний інженер із функціональної безпеки
+      </div>
+      <div class="box">
+        <h2>Виконавець: VoltCore Embedded (Київ / Вроцлав)</h2>
+        &bull; <strong>Сергій Іванченко</strong> — співзасновник і керівник партнерських проєктів<br>
+        &bull; <strong>Дмитро Бондаренко</strong> — головний системний архітектор та керівник FuSa<br>
+        &bull; <strong>Олена Ковальчук</strong> — керівниця управління проєктами (PMP)
+      </div>
+    </div>
+
+    <div class="section-h">1. Ключові зафіксовані інженерні вимоги (Проєкт NL-BMS48)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th>Узгоджене значення / Обмеження</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Акумуляторна збірка</strong></td>
+            <td>16S LiFePO4, номінальна напруга 48 В (діапазон 40–58,4 В), ємність 120 А·год (~6,1 кВт·год), робочий струм розряду 120 А, піковий пусковий струм 220 А (до 10 с).</td>
+          </tr>
+          <tr>
+            <td><strong>Температурні умови</strong></td>
+            <td>Безперервна робота у морозильних складах при <strong>-25 °C ... +40 °C</strong>. Апаратно-програмна заборона заряду при температурі комірок нижче 0 °C з автоматичним запуском контуру передпідігріву.</td>
+          </tr>
+          <tr>
+            <td><strong>Комунікація та завади</strong></td>
+            <td>Гальванічно ізольована шина <strong>CAN FD</strong> (500 кбіт/с арбітраж / 2 Мбіт/с дані), резервний канал CANopen, захист від синфазних завад тягового інвертора потужністю 3,5 кВт та конденсату.</td>
+          </tr>
+          <tr>
+            <td><strong>Функціональна безпека</strong></td>
+            <td>Цільовий рівень <strong>ISO 13849-1 Cat. 3 PL d</strong> та батарейний стандарт <strong>IEC 62619</strong>; двоканальне апаратне розмикання силових контакторів без участі мікроконтролера + діагностика залипання контактів.</td>
+          </tr>
+          <tr class="tr-last">
+            <td><strong>Права власності та контракт</strong></td>
+            <td>100% створеного проєктного коду, схем Altium та документації (Foreground IP) переходять до NordLift Robotics GmbH. Договір у праві ЄС через польську юрособу <em>VoltCore Embedded Sp. z o.o.</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-h">2. План дій та відповідальні (Action Items)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Дія</th>
+            <th>Відповідальний</th>
+            <th>Термін</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">1</td>
+            <td>Надіслати офіційний підсумковий лист (Follow-up) з цим протоколом та порожньою анкетою первинного запиту (RFI).</td>
+            <td>Сергій Іванченко (VoltCore)</td>
+            <td class="mono">30.03.2027</td>
+          </tr>
+          <tr>
+            <td class="mono">2</td>
+            <td>Заповнити анкету RFI: уточнити габарити посадкового відсіку, точну модель інвертора, файл опису шини (DBC/EDS), профіль обігрівачів і кількість зразків PoC (3 чи 5 шт.).</td>
+            <td>Dr. Markus Weber &amp; Lukas Hahn (NordLift)</td>
+            <td class="mono">02.04.2027</td>
+          </tr>
+          <tr>
+            <td class="mono">3</td>
+            <td>Підготувати попередній архітектурний ескіз (Architecture Description) з межами аналізу небезпек HARA для прототипу (PoC).</td>
+            <td>Дмитро Бондаренко (VoltCore)</td>
+            <td class="mono">06.04.2027</td>
+          </tr>
+          <tr class="tr-last">
+            <td class="mono">4</td>
+            <td>Сформувати та надіслати комерційну пропозицію (Proposal v1.0) із 4 фазами, контрольними точками (Gates) та гібридною моделлю вартості.</td>
+            <td>Олена Ковальчук &amp; Сергій Іванченко</td>
+            <td class="mono">07.04.2027</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nda-note">
+      <strong>Конфіденційність (NDA):</strong> Усі технічні деталі, передані під час зустрічі 29.03.2027, охороняються чинним двостороннім договором про нерозголошення <code>NDA-NL-VC-20270325</code> між NordLift Robotics GmbH та VoltCore Embedded Sp. z o.o.
+    </div>
+
+    <div class="foot">
+      <span>VoltCore Embedded &times; NordLift Robotics GmbH · Протокол технічного discovery</span>
+      <span class="mono">MOM-NL-2027-0329</span>
+    </div>
+  </main>
+</body>
+</html>
