@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Follow-up комунікація та збір вимог RFI — NordLift Robotics GmbH</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
+  <style>
+    .doc-header {
+      border-bottom: 1px solid var(--vc-border);
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .doc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      margin: 28px 0;
+      padding: 30px;
+      border-radius: var(--vc-radius-lg);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.13) 0%, rgba(15, 23, 42, 0.96) 56%, rgba(16, 185, 129, 0.09) 100%);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .hero-title {
+      font-size: 2.05rem;
+      line-height: 1.2;
+      margin: 12px 0 8px;
+      font-weight: 800;
+    }
+    .hero-sub {
+      color: var(--vc-text-secondary);
+      max-width: 880px;
+      margin: 0;
+      font-size: 1rem;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .kpi-item {
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .kpi-val {
+      font-family: var(--vc-font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--vc-cyan);
+    }
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: var(--vc-text-muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    .section-block {
+      margin: 38px 0;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.32rem;
+      margin: 0 0 16px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-family: var(--vc-font-mono);
+      font-size: 0.85rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--vc-cyan-glow);
+      color: var(--vc-cyan);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .email-shell {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .email-list {
+      display: grid;
+      gap: 10px;
+    }
+    .email-tab {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 13px 15px;
+      color: var(--vc-text-primary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+    .email-tab:hover {
+      border-color: var(--vc-border-accent);
+    }
+    .email-tab.active {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: var(--vc-cyan);
+    }
+    .email-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.76rem;
+      font-family: var(--vc-font-mono);
+    }
+    .email-dir {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .email-dir-out {
+      background: var(--vc-amber-glow);
+      color: var(--vc-amber);
+    }
+    .email-dir-in {
+      background: var(--vc-emerald-glow);
+      color: var(--vc-emerald);
+    }
+    .email-tab-subj {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+    .email-tab-from {
+      font-size: 0.8rem;
+      color: var(--vc-text-muted);
+    }
+    .email-pane {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(11, 17, 32, 0.96) 100%);
+      border: 1px solid var(--vc-border-accent);
+      border-radius: var(--vc-radius-md);
+      padding: 24px;
+      min-width: 0;
+    }
+    .email-head {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--vc-border);
+    }
+    .email-head h3 {
+      margin: 8px 0 10px;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+    .email-meta-grid {
+      display: grid;
+      gap: 5px;
+      font-size: 0.84rem;
+      color: var(--vc-text-secondary);
+    }
+    .email-body {
+      font-size: 0.93rem;
+      color: var(--vc-text-secondary);
+      line-height: 1.65;
+    }
+    .email-body p {
+      margin: 0 0 12px;
+    }
+    .email-body ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+    .email-attach {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--vc-border);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .attach-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--vc-border);
+      font-family: var(--vc-font-mono);
+      font-size: 0.78rem;
+      color: var(--vc-text-primary);
+    }
+    .footer-note {
+      margin: 44px 0 36px;
+      padding: 20px 24px;
+      border-top: 1px solid var(--vc-border);
+      color: var(--vc-text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 920px) {
+      .doc-header { position: static; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .email-shell { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero-box { padding: 20px; }
+      .hero-title { font-size: 1.58rem; }
+      .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="vc-container doc-header-inner">
+      <a href="../index.html" style="display:flex; align-items:center; gap:12px;">
+        <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
+      </a>
+      <div class="header-actions">
+        <a class="vc-btn vc-btn-outline" href="../index.html">&larr; На головний портал</a>
+        <a class="vc-btn vc-btn-outline" href="../07-client-meeting/index.html">Зустріч discovery</a>
+        <a class="vc-btn vc-btn-primary" href="rfi-filled.html">Заповнена анкета RFI (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-container">
+    <section class="hero-box">
+      <span class="vc-badge vc-badge-emerald">Комунікація після зустрічі · Збір технічних даних RFI</span>
+      <h1 class="hero-title">Follow-up листування та заповнена анкета RFI від NordLift Robotics</h1>
+      <p class="hero-sub">
+        Системна подальша комунікація між <strong>VoltCore Embedded</strong> та німецьким виробником складських роботів <strong>NordLift Robotics GmbH</strong> після технічної зустрічі 29 березня. У результаті замовник надав повністю заповнену анкету первинного запиту (<strong>RFI</strong>), 3D-модель батарейного відсіку та опис повідомлень шини <code>CAN FD</code> для формування точної архітектури й комерційної пропозиції.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="kpi-val">30.03 – 05.04.2027</div>
+          <div class="kpi-lbl">4 офіційні листи (від протоколу до слоту фінального рев’ю)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-emerald);">RFI: 7 / 7 заповнено</div>
+          <div class="kpi-lbl">Передано комірки CATL 120Ah, інвертор Curtis, 3D STEP і DBC</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-amber);">5 комплектів PoC</div>
+          <div class="kpi-lbl">Перша партія прототипів + прогноз серії 180 роботів на рік</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">07.04 → 09.04.2027</div>
+          <div class="kpi-lbl">Подача Proposal v1.0 та спільна презентація умов клієнту</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: FOLLOW-UP EMAIL THREAD -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">01</span> Офіційний ланцюжок листів після зустрічі (30 березня — 5 квітня 2027)</h2>
+      <div class="email-shell">
+        <div class="email-list" role="tablist" aria-label="Листування після технічної зустрічі">
+          <button type="button" class="email-tab active" data-mail="0">
+            <div class="email-tab-top">
+              <span class="email-dir email-dir-out">Вихідний</span>
+              <span>30.03.2027</span>
+            </div>
+            <div class="email-tab-subj">Протокол зустрічі MOM-NL-2027-0329 та анкета RFI (7 пунктів)</div>
+            <div class="email-tab-from">С. Іванченко &rarr; NordLift Robotics GmbH</div>
+          </button>
+
+          <button type="button" class="email-tab" data-mail="1">
+            <div class="email-tab-top">
+              <span class="email-dir email-dir-in">Вхідний</span>
+              <span>02.04.2027</span>
+            </div>
+            <div class="email-tab-subj">Заповнена анкета RFI, 3D-модель відсіку (STEP) та матриця CAN FD</div>
+            <div class="email-tab-from">Dr. Markus Weber &rarr; С. Іванченко, Д. Бондаренко</div>
+          </button>
+
+          <button type="button" class="email-tab" data-mail="2">
+            <div class="email-tab-top">
+              <span class="email-dir email-dir-out">Вихідний</span>
+              <span>03.04.2027</span>
+            </div>
+            <div class="email-tab-subj">Підтвердження технічних даних і попередні висновки архітектора</div>
+            <div class="email-tab-from">Д. Бондаренко &rarr; Dr. Markus Weber, Lukas Hahn</div>
+          </button>
+
+          <button type="button" class="email-tab" data-mail="3">
+            <div class="email-tab-top">
+              <span class="email-dir email-dir-in">Вхідний</span>
+              <span>05.04.2027</span>
+            </div>
+            <div class="email-tab-subj">Підтвердження зустрічі на 09.04 та вимоги до розмежування IP</div>
+            <div class="email-tab-from">Hannah Lindner &rarr; С. Іванченко, О. Ковальчук</div>
+          </button>
+        </div>
+
+        <article class="email-pane" id="emailPane"></article>
+      </div>
+    </section>
+
+    <!-- SECTION 02: COMPLETED RFI SUMMARY -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">02</span> Отримані технічні дані з анкети первинного запиту (RFI)</h2>
+      <div class="vc-card vc-card-accent" style="margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="vc-badge vc-badge-emerald">Документ № RFI-NL-BMS48-2027-0402</span>
+          <p style="margin:8px 0 0; font-size:0.92rem; color:var(--vc-text-secondary);">
+            Усі 7 блоків технічних обмежень заповнені командою <strong>Dr. Markus Weber</strong> та <strong>Lukas Hahn</strong> і перевірені нашим головним архітектором перед проєктуванням схеми та кошторису.
+          </p>
+        </div>
+        <a class="vc-btn vc-btn-primary" href="rfi-filled.html">Відкрити оригінал анкети RFI (PDF) &rarr;</a>
+      </div>
+
+      <div class="vc-table-wrap">
+        <table class="vc-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Параметр анкети RFI</th>
+              <th>Дані, надані NordLift Robotics GmbH</th>
+              <th>Як це впливає на проєкт NL-BMS48</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="vc-mono"><strong>1</strong></td>
+              <td><strong>Комірки та струми</strong></td>
+              <td>CATL 3.2V / 120Ah LiFePO4 (16S1P, 40.0–58.4 В), робочий струм 120 А, пік 220 А (10 с). Заряд: 0 А нижче 0 °C; до 30 А при 0…+5 °C.</td>
+              <td>Закладаємо 6-шарову силову плату з товстою міддю 3 oz та точне вимірювання струму на шунті з похибкою &lt; 0,5%.</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>2</strong></td>
+              <td><strong>Тепловий контур (-25 °C)</strong></td>
+              <td>Дві силіконові нагрівальні плівки 48 В по 70 Вт (140 Вт, ~33 Ом кожна) + 4 термодатчики NTC 10k; розігрів за &le; 30 хв.</td>
+              <td>Встановлюємо виділений захищений ШІМ-ключ на 48 В / 5 А з діагностикою обриву нагрівача і контролем 4 NTC-каналів.</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>3</strong></td>
+              <td><strong>Тяговий інвертор та шина</strong></td>
+              <td>Контролер <strong>Curtis 1234SE-5321</strong> (48V / 350A); шина CAN FD (500 кбіт/с / 2 Мбіт/с), файл <code>NordLift_AMR15_CANFD_v2.dbc</code>.</td>
+              <td>Гальванічний бар’єр 2,5 кВ на CAN FD, синфазний дросель від завад Curtis та пряме впровадження сигналів із DBC-файлу.</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>4</strong></td>
+              <td><strong>Габарити і захист від вологи</strong></td>
+              <td>Максимальні розміри плати 260×175×52 мм (3D-файл <code>NL_BatteryBay_v4.step</code>), роз’єми Amphenol AT (IP67), захист від конденсату.</td>
+              <td>Виконуємо трасування в межах 256×170 мм, застосовуємо вологозахисне лакування (conformal coating) класу IPC-CC-830.</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>5</strong></td>
+              <td><strong>Безпека і сертифікація</strong></td>
+              <td>ISO 13849-1 Cat. 3 PL d, IEC 62619, UN 38.3; аудит у лабораторії <strong>TÜV Rheinland</strong> у жовтні 2027.</td>
+              <td>Апаратний компараторний захист AFE + зовнішній віконний Watchdog + контроль злипання контакторів без участі MCU.</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>6</strong></td>
+              <td><strong>Обсяги PoC та серії</strong></td>
+              <td><strong>5 комплектів плат PoC</strong> (3 у роботів у Гамбурзі + 2 на стенди) і серійний прогноз 180 шт./рік із IV кв. 2027.</td>
+              <td>Закладаємо 5 плат у кошторис Фази 2 (з урахуванням +2 запасних плат на стендові випробування відмов).</td>
+            </tr>
+            <tr>
+              <td class="vc-mono"><strong>7</strong></td>
+              <td><strong>Очікувані строки та право IP</strong></td>
+              <td>Жива демонстрація холодного прототипу (Gate 2) наприкінці червня 2027; 100% передача документації й коду клієнту.</td>
+              <td>Використовуємо базову платформу <code>VC-BMS48</code>, щоб скоротити вихід на PoC на 40% і вкластися у червень 2027.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ARCHITECTURAL READINESS BRIDGE -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">03</span> Вирішені ризики перед складанням архітектури й комерційної пропозиції</h2>
+      <div class="vc-grid-3">
+        <div class="vc-card">
+          <span class="vc-badge">Усунена невизначеність #1</span>
+          <h3 style="margin:10px 0 6px;">ШІМ-керування нагрівом 140 Вт</h3>
+          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0;">
+            Знаючи точний опір плівок (33 Ом при 48 В = ~2,9 А сумарного струму), команда апаратної розробки може без припущень обрати силові MOSFET-ключі та запобіжники ще на старті схеми.
+          </p>
+        </div>
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-amber">Усунена невизначеність #2</span>
+          <h3 style="margin:10px 0 6px;">Сумісність із приводом Curtis</h3>
+          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0;">
+            Отриманий DBC-файл містить точні ідентифікатори обмеження струму рекуперації (`ChargeCurrentLimit`), що дозволяє синхронізувати плавний дозвіл гальмування при 0…+5 °C.
+          </p>
+        </div>
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-emerald">Наступний крок</span>
+          <h3 style="margin:10px 0 6px;">До архітектури та Proposal</h3>
+          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0;">
+            Повна вхідна база дозволяє <strong>Дмитру Бондаренку</strong> підготувати документ архітектури системи, а <strong>Олені Ковальчук</strong> — сформувати кошторис 4 фаз із контрольними точками (Gates) на 07.04.2027.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>VoltCore Embedded &times; NordLift Robotics GmbH · Follow-up листування та анкета RFI</span>
+      <span class="vc-mono"><a href="../index.html">&larr; На головний портал</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var emails = [
+        {
+          dirClass: 'email-dir-out',
+          dirLabel: 'Вихідний лист',
+          date: '30.03.2027 · 09:15 CET',
+          subject: 'Summary & Minutes (MOM-NL-2027-0329) + RFI Questionnaire — Project NL-BMS48',
+          from: 'Serhii Ivanchenko <s.ivanchenko@voltcore-embedded.io>',
+          to: 'Dr. Markus Weber <m.weber@nordlift-robotics.de>; Hannah Lindner <h.lindner@nordlift-robotics.de>; Lukas Hahn <l.hahn@nordlift-robotics.de>',
+          cc: 'Dmytro Bondarenko <d.bondarenko@voltcore-embedded.io>; Olena Kovalchuk <o.kovalchuk@voltcore-embedded.io>',
+          body: [
+            '<p>Dear Markus, Hannah, and Lukas,</p>',
+            '<p>Thank you for a very productive technical discovery session yesterday. As agreed under our mutual NDA (<code>NDA-NL-VC-20270325</code>), please find attached the signed meeting minutes (<code>MOM-NL-2027-0329</code>) summarizing the 48V / 120Ah cold-storage BMS requirements and the dual-channel ISO 13849-1 PL d safety approach.</p>',
+            '<p>To prepare an accurate <strong>Architecture Description</strong> and a phased <strong>Commercial Proposal (v1.0)</strong> by 7 April, please complete the attached 7-item <strong>RFI Questionnaire</strong> by Friday, <strong>2 April</strong> (along with the battery bay STEP file and CAN FD signal matrix / DBC).</p>',
+            '<p>Best regards,<br><strong>Serhii Ivanchenko</strong><br>Co-Founder &amp; Engagement Lead · VoltCore Embedded Sp. z o.o.<br>Tel: +48 71 880 84 19 | s.ivanchenko@voltcore-embedded.io</p>'
+          ].join(''),
+          attachments: ['MOM-NL-2027-0329.pdf', 'RFI-NL-BMS48_Template.xlsx']
+        },
+        {
+          dirClass: 'email-dir-in',
+          dirLabel: 'Вхідний лист',
+          date: '02.04.2027 · 15:40 CET',
+          subject: 'RE: Completed RFI, Battery Bay STEP Model & CAN FD Matrix — Project NL-BMS48',
+          from: 'Dr. Markus Weber <m.weber@nordlift-robotics.de>',
+          to: 'Serhii Ivanchenko <s.ivanchenko@voltcore-embedded.io>; Dmytro Bondarenko <d.bondarenko@voltcore-embedded.io>',
+          cc: 'Lukas Hahn <l.hahn@nordlift-robotics.de>; Hannah Lindner <h.lindner@nordlift-robotics.de>',
+          body: [
+            '<p>Dear Serhii and Dmytro,</p>',
+            '<p>Please find attached our completed RFI (<code>RFI-NL-BMS48-2027-0402</code>) together with the 3D envelope model of the AMR-1500 battery compartment, the CAN FD DBC database for our <strong>Curtis 1234SE-5321</strong> traction controller, and an extract of our top-level HARA matrix.</p>',
+            '<ul><li><strong>Cells:</strong> 16S1P CATL 3.2V / 120Ah prismatic LiFePO4 (120A cont., 220A peak 10s).</li><li><strong>Heaters:</strong> Dual 48V silicone heating foils (140W total, ~33 Ohm each) + 4x NTC 10k sensors.</li><li><strong>Board envelope:</strong> Max 260×175×52 mm, Amphenol AT IP67 signal connectors, mandatory conformal coating.</li><li><strong>PoC Quantity:</strong> <strong>5 complete PoC units</strong> (3 for Hamburg cold-chamber robots + 2 for HIL benches), targeting 180 units/year starting Q4 2027.</li></ul>',
+            '<p>We look forward to your architecture sketch and proposal next week.</p>',
+            '<p>Best regards,<br><strong>Dr. Markus Weber</strong> · Head of Mechatronics &amp; Embedded Platform, NordLift Robotics GmbH</p>'
+          ].join(''),
+          attachments: ['RFI-NL-BMS48-2027-0402.pdf', 'NL_BatteryBay_v4.step', 'NordLift_AMR15_CANFD_v2.dbc', 'NordLift_TopLevel_HARA_Extract.pdf']
+        },
+        {
+          dirClass: 'email-dir-out',
+          dirLabel: 'Вихідний лист',
+          date: '03.04.2027 · 10:20 CET',
+          subject: 'RE: Initial Architecture Feedback on NL-BMS48 RFI & Confirmation for 07.04',
+          from: 'Dmytro Bondarenko <d.bondarenko@voltcore-embedded.io>',
+          to: 'Dr. Markus Weber <m.weber@nordlift-robotics.de>; Lukas Hahn <l.hahn@nordlift-robotics.de>',
+          cc: 'Serhii Ivanchenko <s.ivanchenko@voltcore-embedded.io>; Olena Kovalchuk <o.kovalchuk@voltcore-embedded.io>',
+          body: [
+            '<p>Dear Markus and Lukas,</p>',
+            '<p>Thank you for the comprehensive RFI package—all engineering files opened cleanly in Altium Designer, SolidWorks, and Vector CANdb++.</p>',
+            '<p>Quick technical confirmation from our initial review:</p>',
+            '<ul><li><strong>Mechanical fit:</strong> The 260×175×52 mm envelope comfortably accommodates our 6-layer <code>VC-BMS48</code> core with heavy 3 oz copper planes and Amphenol AT headers.</li><li><strong>Heater drive:</strong> 140W total (~2.9A at 48V) fits a dedicated high-side PWM stage with open-load diagnostics and hardware thermal fuse backup.</li><li><strong>Regen throttling (0…+5 °C):</strong> We verified the <code>ChargeCurrentLimit</code> frame in your DBC so the Curtis inverter smoothly ramps down regen below +5 °C without tripping contactors.</li></ul>',
+            '<p>Olena and I are finalizing the phase breakdown, HARA scope for PoC, and commercial proposal for delivery on <strong>Wednesday, 7 April</strong>.</p>',
+            '<p>Best regards,<br><strong>Dmytro Bondarenko</strong> · Principal System Architect &amp; FuSa Lead, VoltCore Embedded</p>'
+          ].join(''),
+          attachments: ['Preliminary_Fit_Check_NL-BMS48.txt']
+        },
+        {
+          dirClass: 'email-dir-in',
+          dirLabel: 'Вхідний лист',
+          date: '05.04.2027 · 16:05 CET',
+          subject: 'RE: Proposal Review Call Confirmed (09.04, 14:00 CET) & IP Annex Note',
+          from: 'Hannah Lindner <h.lindner@nordlift-robotics.de>',
+          to: 'Serhii Ivanchenko <s.ivanchenko@voltcore-embedded.io>; Olena Kovalchuk <o.kovalchuk@voltcore-embedded.io>',
+          cc: 'Dr. Markus Weber <m.weber@nordlift-robotics.de>; Lukas Hahn <l.hahn@nordlift-robotics.de>',
+          body: [
+            '<p>Dear Serhii and Olena,</p>',
+            '<p>We confirm the proposal review meeting for <strong>Friday, 9 April 2027 at 14:00 CET</strong> with our full engineering and procurement team.</p>',
+            '<p>For the commercial document you are sending on 7 April, please include a clear annex distinguishing your pre-existing <strong>Background IP</strong> (reference drivers / test scripts) from our custom <strong>Foreground IP</strong> (all NL-BMS48 schematics, PCB layouts, firmware source code, and HARA/V&amp;V artifacts), so our legal counsel can approve the contract framework right after the call.</p>',
+            '<p>Kind regards,<br><strong>Hannah Lindner</strong> · VP of Engineering &amp; Procurement, NordLift Robotics GmbH</p>'
+          ].join(''),
+          attachments: ['Calendar_Invite_ProposalReview_09Apr2027.ics']
+        }
+      ];
+
+      var pane = document.getElementById('emailPane');
+      var tabs = document.querySelectorAll('.email-tab');
+
+      function renderMail(idx) {
+        var m = emails[idx];
+        var ccHtml = m.cc ? '<div><strong>Копія (CC):</strong> ' + escapeHtml(m.cc) + '</div>' : '';
+        var attHtml = m.attachments.map(function (a) {
+          return '<span class="attach-chip">&#128206; ' + escapeHtml(a) + '</span>';
+        }).join('');
+        pane.innerHTML =
+          '<div class="email-head">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">' +
+              '<span class="email-dir ' + m.dirClass + '" style="font-family:var(--vc-font-mono); font-size:0.75rem;">' + m.dirLabel + '</span>' +
+              '<span class="vc-mono" style="font-size:0.8rem; color:var(--vc-text-muted);">' + m.date + '</span>' +
+            '</div>' +
+            '<h3>' + escapeHtml(m.subject) + '</h3>' +
+            '<div class="email-meta-grid">' +
+              '<div><strong>Від:</strong> ' + escapeHtml(m.from) + '</div>' +
+              '<div><strong>Кому:</strong> ' + escapeHtml(m.to) + '</div>' +
+              ccHtml +
+            '</div>' +
+          '</div>' +
+          '<div class="email-body">' + m.body + '</div>' +
+          '<div class="email-attach">' + attHtml + '</div>';
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.classList.remove('active'); });
+          btn.classList.add('active');
+          renderMail(Number(btn.getAttribute('data-mail')));
+        });
+      });
+
+      renderMail(0);
+    })();
+  </script>
+</body>
+</html>
