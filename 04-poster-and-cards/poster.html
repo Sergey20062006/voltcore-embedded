@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltCore Embedded — Roll-up Poster 850×2000 mm (embedded world 2027)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #05080F; overflow: hidden; }
+    #viewport { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+
+    /* Design canvas: 850 x 2000 design px, 1 design px = 1 mm of the printed roll-up */
+    #poster {
+      position: absolute; left: 50%; top: 50%; width: 850px; height: 2000px; transform-origin: center center;
+      box-sizing: border-box; padding: 44px 60px; display: flex; flex-direction: column; gap: 16px; overflow: hidden;
+      color: var(--vc-text-primary); font-family: var(--vc-font-sans);
+      background:
+        radial-gradient(circle at 15% 4%, rgba(6,182,212,.22), transparent 30%),
+        radial-gradient(circle at 92% 30%, rgba(245,158,11,.12), transparent 28%),
+        radial-gradient(circle at 10% 75%, rgba(6,182,212,.10), transparent 32%),
+        #0B1120;
+    }
+    #poster > * { flex: 0 0 auto; min-width: 0; }
+    #poster .spacer { flex: 1 1 0; min-height: 0; }
+
+    .p-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .p-head .vc-brand-logo { height: 70px; }
+    .p-tag { font-family: var(--vc-font-mono); font-size: 18px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--vc-border-accent); background: var(--vc-cyan-glow); color: var(--vc-cyan); white-space: nowrap; }
+    .p-tag.a { background: var(--vc-amber-glow); color: var(--vc-amber); border-color: rgba(245,158,11,.5); }
+
+    .p-hero h1 { margin: 16px 0 14px; font-size: 68px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .p-hero h1 .accent { color: var(--vc-cyan); }
+    .p-sub { font-family: var(--vc-font-mono); font-size: 25px; line-height: 1.35; color: var(--vc-text-secondary); overflow-wrap: anywhere; }
+    .p-sub b { color: var(--vc-amber); font-weight: 700; }
+
+    .p-diagram { display: flex; flex-direction: column; gap: 10px; border: 1.5px solid var(--vc-border-accent); border-radius: 18px; padding: 18px; background: rgba(15,23,42,.8); }
+    .p-row2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .p-box { border: 2px solid var(--vc-border); border-radius: 12px; padding: 12px 16px; background: #111827; overflow-wrap: anywhere; min-width: 0; }
+    .p-box.amber { border-color: var(--vc-amber); }
+    .p-box.green { border-color: var(--vc-emerald); }
+    .p-box.cyan { border-color: var(--vc-cyan); background: #0F172A; }
+    .p-box .t { font-family: var(--vc-font-mono); font-size: 21px; font-weight: 700; line-height: 1.25; }
+    .p-box.amber .t { color: var(--vc-amber); }
+    .p-box.green .t { color: var(--vc-emerald); }
+    .p-box.cyan .t { color: var(--vc-cyan); font-size: 24px; }
+    .p-box .s { font-size: 18px; color: var(--vc-text-secondary); margin-top: 4px; line-height: 1.3; }
+    .p-barrier { position: relative; text-align: center; margin: 2px 0; }
+    .p-barrier::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--vc-amber); }
+    .p-barrier span { position: relative; display: inline-block; padding: 3px 16px; background: #0B1120; border: 1.5px solid var(--vc-amber); border-radius: 999px; font-family: var(--vc-font-mono); font-size: 17px; font-weight: 700; color: var(--vc-amber); }
+
+    .p-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .p-metric { border: 1.5px solid var(--vc-border-accent); border-radius: 14px; padding: 14px 14px 16px; background: rgba(17,24,39,.92); overflow-wrap: anywhere; }
+    .p-metric .n { font-family: var(--vc-font-mono); font-size: 50px; font-weight: 700; color: var(--vc-cyan); line-height: 1.05; }
+    .p-metric .l { font-size: 18px; color: var(--vc-text-secondary); margin-top: 6px; line-height: 1.3; }
+
+    .p-gates { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+    .p-gate { border: 1.5px solid var(--vc-border); border-top: 5px solid var(--vc-cyan); border-radius: 10px; padding: 10px 10px 12px; background: #111827; overflow-wrap: anywhere; }
+    .p-gate:last-child { border-top-color: var(--vc-emerald); }
+    .p-gate .k { font-family: var(--vc-font-mono); font-size: 15px; color: var(--vc-amber); letter-spacing: .04em; }
+    .p-gate .v { font-size: 21px; font-weight: 700; margin-top: 4px; line-height: 1.2; }
+    .p-gate .d { font-size: 15px; color: var(--vc-text-muted); margin-top: 3px; }
+
+    .p-ip { text-align: center; padding: 16px 18px; border-radius: 14px; border: 2px solid rgba(16,185,129,.55); background: var(--vc-emerald-glow); font-size: 36px; font-weight: 800; color: #fff; line-height: 1.15; }
+    .p-ip span { color: var(--vc-emerald); }
+
+    .p-qr { display: grid; grid-template-columns: 290px minmax(0,1fr); gap: 24px; align-items: center; }
+    .p-plate { width: 290px; height: 290px; box-sizing: border-box; background: #fff; border-radius: 18px; padding: 14px; box-shadow: 0 0 0 6px rgba(6,182,212,.35); }
+    .p-plate img { width: 100%; height: 100%; display: block; }
+    .p-qr .h { font-family: var(--vc-font-mono); font-size: 25px; font-weight: 700; color: var(--vc-cyan); line-height: 1.2; }
+    .p-qr .u { font-family: var(--vc-font-mono); font-size: 19px; color: var(--vc-text-secondary); margin-top: 10px; overflow-wrap: anywhere; line-height: 1.3; }
+    .p-qr .m { font-size: 21px; color: var(--vc-text-primary); margin-top: 10px; line-height: 1.3; }
+
+    .p-booth { border-radius: 16px; padding: 16px 24px; background: linear-gradient(90deg, rgba(245,158,11,.3), rgba(6,182,212,.22)); border: 2px solid rgba(245,158,11,.6); }
+    .p-booth .a { font-size: 40px; font-weight: 800; line-height: 1.1; color: #fff; }
+    .p-booth .b { font-family: var(--vc-font-mono); font-size: 24px; margin-top: 6px; color: var(--vc-amber); line-height: 1.3; overflow-wrap: anywhere; }
+
+    .p-foot { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; font-size: 19px; color: var(--vc-text-secondary); line-height: 1.4; border-top: 1px solid var(--vc-border); padding-top: 12px; }
+    .p-foot b { color: var(--vc-text-primary); }
+    .p-foot .mono { font-family: var(--vc-font-mono); color: var(--vc-cyan); overflow-wrap: anywhere; font-size: 18px; }
+
+    @page { size: 850mm 2000mm; margin: 0; }
+    @media print {
+      html, body { height: auto; overflow: visible; background: #0B1120; }
+      #viewport { position: static; width: auto; height: auto; overflow: visible; }
+      /* 1 design px = 1 mm  ->  zoom by 96/25.4 CSS px per mm */
+      #poster { position: relative; left: 0; top: 0; transform: none !important; zoom: 3.7795; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="poster">
+
+      <div class="p-head">
+        <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
+        <span class="p-tag a">embedded world 2027</span>
+      </div>
+
+      <div class="p-hero">
+        <span class="p-tag">Safety-Critical BMS &amp; Edge R&amp;D</span>
+        <h1>Cold-Proof<br><span class="accent">Smart BMS</span><br>for AGV/AMR Fleets</h1>
+        <div class="p-sub">48V&ndash;800V &middot; <b>ISO 13849-1 PL d</b> &middot; IEC 62619 &middot; Isolated CAN FD</div>
+      </div>
+
+      <div class="p-diagram" aria-label="Simplified VC-BMS48 architecture">
+        <div class="p-row2">
+          <div class="p-box amber"><div class="t">16S LiFePO4 PACK (48V)</div><div class="s">Cell sense + foil heater &middot; &minus;25&nbsp;&deg;C pre-heat</div></div>
+          <div class="p-box green"><div class="t">DUAL CONTACTOR CUTOFF</div><div class="s">Hardware OV / OC / OT trip &middot; Cat.3 PL d</div></div>
+        </div>
+        <div class="p-box cyan"><div class="t">STM32G4 / NXP S32K + AFE</div><div class="s">FreeRTOS &middot; MISRA-C:2012 &middot; Kalman SOC/SOH &middot; window watchdog</div></div>
+        <div class="p-barrier"><span>2.5 kVrms GALVANIC ISOLATION</span></div>
+        <div class="p-box"><div class="t" style="color:#38BDF8; font-size:22px;">ISOLATED CAN FD &middot; CANopen &middot; UDS</div><div class="s">Signed OTA bootloader &middot; fleet telemetry</div></div>
+      </div>
+
+      <div class="p-metrics">
+        <div class="p-metric"><div class="n">0</div><div class="l">CAN FD frame losses in 1,200&nbsp;h at &minus;25&nbsp;&deg;C</div></div>
+        <div class="p-metric"><div class="n">&minus;40%</div><div class="l">time-to-PoC with our reference cores</div></div>
+        <div class="p-metric"><div class="n">PASS</div><div class="l">pre-compliance EMC on the 1st PCB spin</div></div>
+      </div>
+
+      <div class="p-gates">
+        <div class="p-gate"><div class="k">GATE 1</div><div class="v">R&amp;D &amp; HARA</div><div class="d">2&ndash;3 wk</div></div>
+        <div class="p-gate"><div class="k">GATE 2</div><div class="v">HW PoC</div><div class="d">6&ndash;8 wk</div></div>
+        <div class="p-gate"><div class="k">GATE 3</div><div class="v">MVP &amp; HIL</div><div class="d">8&ndash;10 wk</div></div>
+        <div class="p-gate"><div class="k">GATE 4</div><div class="v">Series</div><div class="d">4&ndash;6 wk</div></div>
+      </div>
+
+      <div class="p-ip">100% Foreground IP <span>is yours</span></div>
+
+      <div class="p-qr">
+        <div class="p-plate"><img src="qr-company-site.svg" alt="QR code to the VoltCore Embedded company one-pager"></div>
+        <div>
+          <div class="h">SCAN &rarr; ENGINEERING ONE-PAGER</div>
+          <div class="u">https://sergey20062006.github.io/voltcore-embedded/company-site/</div>
+          <div class="m">Book a 20-min technical slot at our booth.</div>
+        </div>
+      </div>
+
+      <div class="p-booth">
+        <div class="a">embedded world 2027</div>
+        <div class="b">16&ndash;18 March 2027 &middot; Hall 4 &middot; Booth 4-518b</div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="p-foot">
+        <div><b>VoltCore Embedded</b><br>Kyiv R&amp;D / HIL lab &middot; Wroc&#322;aw EU hub</div>
+        <div><span class="mono">contact@voltcore-embedded.io</span><br>+380 44 390 47 21 &middot; +48 71 880 84 19</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var poster = document.getElementById('poster');
+      function fit() {
+        if (window.matchMedia && window.matchMedia('print').matches) return;
+        var s = Math.min(window.innerWidth / 850, window.innerHeight / 2000);
+        if (!(s > 0)) s = 0.2;
+        poster.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+      }
+      window.addEventListener('resize', fit);
+      fit();
+    })();
+  </script>
+</body>
+</html>

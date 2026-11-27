@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Bondarenko;Dmytro;;;
+FN:Dmytro Bondarenko
+ORG:VoltCore Embedded
+TITLE:Principal System Architect & FuSa Lead
+EMAIL;TYPE=WORK:d.bondarenko@voltcore-embedded.io
+EMAIL;TYPE=WORK:contact@voltcore-embedded.io
+TEL;TYPE=WORK,VOICE:+380443904721
+TEL;TYPE=WORK:+48718808419
+ADR;TYPE=WORK:;;Politekhnichna St. 14B;Kyiv;;03056;Ukraine
+URL:https://sergey20062006.github.io/voltcore-embedded/company-site/
+NOTE:Meet us at embedded world 2027 · Hall 4 · Booth 4-518b
+END:VCARD

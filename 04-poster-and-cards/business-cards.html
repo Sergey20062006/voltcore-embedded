@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltCore Embedded — Business Cards 85×55 mm</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
+  <style>
+    body { padding-bottom: 40px; }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--vc-border); margin-bottom: 22px; }
+    .bar .vc-brand-logo { height: 38px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    h1 { font-size: 1.7rem; margin: 6px 0 4px; }
+    h2 { font-size: 1.15rem; margin: 26px 0 10px; }
+    .lead { color: var(--vc-text-secondary); margin: 0 0 6px; max-width: 760px; }
+    .person { margin-bottom: 18px; }
+    .sides { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+    .cardwrap { zoom: 1.6; }
+    .cap { font-family: var(--vc-font-mono); font-size: 0.72rem; color: var(--vc-text-muted); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 6px; }
+    @media (max-width: 600px) { .cardwrap { zoom: 1; } }
+
+    /* ---------- The card (real size: 85 x 55 mm) ---------- */
+    .card {
+      box-sizing: border-box; width: 85mm; height: 55mm; padding: 4mm 4.5mm; border-radius: 2mm; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.5mm;
+      color: #F8FAFC; font-family: var(--vc-font-sans); border: 0.2mm solid #26334D;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(6,182,212,.22), transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(245,158,11,.14), transparent 40%),
+        #0B1120;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .card > * { min-width: 0; }
+    .card .logo { height: 6.5mm; width: auto; display: block; max-width: 100%; }
+    .card .nm { font-size: 4.2mm; font-weight: 800; line-height: 1.15; }
+    .card .ua { font-size: 2.4mm; color: #94A3B8; line-height: 1.2; }
+    .card .ti { font-family: var(--vc-font-mono); font-size: 2.4mm; color: #06B6D4; line-height: 1.25; margin-top: 0.6mm; }
+    .card .ct { font-family: var(--vc-font-mono); font-size: 2.3mm; line-height: 1.5; color: #CBD5E1; overflow-wrap: anywhere; }
+    .card .ct b { color: #06B6D4; font-weight: 600; }
+    .card .bo { font-family: var(--vc-font-mono); font-size: 2.1mm; color: #F59E0B; line-height: 1.25; overflow-wrap: anywhere; }
+
+    .card.back { gap: 1.5mm; }
+    .card.back .top { display: flex; gap: 3.5mm; align-items: center; }
+    .card.back .plate { flex: 0 0 auto; width: 25mm; height: 25mm; box-sizing: border-box; background: #fff; border-radius: 1.6mm; padding: 1.2mm; }
+    .card.back .plate img { width: 100%; height: 100%; display: block; }
+    .card.back .tg { font-size: 3.2mm; font-weight: 700; line-height: 1.2; }
+    .card.back .tg span { color: #06B6D4; }
+    .card.back .st { font-family: var(--vc-font-mono); font-size: 2mm; color: #94A3B8; margin-top: 1.4mm; line-height: 1.35; overflow-wrap: anywhere; }
+    .card.back .url { font-family: var(--vc-font-mono); font-size: 1.9mm; color: #CBD5E1; line-height: 1.3; overflow-wrap: anywhere; }
+    .card.back .url b { color: #F59E0B; font-weight: 600; }
+
+    /* ---------- Print: A4 sheet, crop-mark borders ---------- */
+    @page { size: A4; margin: 10mm; }
+    @media print {
+      body { background: #fff !important; padding: 0; }
+      .noprint { display: none !important; }
+      .printgrid { display: grid; grid-template-columns: repeat(2, 85mm); gap: 6mm 6mm; }
+      .cardwrap { zoom: 1; outline: 0.15mm dashed #888; outline-offset: 1.2mm; }
+      .sides { display: contents; }
+      .person { display: contents; }
+    }
+  </style>
+</head>
+<body>
+  <div class="vc-container">
+    <div class="bar noprint">
+      <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
+      <div class="actions">
+        <a class="vc-btn vc-btn-outline" href="serhii-ivanchenko.vcf" download>&darr; vCard &middot; S. Ivanchenko</a>
+        <a class="vc-btn vc-btn-outline" href="dmytro-bondarenko.vcf" download>&darr; vCard &middot; D. Bondarenko</a>
+        <button class="vc-btn vc-btn-primary" type="button" onclick="window.print()">Print A4 sheet</button>
+        <a class="vc-btn vc-btn-outline" href="index.html">&larr; Stage 4</a>
+      </div>
+    </div>
+
+    <div class="noprint">
+      <span class="vc-badge">Stage 04 / 10 &middot; Business cards</span>
+      <h1>Business cards &middot; 85 &times; 55 mm</h1>
+      <p class="lead">Double-sided, matte, 500 pcs (budget line EW-03). The back carries a verified QR code to the company one-pager.</p>
+    </div>
+
+    <div class="printgrid">
+
+      <div class="person">
+        <h2 class="noprint">Serhii Ivanchenko &middot; Engagement Lead</h2>
+        <div class="sides">
+          <div>
+            <div class="cap noprint">Front</div>
+            <div class="cardwrap"><div class="card">
+              <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="logo">
+              <div>
+                <div class="nm">Serhii Ivanchenko</div>
+                <div class="ua">&#1030;&#1074;&#1072;&#1085;&#1095;&#1077;&#1085;&#1082;&#1086; &#1057;&#1077;&#1088;&#1075;&#1110;&#1081; &#1058;&#1072;&#1088;&#1072;&#1089;&#1086;&#1074;&#1080;&#1095;</div>
+                <div class="ti">Co-Founder &amp; Engagement Lead</div>
+              </div>
+              <div class="ct">
+                <div><b>E</b> s.ivanchenko@voltcore-embedded.io</div>
+                <div><b>E</b> contact@voltcore-embedded.io</div>
+                <div><b>T</b> +380 44 390 47 21 &middot; +48 71 880 84 19</div>
+              </div>
+              <div class="bo">embedded world 2027 &middot; Hall 4 &middot; Booth 4-518b</div>
+            </div></div>
+          </div>
+          <div>
+            <div class="cap noprint">Back</div>
+            <div class="cardwrap"><div class="card back">
+              <div class="top">
+                <div class="plate"><img src="qr-company-site.svg" alt="QR code to company site"></div>
+                <div>
+                  <div class="tg">Safety-Critical <span>Smart BMS</span> &amp; CAN FD R&amp;D</div>
+                  <div class="st">ISO 13849-1 PL d &middot; IEC 61508 SIL 2 &middot; IEC 62619 &middot; MISRA-C:2012</div>
+                </div>
+              </div>
+              <div class="url"><b>Scan &rarr;</b> https://sergey20062006.github.io/voltcore-embedded/company-site/</div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="person">
+        <h2 class="noprint">Dmytro Bondarenko &middot; Principal System Architect</h2>
+        <div class="sides">
+          <div>
+            <div class="cap noprint">Front</div>
+            <div class="cardwrap"><div class="card">
+              <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="logo">
+              <div>
+                <div class="nm">Dmytro Bondarenko</div>
+                <div class="ua">&#1044;&#1084;&#1080;&#1090;&#1088;&#1086; &#1041;&#1086;&#1085;&#1076;&#1072;&#1088;&#1077;&#1085;&#1082;&#1086;</div>
+                <div class="ti">Principal System Architect &amp; FuSa Lead</div>
+              </div>
+              <div class="ct">
+                <div><b>E</b> d.bondarenko@voltcore-embedded.io</div>
+                <div><b>E</b> contact@voltcore-embedded.io</div>
+                <div><b>T</b> +380 44 390 47 21 &middot; +48 71 880 84 19</div>
+              </div>
+              <div class="bo">embedded world 2027 &middot; Hall 4 &middot; Booth 4-518b</div>
+            </div></div>
+          </div>
+          <div>
+            <div class="cap noprint">Back</div>
+            <div class="cardwrap"><div class="card back">
+              <div class="top">
+                <div class="plate"><img src="qr-company-site.svg" alt="QR code to company site"></div>
+                <div>
+                  <div class="tg">Safety-Critical <span>Smart BMS</span> &amp; CAN FD R&amp;D</div>
+                  <div class="st">ISO 13849-1 PL d &middot; IEC 61508 SIL 2 &middot; IEC 62619 &middot; MISRA-C:2012</div>
+                </div>
+              </div>
+              <div class="url"><b>Scan &rarr;</b> https://sergey20062006.github.io/voltcore-embedded/company-site/</div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
