@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jira-трекер проєкту NL-BMS48 — VoltCore Embedded</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
+  <style>
+    .doc-header {
+      border-bottom: 1px solid var(--vc-border);
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .doc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      margin: 28px 0;
+      padding: 28px;
+      border-radius: var(--vc-radius-lg);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.13) 0%, rgba(15, 23, 42, 0.96) 56%, rgba(16, 185, 129, 0.09) 100%);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .hero-title {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 12px 0 8px;
+      font-weight: 800;
+    }
+    .hero-sub {
+      color: var(--vc-text-secondary);
+      max-width: 880px;
+      margin: 0;
+      font-size: 0.98rem;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .kpi-item {
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .kpi-val {
+      font-family: var(--vc-font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--vc-cyan);
+    }
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: var(--vc-text-muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    /* Controls Toolbar */
+    .jira-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 24px 0 18px;
+      padding: 14px 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-md);
+    }
+    .view-tabs, .epic-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .j-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--vc-border);
+      background: rgba(11, 17, 32, 0.85);
+      color: var(--vc-text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .j-btn:hover {
+      border-color: var(--vc-border-accent);
+      color: var(--vc-text-primary);
+    }
+    .j-btn.active {
+      background: var(--vc-cyan);
+      border-color: var(--vc-cyan);
+      color: #041019;
+    }
+    .j-select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--vc-border);
+      background: #0B1120;
+      color: var(--vc-text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    /* Kanban Board */
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    .k-col {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-md);
+      padding: 12px;
+      min-width: 0;
+    }
+    .k-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 4px 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--vc-border);
+      font-family: var(--vc-font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--vc-text-secondary);
+    }
+    .k-count {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--vc-cyan);
+    }
+    .k-list {
+      display: grid;
+      gap: 10px;
+    }
+    .k-card {
+      background: #0B1120;
+      border: 1px solid var(--vc-border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      font-family: inherit;
+    }
+    .k-card:hover {
+      border-color: var(--vc-cyan);
+      transform: translateY(-1px);
+    }
+    .k-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-family: var(--vc-font-mono);
+      font-size: 0.72rem;
+    }
+    .k-key {
+      color: var(--vc-text-muted);
+      font-weight: 700;
+    }
+    .k-epic {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .ep-0 { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+    .ep-1 { background: rgba(6, 182, 212, 0.18); color: #38BDF8; }
+    .ep-2 { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+    .ep-3 { background: rgba(168, 85, 247, 0.18); color: #C084FC; }
+    .ep-4 { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+    .k-title {
+      font-size: 0.87rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--vc-text-primary);
+      margin-bottom: 8px;
+    }
+    .k-dep {
+      font-family: var(--vc-font-mono);
+      font-size: 0.7rem;
+      color: var(--vc-amber);
+      margin-bottom: 8px;
+    }
+    .k-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--vc-text-muted);
+    }
+    .k-avatar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .k-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid var(--vc-border-accent);
+      color: var(--vc-cyan);
+      font-family: var(--vc-font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .k-sp {
+      font-family: var(--vc-font-mono);
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--vc-text-secondary);
+      font-size: 0.72rem;
+    }
+    /* Roadmap Gantt */
+    .roadmap-wrap {
+      background: var(--vc-bg-secondary);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-md);
+      padding: 18px;
+      overflow-x: auto;
+    }
+    .roadmap-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .roadmap-table th, .roadmap-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--vc-border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .roadmap-table th {
+      font-family: var(--vc-font-mono);
+      font-size: 0.72rem;
+      color: var(--vc-text-muted);
+      text-transform: uppercase;
+    }
+    .gantt-track {
+      position: relative;
+      height: 24px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--vc-border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .gantt-bar {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      font-family: var(--vc-font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #041019;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      background: #1E293B;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--vc-cyan), var(--vc-emerald));
+    }
+    /* Modal Inspector */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0F172A;
+      border: 1px solid var(--vc-cyan);
+      border-radius: var(--vc-radius-md);
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--vc-border);
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--vc-border);
+      color: var(--vc-text-primary);
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .footer-note {
+      margin: 44px 0 36px;
+      padding: 20px 24px;
+      border-top: 1px solid var(--vc-border);
+      color: var(--vc-text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 1020px) {
+      .kanban-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 920px) {
+      .doc-header { position: static; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .hero-box { padding: 20px; }
+      .hero-title { font-size: 1.58rem; }
+      .kpi-strip, .kanban-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="vc-container doc-header-inner">
+      <a href="../index.html" style="display:flex; align-items:center; gap:12px;">
+        <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
+      </a>
+      <div class="header-actions">
+        <a class="vc-btn vc-btn-outline" href="../index.html">&larr; На головний портал</a>
+        <a class="vc-btn vc-btn-outline" href="../09-proposal-and-architecture/index.html">Архітектура та оферта</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-container">
+    <section class="hero-box">
+      <span class="vc-badge vc-badge-emerald">Управління проєктом у Jira · Робочий простір NLBMS48</span>
+      <h1 class="hero-title">Декомпозиція проєкту NL-BMS48: епіки, залежності, спринти та дорожня карта</h1>
+      <p class="hero-sub">
+        Робочий простір проєкту <strong>NLBMS48</strong> для німецького замовника <strong>NordLift Robotics GmbH</strong> під управлінням керівниці проєктів <strong>Олени Ковальчук (PMP)</strong>. Уся архітектура <code>AD-NL-BMS48-v1.0</code> та 4 фази комерційної пропозиції розкладені на 5 епіків (включно з обов’язковою підготовкою <em>Precondition</em>), 22 задачі з явними залежностями та контролем завантаження команди в межах <strong>80% ємності</strong>.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="kpi-val">Спринт 02 · Gate 1</div>
+          <div class="kpi-lbl">Поточний статус: фіналізація архітектури до 30.04.2027</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-emerald);">78% / 80% ліміт</div>
+          <div class="kpi-lbl">Завантаження команди (20% буфер на апаратні тести та ризики)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-amber);">5 Епіків · 22 задачі</div>
+          <div class="kpi-lbl">Precondition + 4 фази розробки (120 Story Points сумарно)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">12.04 → 01.10.2027</div>
+          <div class="kpi-lbl">25 тижнів (12 спринтів) від старту до повної передачі IP</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLBAR -->
+    <div class="jira-toolbar">
+      <div class="view-tabs" role="tablist" aria-label="Режими перегляду Jira">
+        <button type="button" class="j-btn active" data-view="board">Дошка завдань (Board)</button>
+        <button type="button" class="j-btn" data-view="backlog">Беклог і залежності</button>
+        <button type="button" class="j-btn" data-view="roadmap">Дорожня карта та 80% ємність</button>
+      </div>
+      <div class="epic-filters">
+        <label for="epicFilter" class="vc-mono" style="font-size:0.78rem; color:var(--vc-text-muted);">ЕПІК:</label>
+        <select id="epicFilter" class="j-select">
+          <option value="all">Усі епіки (22 задачі)</option>
+          <option value="E0">E0 · Precondition &amp; Setup</option>
+          <option value="E1">E1 · Фаза 1: Архітектура та HARA</option>
+          <option value="E2">E2 · Фаза 2: Апаратний PoC (-25 °C)</option>
+          <option value="E3">E3 · Фаза 3: MVP, MISRA-C та HIL</option>
+          <option value="E4">E4 · Фаза 4: Серія, TÜV і IP</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- VIEW 1: KANBAN BOARD -->
+    <section id="view-board">
+      <div class="kanban-grid" id="kanbanGrid"></div>
+    </section>
+
+    <!-- VIEW 2: BACKLOG & DEPENDENCIES -->
+    <section id="view-backlog" style="display:none;">
+      <div class="vc-table-wrap">
+        <table class="vc-table" id="backlogTable">
+          <thead>
+            <tr>
+              <th>Ключ</th>
+              <th>Епік</th>
+              <th>Задача</th>
+              <th>Виконавець</th>
+              <th>Спринт</th>
+              <th>Залежності (Blocks / Blocked by)</th>
+              <th>SP</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="backlogBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ROADMAP & 80% CAPACITY -->
+    <section id="view-roadmap" style="display:none;">
+      <div class="roadmap-wrap" style="margin-bottom:24px;">
+        <h3 style="margin:0 0 12px; font-size:1.1rem;">25-тижнева дорожня карта проєкту NLBMS48 (Квітень — Жовтень 2027)</h3>
+        <table class="roadmap-table">
+          <thead>
+            <tr>
+              <th style="width:230px;">Епік / Фаза</th>
+              <th style="width:140px;">Період (Віха)</th>
+              <th>Графік (Тижні 1–25)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>E0 · Precondition &amp; Setup</strong></td>
+              <td class="vc-mono">05.04 – 16.04</td>
+              <td><div class="gantt-track"><div class="gantt-bar" style="left:0%; width:9%; background:#CBD5E1;">E0</div></div></td>
+            </tr>
+            <tr>
+              <td><strong>E1 · Архітектура та HARA</strong></td>
+              <td class="vc-mono">12.04 – 30.04 · Gate 1</td>
+              <td><div class="gantt-track"><div class="gantt-bar" style="left:4%; width:13%; background:#38BDF8;">Gate 1</div></div></td>
+            </tr>
+            <tr>
+              <td><strong>E2 · Апаратний PoC (-25 °C)</strong></td>
+              <td class="vc-mono">03.05 – 25.06 · Gate 2</td>
+              <td><div class="gantt-track"><div class="gantt-bar" style="left:17%; width:32%; background:#F59E0B;">5 плат · Gate 2</div></div></td>
+            </tr>
+            <tr>
+              <td><strong>E3 · MVP, MISRA-C та HIL</strong></td>
+              <td class="vc-mono">28.06 – 27.08 · Gate 3</td>
+              <td><div class="gantt-track"><div class="gantt-bar" style="left:49%; width:34%; background:#C084FC;">DVT+HIL · Gate 3</div></div></td>
+            </tr>
+            <tr>
+              <td><strong>E4 · Серія, TÜV та передача IP</strong></td>
+              <td class="vc-mono">30.08 – 01.10 · Gate 4</td>
+              <td><div class="gantt-track"><div class="gantt-bar" style="left:83%; width:17%; background:#10B981;">Gate 4</div></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="vc-table-wrap">
+        <table class="vc-table">
+          <thead>
+            <tr>
+              <th>Інженерний підрозділ</th>
+              <th>Виділено на NL-BMS48</th>
+              <th>Завантаження (ліміт &le; 80%)</th>
+              <th>Резерв під ризики (20%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hardware &amp; PCB Unit</strong></td>
+              <td>1 Senior Power HW + 1 PCB Layout (Altium)</td>
+              <td>78% <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div></td>
+              <td>Повторний прогін на перевірку електромагнітної сумісності</td>
+            </tr>
+            <tr>
+              <td><strong>Firmware Engineering Unit</strong></td>
+              <td>1 Senior Safety FW + 1 Middle Embedded C</td>
+              <td>76% <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div></td>
+              <td>Синхронізація DBC-повідомлень із приводом Curtis</td>
+            </tr>
+            <tr>
+              <td><strong>V&amp;V / HIL Testing Unit</strong></td>
+              <td>1 Lead HIL Engineer (Python/PyTest, CANoe)</td>
+              <td>75% <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></td>
+              <td>Додаткові цикли охолодження у клімат-камері</td>
+            </tr>
+            <tr>
+              <td><strong>Architecture &amp; Delivery Governance</strong></td>
+              <td>Д. Бондаренко (FuSa) + О. Ковальчук (PM) + Закупівлі (Вроцлав)</td>
+              <td>72% <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div></td>
+              <td>Оперативна заміна компонентів без ризику зриву строків</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>VoltCore Embedded &times; NordLift Robotics GmbH · Jira-трекер проєкту NLBMS48 (Олена Ковальчук, PMP)</span>
+      <span class="vc-mono"><a href="../index.html">&larr; На головний портал</a></span>
+    </footer>
+  </main>
+
+  <!-- TASK DETAIL MODAL -->
+  <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="vc-mono" id="modalKey" style="font-size:0.82rem; color:var(--vc-cyan); margin-bottom:4px;"></div>
+          <h3 id="modalTitle" style="margin:0; font-size:1.18rem;"></h3>
+        </div>
+        <button type="button" class="close-btn" id="closeModal" aria-label="Закрити вікно">&times;</button>
+      </div>
+      <div id="modalBody" style="font-size:0.92rem; color:var(--vc-text-secondary); display:grid; gap:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tasks = [
+        { key: 'NLBMS48-1', epic: 'E0', epicLabel: 'E0 · Precondition', title: 'Підписання рамкового договору через VoltCore Sp. z o.o. та перевірка IP-додатку', owner: 'С. Іванченко', init: 'СІ', sprint: 'Sprint 01', sp: 2, status: 'Done', dep: 'Блокує: NLBMS48-4', desc: 'Фіналізація контракту у праві ЄС (Вроцлав) та затвердження додатка Background IP / Foreground IP з Hannah Lindner.', ac: 'Підписаний договір та отриманий аванс 40% за Фазу 1.' },
+        { key: 'NLBMS48-2', epic: 'E0', epicLabel: 'E0 · Precondition', title: 'Розгортання GitLab CI, статичного аналізатора MISRA-C та проєкту Altium', owner: 'О. Ковальчук', init: 'ОК', sprint: 'Sprint 01', sp: 3, status: 'Done', dep: 'Немає', desc: 'Налаштування захищеного репозиторію під NDA-проєкт, CI-пайплайну для STM32G474 і бібліотек Altium Designer.', ac: 'Успішна тестова збірка порожнього каркасу прошивки із зеленим звітом MISRA.' },
+        { key: 'NLBMS48-3', epic: 'E0', epicLabel: 'E0 · Precondition', title: 'Імпорт 3D STEP-моделі відсіку та DBC-файлу інвертора Curtis 1234SE', owner: 'Д. Бондаренко', init: 'ДБ', sprint: 'Sprint 01', sp: 3, status: 'Done', dep: 'Блокує: NLBMS48-5', desc: 'Перевірка посадкових габаритів 260×175×52 мм, кріплень M8 і переліку CAN FD сигналів із NordLift_AMR15_CANFD_v2.dbc.', ac: 'Підтверджені посадкові межі 256×170×48 мм та верифікована карта кадрів CAN FD.' },
+        { key: 'NLBMS48-4', epic: 'E0', epicLabel: 'E0 · Precondition', title: 'Раннє резервування критичних мікросхем (TI BQ76952, STM32G474, ISO1042) у Вроцлаві', owner: 'Закупівлі PL', init: 'ЗП', sprint: 'Sprint 01', sp: 3, status: 'Done', dep: 'Залежить від: NLBMS48-1 · Блокує: NLBMS48-9', desc: 'Замовлення довгострокових позицій у дистриб’юторів Mouser/DigiKey на склад у Вроцлаві, щоб не затримувати монтаж плат PoC.', ac: 'Отримані трекінг-номери постачання критичної елементної бази (доставка ≤ 48 год).' },
+
+        { key: 'NLBMS48-5', epic: 'E1', epicLabel: 'E1 · Архітектура', title: 'Фіналізація документа системної архітектури AD-NL-BMS48-v1.0', owner: 'Д. Бондаренко', init: 'ДБ', sprint: 'Sprint 02', sp: 5, status: 'In Review', dep: 'Залежить від: NLBMS48-3 · Блокує: NLBMS48-8', desc: 'Остаточне узгодження підсистем живлення, ШІМ-обігріву 140 Вт, інтерфейсів CAN FD і захисного компаундування.', ac: 'Схвалення архітектури командою Dr. Markus Weber.' },
+        { key: 'NLBMS48-6', epic: 'E1', epicLabel: 'E1 · Архітектура', title: 'Сфокусований аналіз небезпек HARA та цілі безпеки (SG-01..SG-04) для PoC', owner: 'Д. Бондаренко', init: 'ДБ', sprint: 'Sprint 02', sp: 5, status: 'In Review', dep: 'Блокує: NLBMS48-7, NLBMS48-8', desc: 'Опрацювання 4 цілей безпеки під ISO 13849-1 Cat. 3 PL d із фокусом на заборону заряду < 0 °C і незалежний Safe Cutoff.', ac: 'Погоджено з Lukas Hahn (Lead Safety Engineer NordLift).' },
+        { key: 'NLBMS48-7', epic: 'E1', epicLabel: 'E1 · Архітектура', title: 'Принципова електрична схема Rev.A (AFE, подвійний Cutoff, ШІМ-обігрів) та BOM', owner: 'Senior HW Eng', init: 'HW', sprint: 'Sprint 02', sp: 8, status: 'In Progress', dep: 'Залежить від: NLBMS48-6 · Блокує: NLBMS48-8', desc: 'Розробка повної принципової схеми у Altium Designer із перевіркою доступності деталей (NRND/EOL check).', ac: 'Пройдене внутрішнє рев’ю схеми без зауважень ERC.' },
+        { key: 'NLBMS48-8', epic: 'E1', epicLabel: 'E1 · Архітектура', title: 'Контрольна точка Gate 1: Затвердження архітектури та запуск Фази 2 (PoC)', owner: 'О. Ковальчук', init: 'ОК', sprint: 'Sprint 02', sp: 2, status: 'To Do', dep: 'Залежить від: NLBMS48-5, 6, 7 · Блокує: NLBMS48-9', desc: 'Проведення спільного рев’ю Gate 1 (30.04.2027) та фіксація рішення Go на трасування і виготовлення 5 плат PoC.', ac: 'Підписаний акт Gate 1.' },
+
+        { key: 'NLBMS48-9', epic: 'E2', epicLabel: 'E2 · Прототип PoC', title: 'Трасування 6-шарової плати 256×170 мм (3 oz міді) та замовлення 5 плат Rev.A на EMS', owner: 'PCB Layout Eng', init: 'PC', sprint: 'Sprint 03', sp: 8, status: 'To Do', dep: 'Залежить від: NLBMS48-4, 8 · Блокує: NLBMS48-10', desc: 'Розведення силових полігонів 120–220 А, гальванічного бар’єру 2,5 кВ, роз’ємів Amphenol AT та передача Gerber у Польщу.', ac: 'Виготовлені та доставлені до Києва 5 зразків Rev.A.' },
+        { key: 'NLBMS48-10', epic: 'E2', epicLabel: 'E2 · Прототип PoC', title: 'Первинний запуск (Bring-up) та перевірка апаратного відключення без участі MCU', owner: 'Senior HW Eng', init: 'HW', sprint: 'Sprint 04', sp: 5, status: 'To Do', dep: 'Залежить від: NLBMS48-9 · Блокує: NLBMS48-13', desc: 'Перевірка всіх 5 плат під осцилографом, випробування компараторів BQ76952 і зовнішнього Watchdog TPS3850.', ac: 'Усі 5 плат проходять стендовий чек-лист bring-up; Safe Cutoff спрацьовує ≤ 15 мс.' },
+        { key: 'NLBMS48-11', epic: 'E2', epicLabel: 'E2 · Прототип PoC', title: 'Базове ПЗ FreeRTOS: драйвери AFE, контроль 4× NTC та ШІМ-обігрів 140 Вт', owner: 'Senior FW Eng', init: 'FW', sprint: 'Sprint 04', sp: 8, status: 'To Do', dep: 'Блокує: NLBMS48-13', desc: 'Написання модулів зчитування напруги/струму/температури, діагностики обриву нагрівальних плівок і блокування заряду < 0 °C.', ac: 'Стабільна робота циклу керування з частотою 100 Гц без переповнення стека.' },
+        { key: 'NLBMS48-12', epic: 'E2', epicLabel: 'E2 · Прототип PoC', title: 'Стек ізольованого CAN FD (500k/2M) та обмеження рекуперації для привода Curtis', owner: 'Middle FW Eng', init: 'FW', sprint: 'Sprint 05', sp: 8, status: 'To Do', dep: 'Блокує: NLBMS48-13', desc: 'Реалізація кадрів із NordLift_AMR15_CANFD_v2.dbc та плавне керування ChargeCurrentLimit у вікні 0…+5 °C.', ac: 'Підтверджений двосторонній обмін із емулятором привода Curtis.' },
+        { key: 'NLBMS48-13', epic: 'E2', epicLabel: 'E2 · Прототип PoC', title: 'Випробування у кліматичній камері (-25 °C) та підготовка живої демонстрації Gate 2', owner: 'Lead HIL Eng', init: 'QA', sprint: 'Sprint 06', sp: 8, status: 'To Do', dep: 'Залежить від: NLBMS48-10, 11, 12 · Блокує: NLBMS48-14', desc: 'Прогін розігріву з -25 °C до +2 °C (≤ 30 хв), тест завадостійкості CAN FD і відправка 3 комплектів PoC до Гамбурга.', ac: 'Успішне демо Gate 2 (25.06.2027), 0 втрачених пакетів CAN FD.' },
+
+        { key: 'NLBMS48-14', epic: 'E3', epicLabel: 'E3 · MVP & HIL', title: 'Коригуюча ревізія плати Rev.B (DVT) із вологозахисним лакуванням IPC-CC-830', owner: 'PCB Layout Eng', init: 'PC', sprint: 'Sprint 07', sp: 8, status: 'To Do', dep: 'Залежить від: NLBMS48-13 · Блокує: NLBMS48-18', desc: 'Внесення правок за підсумками PoC, оптимізація ЕМС-фільтрів та замовлення передсерійної партії зразків DVT.', ac: 'Плати DVT виготовлені з нанесеним вологозахисним компаундом.' },
+        { key: 'NLBMS48-15', epic: 'E3', epicLabel: 'E3 · MVP & HIL', title: 'Алгоритм оцінки заряду EKF (±0,8% SOC), чорна скринька та підписаний OTA Bootloader', owner: 'Senior FW Eng', init: 'FW', sprint: 'Sprint 08', sp: 8, status: 'To Do', dep: 'Блокує: NLBMS48-17', desc: 'Точний розрахунок залишкового заряду/ресурсу при низьких температурах, логування аварій у Flash та оновлення по шині CAN FD.', ac: 'Похибка SOC не перевищує ±0,8% у всьому діапазоні температур.' },
+        { key: 'NLBMS48-16', epic: 'E3', epicLabel: 'E3 · MVP & HIL', title: 'Приведення прошивки до 100% відповідності стандарту MISRA-C:2012', owner: 'Middle FW Eng', init: 'FW', sprint: 'Sprint 09', sp: 5, status: 'To Do', dep: 'Залежить від: NLBMS48-15 · Блокує: NLBMS48-19', desc: 'Усунення всіх обов’язкових зауважень статичного аналізу та підготовка звіту відхилень для аудиторів.', ac: '0 критичних порушень MISRA-C:2012 у GitLab CI.' },
+        { key: 'NLBMS48-17', epic: 'E3', epicLabel: 'E3 · MVP & HIL', title: 'Автоматизовані тести аварій (Fault Injection) на HIL-стенді на Python / PyTest', owner: 'Lead HIL Eng', init: 'QA', sprint: 'Sprint 09', sp: 8, status: 'To Do', dep: 'Залежить від: NLBMS48-15 · Блокує: NLBMS48-19', desc: 'Сценарії обриву NTC, КЗ нагрівача, злипання контактора та відмов шини CAN FD у нічному CI-прогоні.', ac: '100% пройдених автотестів по всіх цілях безпеки SG-01..SG-04.' },
+        { key: 'NLBMS48-18', epic: 'E3', epicLabel: 'E3 · MVP & HIL', title: 'Попереднє тестування електромагнітної сумісності (Pre-compliance EMC EN 61000)', owner: 'Senior HW Eng', init: 'HW', sprint: 'Sprint 10', sp: 5, status: 'To Do', dep: 'Залежить від: NLBMS48-14 · Блокує: NLBMS48-19', desc: 'Перевірка випромінюваних і кондуктивних завад поруч із працюючим приводом Curtis у сертифікованій лабораторії.', ac: 'Позитивний протокол pre-compliance EMC із запасом ≥ 6 дБ.' },
+        { key: 'NLBMS48-19', epic: 'E3', epicLabel: 'E3 · MVP & HIL', title: 'Таблиці надійності FMEDA (DC ≥ 90%) та приймання Gate 3 (DVT + V&V)', owner: 'Д. Бондаренко', init: 'ДБ', sprint: 'Sprint 10', sp: 5, status: 'To Do', dep: 'Залежить від: NLBMS48-16, 17, 18 · Блокує: NLBMS48-20', desc: 'Формування доказового пакету V&V і FMEDA для лабораторії TÜV Rheinland та проведення рев’ю Gate 3 (27.08.2027).', ac: 'Підписаний акт Gate 3.' },
+
+        { key: 'NLBMS48-20', epic: 'E4', epicLabel: 'E4 · Серія і IP', title: 'Виробничий пакет DFM/DFA та інструкція EoL-тестування для партії 180 шт./рік', owner: 'Mech & HW Eng', init: 'HW', sprint: 'Sprint 11', sp: 5, status: 'To Do', dep: 'Залежить від: NLBMS48-19 · Блокує: NLBMS48-22', desc: 'Панелізація плат, карта трафаретів, стендова процедура перевірки кожної серійної плати на контрактному заводі EMS.', ac: 'Повний виробничий пакет готовий до завантаження у лінію EMS.' },
+        { key: 'NLBMS48-21', epic: 'E4', epicLabel: 'E4 · Серія і IP', title: 'Інженерна підтримка аудиту в TÜV Rheinland (ISO 13849-1 PL d / IEC 62619)', owner: 'Д. Бондаренко', init: 'ДБ', sprint: 'Sprint 12', sp: 5, status: 'To Do', dep: 'Залежить від: NLBMS48-19 · Блокує: NLBMS48-22', desc: 'Відповіді на технічні запитання аудиторів TÜV спільно з Lukas Hahn та фінальні уточнення доказової матриці.', ac: 'Усі зауваження аудиторів закриті.' },
+        { key: 'NLBMS48-22', epic: 'E4', epicLabel: 'E4 · Серія і IP', title: 'Gate 4: Повна передача проєктів Altium, Git-коду та 100% Foreground IP замовнику', owner: 'О. Ковальчук', init: 'ОК', sprint: 'Sprint 12', sp: 3, status: 'To Do', dep: 'Залежить від: NLBMS48-20, 21', desc: 'Передача вихідних файлів, воркшоп передачі знань команді NordLift у Гамбурзі та підписання фінального акту приймання (01.10.2027).', ac: 'Підписано акт Gate 4 та акт передачі 100% прав інтелектуальної власності.' }
+      ];
+
+      var epicClass = { E0: 'ep-0', E1: 'ep-1', E2: 'ep-2', E3: 'ep-3', E4: 'ep-4' };
+      var statuses = ['To Do', 'In Progress', 'In Review', 'Done'];
+      var statusLabels = {
+        'To Do': 'До виконання (To Do)',
+        'In Progress': 'У роботі (In Progress)',
+        'In Review': 'На перевірці (In Review)',
+        'Done': 'Готово (Done)'
+      };
+
+      var activeView = 'board';
+      var activeEpic = 'all';
+
+      var viewTabs = document.querySelectorAll('.view-tabs .j-btn');
+      var epicSelect = document.getElementById('epicFilter');
+      var kanbanGrid = document.getElementById('kanbanGrid');
+      var backlogBody = document.getElementById('backlogBody');
+
+      var modal = document.getElementById('taskModal');
+      var modalKey = document.getElementById('modalKey');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalBody = document.getElementById('modalBody');
+
+      function filteredTasks() {
+        if (activeEpic === 'all') return tasks;
+        return tasks.filter(function (t) { return t.epic === activeEpic; });
+      }
+
+      function renderBoard() {
+        var list = filteredTasks();
+        kanbanGrid.innerHTML = statuses.map(function (st) {
+          var colTasks = list.filter(function (t) { return t.status === st; });
+          var cardsHtml = colTasks.map(function (t) {
+            return (
+              '<button type="button" class="k-card" data-key="' + t.key + '">' +
+                '<div class="k-card-top">' +
+                  '<span class="k-key">' + t.key + '</span>' +
+                  '<span class="k-epic ' + epicClass[t.epic] + '">' + t.epicLabel + '</span>' +
+                '</div>' +
+                '<div class="k-title">' + t.title + '</div>' +
+                '<div class="k-dep">&#128279; ' + t.dep + '</div>' +
+                '<div class="k-foot">' +
+                  '<span class="k-avatar"><span class="k-dot">' + t.init + '</span><span>' + t.owner + '</span></span>' +
+                  '<span class="k-sp">' + t.sp + ' SP · ' + t.sprint.replace('Sprint ', 'S') + '</span>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('');
+          if (!cardsHtml) {
+            cardsHtml = '<div style="font-size:0.82rem; color:var(--vc-text-muted); padding:10px 4px;">Немає задач у цьому фільтрі</div>';
+          }
+          return (
+            '<div class="k-col">' +
+              '<div class="k-col-head"><span>' + statusLabels[st] + '</span><span class="k-count">' + colTasks.length + '</span></div>' +
+              '<div class="k-list">' + cardsHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        kanbanGrid.querySelectorAll('.k-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            openTask(card.getAttribute('data-key'));
+          });
+        });
+      }
+
+      function renderBacklog() {
+        var list = filteredTasks();
+        backlogBody.innerHTML = list.map(function (t) {
+          return (
+            '<tr data-key="' + t.key + '" style="cursor:pointer;">' +
+              '<td class="vc-mono"><strong>' + t.key + '</strong></td>' +
+              '<td><span class="k-epic ' + epicClass[t.epic] + '">' + t.epicLabel + '</span></td>' +
+              '<td><strong>' + t.title + '</strong></td>' +
+              '<td>' + t.owner + '</td>' +
+              '<td class="vc-mono">' + t.sprint + '</td>' +
+              '<td style="font-size:0.82rem; color:var(--vc-amber);">' + t.dep + '</td>' +
+              '<td class="vc-mono">' + t.sp + '</td>' +
+              '<td><span class="vc-badge">' + t.status + '</span></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        backlogBody.querySelectorAll('tr').forEach(function (row) {
+          row.addEventListener('click', function () {
+            openTask(row.getAttribute('data-key'));
+          });
+        });
+      }
+
+      function openTask(key) {
+        var t = tasks.find(function (item) { return item.key === key; });
+        if (!t) return;
+        modalKey.textContent = t.key + ' · ' + t.epicLabel + ' · ' + t.sprint;
+        modalTitle.textContent = t.title;
+        modalBody.innerHTML =
+          '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
+            '<span class="vc-badge">Статус: ' + t.status + '</span>' +
+            '<span class="vc-badge vc-badge-amber">Оцінка: ' + t.sp + ' SP</span>' +
+            '<span class="vc-badge vc-badge-emerald">Виконавець: ' + t.owner + '</span>' +
+          '</div>' +
+          '<div><strong>Опис завдання:</strong><br>' + t.desc + '</div>' +
+          '<div><strong>Критерії приймання (Acceptance Criteria):</strong><br>' + t.ac + '</div>' +
+          '<div style="padding:10px 12px; border-radius:8px; background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.35); color:var(--vc-text-primary);">' +
+            '<strong>Зв’язки в Jira:</strong> ' + t.dep +
+          '</div>' +
+          '<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding-top:6px;">' +
+            '<span class="vc-mono" style="font-size:0.78rem; color:var(--vc-text-muted);">ЗМІНИТИ СТАТУС:</span>' +
+            statuses.map(function (st) {
+              return '<button type="button" class="j-btn ' + (t.status === st ? 'active' : '') + '" data-set-status="' + st + '">' + st + '</button>';
+            }).join('') +
+          '</div>';
+
+        modalBody.querySelectorAll('[data-set-status]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            t.status = btn.getAttribute('data-set-status');
+            renderAll();
+            openTask(t.key);
+          });
+        });
+
+        modal.classList.add('open');
+      }
+
+      function renderAll() {
+        renderBoard();
+        renderBacklog();
+      }
+
+      viewTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          viewTabs.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeView = btn.getAttribute('data-view');
+          document.getElementById('view-board').style.display = activeView === 'board' ? 'block' : 'none';
+          document.getElementById('view-backlog').style.display = activeView === 'backlog' ? 'block' : 'none';
+          document.getElementById('view-roadmap').style.display = activeView === 'roadmap' ? 'block' : 'none';
+        });
+      });
+
+      epicSelect.addEventListener('change', function () {
+        activeEpic = epicSelect.value;
+        renderAll();
+      });
+
+      document.getElementById('closeModal').addEventListener('click', function () {
+        modal.classList.remove('open');
+      });
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
