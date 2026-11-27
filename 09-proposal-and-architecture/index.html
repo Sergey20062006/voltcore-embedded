@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Комерційна пропозиція та системна архітектура NL-BMS48 — VoltCore Embedded</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
+  <style>
+    .doc-header {
+      border-bottom: 1px solid var(--vc-border);
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .doc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      margin: 28px 0;
+      padding: 30px;
+      border-radius: var(--vc-radius-lg);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.13) 0%, rgba(15, 23, 42, 0.96) 56%, rgba(16, 185, 129, 0.09) 100%);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .hero-title {
+      font-size: 2.05rem;
+      line-height: 1.2;
+      margin: 12px 0 8px;
+      font-weight: 800;
+    }
+    .hero-sub {
+      color: var(--vc-text-secondary);
+      max-width: 880px;
+      margin: 0;
+      font-size: 1rem;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .kpi-item {
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .kpi-val {
+      font-family: var(--vc-font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--vc-cyan);
+    }
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: var(--vc-text-muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    .section-block {
+      margin: 38px 0;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.32rem;
+      margin: 0 0 16px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-family: var(--vc-font-mono);
+      font-size: 0.85rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--vc-cyan-glow);
+      color: var(--vc-cyan);
+      border: 1px solid var(--vc-border-accent);
+    }
+    /* Phase Selector */
+    .phase-shell {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .phase-list {
+      display: grid;
+      gap: 10px;
+    }
+    .phase-tab {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 13px 15px;
+      color: var(--vc-text-primary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .phase-tab:hover {
+      border-color: var(--vc-border-accent);
+    }
+    .phase-tab.active {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: var(--vc-cyan);
+    }
+    .phase-tab-top {
+      font-family: var(--vc-font-mono);
+      font-size: 0.75rem;
+      color: var(--vc-cyan);
+      margin-bottom: 4px;
+    }
+    .phase-tab-name {
+      font-weight: 700;
+      font-size: 0.93rem;
+      line-height: 1.35;
+    }
+    .phase-tab-price {
+      font-family: var(--vc-font-mono);
+      font-size: 0.78rem;
+      color: var(--vc-amber);
+      margin-top: 4px;
+    }
+    .phase-pane {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.94) 0%, rgba(11, 17, 32, 0.97) 100%);
+      border: 1px solid var(--vc-border-accent);
+      border-radius: var(--vc-radius-md);
+      padding: 24px;
+      min-width: 0;
+    }
+    .diag-wrap {
+      background: #070C17;
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-md);
+      padding: 14px;
+    }
+    .diag-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .footer-note {
+      margin: 44px 0 36px;
+      padding: 20px 24px;
+      border-top: 1px solid var(--vc-border);
+      color: var(--vc-text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 920px) {
+      .doc-header { position: static; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phase-shell { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero-box { padding: 20px; }
+      .hero-title { font-size: 1.58rem; }
+      .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="vc-container doc-header-inner">
+      <a href="../index.html" style="display:flex; align-items:center; gap:12px;">
+        <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
+      </a>
+      <div class="header-actions">
+        <a class="vc-btn vc-btn-outline" href="../index.html">&larr; На головний портал</a>
+        <a class="vc-btn vc-btn-outline" href="architecture-description.html">Архітектура (PDF)</a>
+        <a class="vc-btn vc-btn-primary" href="proposal.html">Комерційна пропозиція (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-container">
+    <section class="hero-box">
+      <span class="vc-badge vc-badge-emerald">Архітектура й комерційна пропозиція · Проєкт NL-BMS48</span>
+      <h1 class="hero-title">Proposal v1.0 та Architecture Description для NordLift Robotics GmbH</h1>
+      <p class="hero-sub">
+        Фінальний пресейл-пакет, підготовлений командою <strong>VoltCore Embedded</strong> до презентації замовнику 9 квітня 2027 року на основі заповненої анкети <code>RFI-NL-BMS48-2027-0402</code>. Поєднує інженерний опис системи <code>NL-BMS48</code> (48V/120Ah, -25 °C, CAN FD, ISO 13849-1 PL d) із 4-фазним планом реалізації, контрольними точками приймання (<strong>Gates</strong>) та прозорим бюджетом.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="kpi-val">25 тижнів · 4 фази</div>
+          <div class="kpi-lbl">Від старту 12.04 до повної передачі у серію 01.10.2027</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-emerald);">Gate 2 · 25.06.2027</div>
+          <div class="kpi-lbl">Живий холодний прототип (5 плат PoC) у строк клієнта</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-amber);">€77 700 + ~€12 300</div>
+          <div class="kpi-lbl">Власний інжиніринг (FP / Capped T&amp;M) + залізо й тести по факту</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">100% Foreground IP</div>
+          <div class="kpi-lbl">Повна власність NordLift без роялті на серію 180+ роботів/рік</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: TWO CORE DOCUMENTS -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">01</span> Офіційні документи пакету (підготовлені до зустрічі 09.04.2027)</h2>
+      <div class="vc-grid-2">
+        <div class="vc-card vc-card-accent">
+          <span class="vc-badge">AD-NL-BMS48-v1.0</span>
+          <h3 style="margin:10px 0 6px;">Опис системної архітектури (Architecture Description)</h3>
+          <p style="font-size:0.9rem; color:var(--vc-text-secondary); margin:0 0 14px;">
+            Інженерна специфікація підсистем <strong>Дмитра Бондаренка</strong>: мікроконтролер <code>STM32G474</code>, вимірювач комірок <code>TI BQ76952</code>, двоканальне апаратне розмикання контакторів без участі MCU, ШІМ-обігрів 140 Вт, гальванічна розв’язка CAN FD (2,5 кВ) під інвертор Curtis та 4 цілі безпеки HARA для PoC.
+          </p>
+          <a class="vc-btn vc-btn-primary" href="architecture-description.html">Відкрити Architecture Description (PDF) &rarr;</a>
+        </div>
+
+        <div class="vc-card vc-card-accent">
+          <span class="vc-badge vc-badge-amber">PROP-NL-BMS48-v1.0</span>
+          <h3 style="margin:10px 0 6px;">Комерційна пропозиція (Commercial Proposal)</h3>
+          <p style="font-size:0.9rem; color:var(--vc-text-secondary); margin:0 0 14px;">
+            Комерційна рамка від <strong>Олени Ковальчук</strong> і <strong>Сергія Іванченка</strong>: 4 фази з правом <code>Go / Iterate / Stop</code> на кожному Gate, розрахунок 5 плат PoC, контракт через <em>VoltCore Embedded Sp. z o.o.</em> у євро та юридичний додаток <strong>Background IP vs Foreground IP</strong>.
+          </p>
+          <a class="vc-btn vc-btn-primary" href="proposal.html">Відкрити Commercial Proposal (PDF) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE PHASES & GATES -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">02</span> Поетапна дорожня карта та умови кожної фази (Gates 1–4)</h2>
+      <div class="phase-shell">
+        <div class="phase-list" role="tablist" aria-label="Фази реалізації проєкту NL-BMS48">
+          <button type="button" class="phase-tab active" data-phase="0">
+            <div class="phase-tab-top">ФАЗА 01 · 3 ТИЖНІ (12.04 – 30.04)</div>
+            <div class="phase-tab-name">Системна архітектура та HARA</div>
+            <div class="phase-tab-price">Capped T&amp;M · ліміт €11 400</div>
+          </button>
+          <button type="button" class="phase-tab" data-phase="1">
+            <div class="phase-tab-top">ФАЗА 02 · 8 ТИЖНІВ (03.05 – 25.06)</div>
+            <div class="phase-tab-name">Апаратний прототип PoC (-25 °C)</div>
+            <div class="phase-tab-price">FP €24 800 + залізо ~€5 900</div>
+          </button>
+          <button type="button" class="phase-tab" data-phase="2">
+            <div class="phase-tab-top">ФАЗА 03 · 9 ТИЖНІВ (28.06 – 27.08)</div>
+            <div class="phase-tab-name">Передсерійний MVP та тести HIL</div>
+            <div class="phase-tab-price">FP €28 600 + DVT/EMC ~€6 400</div>
+          </button>
+          <button type="button" class="phase-tab" data-phase="3">
+            <div class="phase-tab-top">ФАЗА 04 · 5 ТИЖНІВ (30.08 – 01.10)</div>
+            <div class="phase-tab-name">Серійний запуск, TÜV та передача IP</div>
+            <div class="phase-tab-price">Fixed Price · €12 900</div>
+          </button>
+        </div>
+
+        <div class="phase-pane" id="phasePane"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ARCHITECTURE SCHEMATIC OVERVIEW -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">03</span> Структурна схема рішення NL-BMS48 (256 × 170 × 48 мм)</h2>
+      <div class="diag-wrap">
+        <svg viewBox="0 0 820 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема системи NL-BMS48">
+          <rect x="6" y="6" width="808" height="378" rx="12" fill="#0B1120" stroke="#26334D" stroke-width="1.5"/>
+          <text x="24" y="32" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NL-BMS48 ARCHITECTURE // 16S LiFePO4 · COLD-CHAIN · ISO 13849-1 PL d</text>
+          <rect x="24" y="48" width="250" height="92" rx="8" fill="#111827" stroke="#F59E0B" stroke-width="1.6"/>
+          <text x="38" y="70" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">16S1P CATL LiFePO4 (48V)</text>
+          <text x="38" y="90" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="11.5">16× напруга комірок + 4× NTC 10k</text>
+          <text x="38" y="109" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11">Обігрів 48V (2×70 Вт, ~2.9 A)</text>
+          <text x="38" y="127" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">M8 клеми · 120A / 220A пік</text>
+
+          <rect x="292" y="48" width="244" height="92" rx="8" fill="#111827" stroke="#06B6D4" stroke-width="1.6"/>
+          <text x="306" y="70" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">ОБІГРІВ І ПЕРЕДЗАРЯД</text>
+          <text x="306" y="90" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="11">ШІМ-ключ 48V / 5A (140 Вт)</text>
+          <text x="306" y="109" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10.5">Контроль обриву + захист +55 °C</text>
+          <text x="306" y="127" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">Плавний передзаряд Curtis</text>
+
+          <rect x="554" y="48" width="242" height="92" rx="8" fill="#111827" stroke="#10B981" stroke-width="1.8"/>
+          <text x="568" y="70" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">DUAL SAFE CUTOFF (PL d)</text>
+          <text x="568" y="90" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="11.5">2 послідовні силові контактори</text>
+          <text x="568" y="109" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11">Канал A (MCU) + Канал B (апаратно)</text>
+          <text x="568" y="127" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">Контроль злипання контактів</text>
+
+          <line x1="149" y1="140" x2="149" y2="164" stroke="#F59E0B" stroke-width="2"/>
+          <line x1="414" y1="140" x2="414" y2="164" stroke="#06B6D4" stroke-width="2"/>
+          <line x1="675" y1="140" x2="675" y2="164" stroke="#10B981" stroke-width="2"/>
+
+          <rect x="24" y="164" width="376" height="106" rx="8" fill="#0F172A" stroke="#06B6D4" stroke-width="1.8"/>
+          <text x="40" y="188" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">AFE TI BQ76952 + ШУНТ (&lt;0.5%)</text>
+          <text x="40" y="209" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5">Апаратні компаратори OV / UV / OC / OT</text>
+          <text x="40" y="228" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11">Прямий вихід відключення (без участі MCU)</text>
+          <text x="40" y="247" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.8">Пасивне балансування · Кулонометрія</text>
+
+          <rect x="420" y="164" width="376" height="106" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="436" y="188" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">STM32G474 + ЗОВН. WATCHDOG (TPS3850)</text>
+          <text x="436" y="209" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5">FreeRTOS · MISRA-C:2012 · Підписаний OTA Bootloader</text>
+          <text x="436" y="228" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11">Оцінка SOC/SOH (±0.8%) · Обмеження рекуперації</text>
+          <text x="436" y="247" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.8">Чорна скринька у Flash · Лак IPC-CC-830</text>
+
+          <line x1="400" y1="217" x2="420" y2="217" stroke="#06B6D4" stroke-width="2"/>
+          <line x1="410" y1="270" x2="410" y2="314" stroke="#06B6D4" stroke-width="2"/>
+          <line x1="24" y1="292" x2="796" y2="292" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="6 4"/>
+          <rect x="245" y="280" width="330" height="24" rx="12" fill="#0B1120" stroke="#F59E0B" stroke-width="1.2"/>
+          <text x="410" y="295.5" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ГАЛЬВАНІЧНА ІЗОЛЯЦІЯ 2.5 kVrms + CMC ФІЛЬТР</text>
+
+          <rect x="24" y="314" width="772" height="54" rx="8" fill="#111827" stroke="#26334D" stroke-width="1.5"/>
+          <text x="40" y="336" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">2&times; ISOLATED CAN FD (500k / 2M) &bull; CURTIS 1234SE-5321 SYNC &bull; RS-485 SERVICE</text>
+          <text x="40" y="355" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Герметичні роз’єми Amphenol AT (IP67) &bull; NordLift_AMR15_CANFD_v2.dbc &bull; ChargeCurrentLimit</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 04: IP BOUNDARY SUMMARY -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">04</span> Юридичне розмежування інтелектуальної власності (за запитом H. Lindner)</h2>
+      <div class="vc-grid-2">
+        <div class="vc-card">
+          <span class="vc-badge">Background IP (VoltCore Embedded)</span>
+          <h3 style="margin:10px 0 6px;">Базові драйвери та стендові шаблони</h3>
+          <p style="font-size:0.9rem; color:var(--vc-text-secondary); margin:0;">
+            До проєкту входять наші перевірені базові бібліотеки (<code>VC-BMS48 HAL</code>, ізольований стек <code>CAN FD</code>, шаблони тестів PyTest). Замовник отримує <strong>безстрокову, безвідкличну, безоплатну ліцензію (0% роялті)</strong> для використання в будь-яких серіях роботів із правом передачі на сторонні заводи-підрядники.
+          </p>
+        </div>
+
+        <div class="vc-card vc-card-accent">
+          <span class="vc-badge vc-badge-emerald">Foreground IP (100% власність NordLift)</span>
+          <h3 style="margin:10px 0 6px;">Усе, що створено для NL-BMS48</h3>
+          <p style="font-size:0.9rem; color:var(--vc-text-secondary); margin:0;">
+            Принципові схеми та трасування 6-шарової плати <code>NL-BMS48</code> в Altium Designer, специфікація BOM, код прикладної логіки й підігріву, інтеграція з інвертором Curtis за DBC-файлом, розрахунки HARA/FMEDA та стендові тести переходять у <strong>повну ексклюзивну власність NordLift Robotics GmbH</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>VoltCore Embedded &times; NordLift Robotics GmbH · Пропозиція PROP-NL-BMS48-v1.0 та архітектура AD-NL-BMS48-v1.0</span>
+      <span class="vc-mono"><a href="../index.html">&larr; На головний портал</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var phases = [
+        {
+          badge: 'Gate 1 · 30.04.2027',
+          title: 'Фаза 1: Системна архітектура та аналіз небезпек HARA (3 тижні)',
+          model: 'Capped T&M (ліміт бюджету €11 400)',
+          summary: 'Закриваємо ранню технічну невизначеність, перевіряємо доступність компонентів без ризику зняття з виробництва (NRND/EOL) і фіналізуємо вимоги функціональної безпеки для першого прототипу.',
+          deliverables: [
+            'Затверджена системна архітектура AD-NL-BMS48-v1.0 (узгодження з NordLift_AMR15_CANFD_v2.dbc і 3D STEP)',
+            'Сфокусована матриця небезпек HARA та 4 безпекові цілі (SG-01..SG-04) під ISO 13849-1 PL d',
+            'Повна специфікація комплектуючих (BOM) із резервними аналогами та строками поставки у Вроцлав',
+            'Принципова електрична схема ревізії Rev.A (Altium Designer)'
+          ],
+          gateCriteria: 'Підписання акту Gate 1: команда NordLift затверджує архітектуру та схему і приймає рішення Go на закупівлю деталей та виготовлення 5 плат PoC.'
+        },
+        {
+          badge: 'Gate 2 · 25.06.2027',
+          title: 'Фаза 2: Апаратний прототип PoC у холодильній камері (8 тижнів)',
+          model: 'Fixed Price за інжиніринг €24 800 + залізо та EMS по факту (~€5 900)',
+          summary: 'Виготовляємо 5 дослідних комплектів плат Rev.A (EVT), тестуємо розігрів при -25 °C у клімат-камері та демонструємо стабільний обмін по шині CAN FD і незалежне апаратне відключення.',
+          deliverables: [
+            'Трасування 6-шарової плати 256×170 мм (3 oz міді) та підготовка файлів Gerber/Pick&Place',
+            'Постачання комплектуючих через польський хаб у Вроцлаві й монтаж 5 комплектів плат PoC (3 для Гамбурга + 2 для стендів)',
+            'Первинний запуск плат (bring-up), налагодження драйверів FreeRTOS, STM32G474 + BQ76952 і ШІМ-підігріву 140 Вт',
+            'Кліматичне тестування в камері (-25 °C → +2 °C за ≤ 30 хв) і перевірка обміну з контролером Curtis 1234SE'
+          ],
+          gateCriteria: 'Жива демонстрація на холодному стенді 25.06.2027 (Gate 2): підтвердження роботи при -25 °C, 0 втрат CAN FD і спрацювання Safe Cutoff без MCU.'
+        },
+        {
+          badge: 'Gate 3 · 27.08.2027',
+          title: 'Фаза 3: Передсерійний зразок MVP та автоматизована верифікація HIL (9 тижнів)',
+          model: 'Fixed Price за інжиніринг €28 600 + DVT-плати та EMC по факту (~€6 400)',
+          summary: 'Доводимо плату до передсерійного стану (Rev.B DVT) із вологозахисним лаком, фіналізуємо прошивку за стандартом MISRA-C:2012, проводимо автоматичні тести відмов і попередній аудит електромагнітної сумісності.',
+          deliverables: [
+            'Коригуюча ревізія PCB Rev.B (DVT) з герметичними роз’ємами Amphenol AT та лакуванням IPC-CC-830',
+            'Повна прошивка на FreeRTOS зі статичним аналізом MISRA-C:2012, алгоритмом EKF (±0.8% SOC) та підписаним OTA-завантажувачем',
+            'Автоматизований набір тестів моделювання відмов на HIL-стенді (Python/PyTest, 100% покриття SG-01..SG-04)',
+            'Таблиці FMEDA (діагностичне покриття DC ≥ 90%) та звіт попередньої перевірки EMC (EN 61000-6-2/4)'
+          ],
+          gateCriteria: 'Приймання зразків DVT і повного звіту верифікації V&V (Gate 3) для допуску на сертифікацію в TÜV Rheinland.'
+        },
+        {
+          badge: 'Gate 4 · 01.10.2027',
+          title: 'Фаза 4: Серійний запуск, супровід TÜV Rheinland і передача IP (5 тижнів)',
+          model: 'Fixed Price €12 900 (лабораторні збори TÜV оплачує замовник напряму)',
+          summary: 'Готуємо виробничий пакет для серії 180 роботів на рік, супроводжуємо жовтневу сертифікацію та передаємо всю конструкторську документацію і код у повну власність NordLift.',
+          deliverables: [
+            'Виробничий пакет DFM/DFA (панелізація, тестувальна оснастка EoL на заводі EMS для партії 180 шт./рік)',
+            'Передача вихідних проєктів Altium Designer, Git-репозиторію, інструкцій збірки CI та сценаріїв HIL-тестів',
+            'Інженерний супровід сертифікаційного аудиту в лабораторії TÜV Rheinland (ISO 13849-1 PL d / IEC 62619)',
+            'Фінальна технічна сесія передачі знань команді інженерів NordLift у Гамбурзі'
+          ],
+          gateCriteria: 'Підписання фінального акту Gate 4 та акту передачі 100% Foreground IP у власність NordLift Robotics GmbH.'
+        }
+      ];
+
+      var tabs = document.querySelectorAll('.phase-tab');
+      var pane = document.getElementById('phasePane');
+
+      function renderPhase(idx) {
+        var p = phases[idx];
+        var listHtml = p.deliverables.map(function (d) {
+          return '<li>' + d + '</li>';
+        }).join('');
+
+        pane.innerHTML =
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">' +
+            '<span class="vc-badge vc-badge-emerald">' + p.badge + '</span>' +
+            '<span class="vc-mono" style="font-size:0.82rem; color:var(--vc-amber);">' + p.model + '</span>' +
+          '</div>' +
+          '<h3 style="margin:0 0 8px; font-size:1.18rem;">' + p.title + '</h3>' +
+          '<p style="margin:0 0 14px; font-size:0.93rem; color:var(--vc-text-secondary);">' + p.summary + '</p>' +
+          '<div style="font-family:var(--vc-font-mono); font-size:0.78rem; color:var(--vc-cyan); margin-bottom:6px;">ОСНОВНІ РЕЗУЛЬТАТИ ФАЗИ:</div>' +
+          '<ul style="margin:0 0 16px; padding-left:20px; font-size:0.91rem; color:var(--vc-text-secondary); display:grid; gap:6px;">' + listHtml + '</ul>' +
+          '<div style="padding:12px 14px; border-radius:8px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.35); font-size:0.88rem; color:var(--vc-text-primary);">' +
+            '<strong>Критерій проходження контрольної точки:</strong> ' + p.gateCriteria +
+          '</div>';
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          renderPhase(Number(tab.getAttribute('data-phase')));
+        });
+      });
+
+      renderPhase(0);
+    })();
+  </script>
+</body>
+</html>

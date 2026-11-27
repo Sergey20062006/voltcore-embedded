@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commercial Proposal PROP-NL-BMS48-v1.0 — NordLift Robotics &times; VoltCore Embedded</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --bg-soft: #F8FAFC;
+      --cyan: #0891B2;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --amber: #D97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: #0B1120;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    .toolbar {
+      max-width: 920px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar a,
+    .toolbar button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      background: #0F172A;
+      color: #F8FAFC;
+    }
+    .toolbar button.primary {
+      background: #06B6D4;
+      color: #041019;
+      border-color: #06B6D4;
+    }
+    .sheet {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 38px 42px;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+      overflow: hidden;
+    }
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+      flex-wrap: wrap;
+    }
+    .doc-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .doc-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .doc-meta {
+      text-align: right;
+      font-size: 0.84rem;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    h2.sec-h {
+      font-size: 1.05rem;
+      margin: 26px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .box h3 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      color: var(--cyan);
+    }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .num {
+      text-align: right;
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tr-last td { border-bottom: none; }
+    .ip-box {
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+    .foot {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 680px) {
+      .sheet { padding: 24px 18px; }
+      .doc-meta { text-align: left; }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; padding: 10mm; border-radius: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">&larr; Назад до пропозиції та архітектури</a>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="architecture-description.html">Системна архітектура &rarr;</a>
+      <button type="button" class="primary" onclick="window.print()">Друк / Зберегти PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <div class="doc-top">
+      <div>
+        <div class="doc-title">Комерційна пропозиція (Commercial Proposal v1.0)</div>
+        <p class="doc-sub">
+          <strong>Проєкт NL-BMS48:</strong> розробка морозостійкої 48V / 120Ah Smart BMS для <em>NordLift AMR-1500 Cold</em><br>
+          <strong>Підготували:</strong> Олена Ковальчук (Delivery Manager, PMP) та Сергій Іванченко (Co-Founder)
+        </p>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Пропозиція №:</strong> <span class="mono">PROP-NL-BMS48-v1.0</span></div>
+        <div><strong>Дата випуску:</strong> <span class="mono">07.04.2027</span></div>
+        <div><strong>Дійсна до:</strong> <span class="mono">30.04.2027</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h3>Замовник (Client)</h3>
+        <strong>NordLift Robotics GmbH</strong><br>
+        Billwerder Billdeich 601, 21033 Hamburg, Germany<br>
+        Контакти: Hannah Lindner, Dr. Markus Weber, Lukas Hahn
+      </div>
+      <div class="box">
+        <h3>Виконавець (EU Contracting Entity)</h3>
+        <strong>VoltCore Embedded Sp. z o.o.</strong><br>
+        ul. Legnicka 55, 54-203 Wrocław, Poland (EU VAT: <code>PL8943217740</code>)<br>
+        Інженерний центр: Київ R&amp;D &amp; HIL Lab (резерв живлення 45 кВт·год)
+      </div>
+    </div>
+
+    <h2 class="sec-h">1. Поетапний план робіт (4 фази, 25 тижнів) та контрольні точки приймання (Gates)</h2>
+    <p style="font-size:0.86rem; color:var(--muted); margin:0 0 10px;">
+      Після завершення кожної фази замовник приймає реальний інженерний результат та ухвалює рішення <strong>Go / Iterate / Stop</strong>. Календар розрахований із резервом 20% ємності команди.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Фаза і строки</th>
+            <th>Ключові результати (Deliverables)</th>
+            <th>Контрольна точка (Gate)</th>
+            <th>Модель оплати</th>
+            <th class="num">Інжиніринг</th>
+            <th class="num">Залізо / Зовн.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Фаза 1 · R&amp;D та HARA</strong><br><span class="mono">3 тиж (12.04–30.04)</span></td>
+            <td>Затвердження <code>Architecture Description v1.0</code>, аналіз небезпек HARA для PoC, перевірка доступності деталей (BOM risk check), базова схемотехніка.</td>
+            <td><strong>Gate 1:</strong> Затвердження архітектури та вимог безпеки</td>
+            <td class="mono">Capped T&amp;M</td>
+            <td class="num">€11 400</td>
+            <td class="num">—</td>
+          </tr>
+          <tr>
+            <td><strong>Фаза 2 · Апаратний PoC</strong><br><span class="mono">8 тиж (03.05–25.06)</span></td>
+            <td>6-шарова плата <code>Rev.A (EVT)</code>, закупівля деталей через Вроцлав, монтаж <strong>5 комплектів плат PoC</strong> (3 для Гамбурга + 2 для стендів), тести при -25 °C і CAN FD з Curtis.</td>
+            <td><strong>Gate 2:</strong> Живе демо на холодному стенді (25.06)</td>
+            <td class="mono">FP + T&amp;M</td>
+            <td class="num">€24 800</td>
+            <td class="num">~€5 900</td>
+          </tr>
+          <tr>
+            <td><strong>Фаза 3 · MVP та HIL V&amp;V</strong><br><span class="mono">9 тиж (28.06–27.08)</span></td>
+            <td>Передсерійна плата <code>Rev.B (DVT)</code> з лакуванням <code>IPC-CC-830</code>, код <code>MISRA-C:2012</code>, OTA-завантажувач, автотести аварій (HIL), таблиці FMEDA, pre-compliance EMC.</td>
+            <td><strong>Gate 3:</strong> Приймання DVT і звіту V&amp;V</td>
+            <td class="mono">FP + T&amp;M</td>
+            <td class="num">€28 600</td>
+            <td class="num">~€6 400</td>
+          </tr>
+          <tr>
+            <td><strong>Фаза 4 · Серія та IP</strong><br><span class="mono">5 тиж (30.08–01.10)</span></td>
+            <td>Підготовка файлів виробництва (DFM/DFA) під 180 шт./рік, передача Altium, Git-коду та тестів, інженерний супровід жовтневого аудиту <strong>TÜV Rheinland</strong>.</td>
+            <td><strong>Gate 4:</strong> Повна передача прав власності (IP)</td>
+            <td class="mono">Fixed Price</td>
+            <td class="num">€12 900</td>
+            <td class="num">за рах. TÜV</td>
+          </tr>
+          <tr style="background:#F1F5F9; font-weight:700;" class="tr-last">
+            <td colspan="4"><strong>РАЗОМ ЗА ПРОЄКТ NL-BMS48 (до старту серії у IV кв. 2027)</strong></td>
+            <td class="num" style="color:var(--cyan);">€77 700</td>
+            <td class="num" style="color:var(--amber);">~€12 300</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h">2. Додаток щодо інтелектуальної власності (Background IP vs Foreground IP)</h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Background IP (базові напрацювання VoltCore)</h3>
+        &bull; Референсні бібліотеки низького рівня (<code>VC-BMS48 HAL</code>), базовий ізольований стек <code>CAN FD</code> та універсальні шаблони Python/PyTest для стендів.<br>
+        &bull; <strong>Право замовника:</strong> NordLift отримує безстрокову, безвідкличну, <strong>безоплатну ліцензію без жодних роялті</strong> на використання цих модулів у будь-якій кількості роботів (180+ шт./рік) із правом модифікації та передачі контрактним заводам.
+      </div>
+      <div class="box" style="border-color:rgba(5, 150, 105, 0.45); background:var(--emerald-bg);">
+        <h3 style="color:var(--emerald);">Foreground IP (100% власність NordLift Robotics)</h3>
+        &bull; Уся кастомна схемотехніка <code>NL-BMS48</code>, трасування 6-шарових друкованих плат в Altium, специфікація BOM і 3D-моделі.<br>
+        &bull; Увесь вихідний код прошивки (алгоритми розігріву, інтеграція з інвертором Curtis за DBC, логіка безпеки), звіти HARA/FMEDA та скрипти HIL-тестів.<br>
+        &bull; <strong>Жодної прив’язки до вендора (Zero Lock-In).</strong>
+      </div>
+    </div>
+
+    <div class="ip-box">
+      <strong>Графік виставлення рахунків та умови оплати:</strong> оплата в євро банківським переказом SEPA (Net-14) на рахунок <em>VoltCore Embedded Sp. z o.o.</em>: 40% авансу на старті кожної затвердженої фази, 60% — після підписання акту приймання відповідного <strong>Gate</strong>. Зовнішні рахунки за комплектацію (Mouser/DigiKey), EMS-монтаж та лабораторію EMC перевиставляються за фактичною собівартістю з копіями інвойсів.
+    </div>
+
+    <div class="foot">
+      <span>VoltCore Embedded Sp. z o.o. &rarr; NordLift Robotics GmbH · Комерційна пропозиція NL-BMS48</span>
+      <span class="mono">PROP-NL-BMS48-v1.0</span>
+    </div>
+  </main>
+</body>
+</html>
