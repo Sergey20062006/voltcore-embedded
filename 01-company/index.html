@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Етап 1 · Паспорт компанії та бюджет — VoltCore Embedded</title>
+  <title>Паспорт компанії та фінансовий план 2027 — VoltCore Embedded</title>
   <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
   <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
   <style>
@@ -38,9 +38,9 @@
     }
     .hero-sub {
       color: var(--vc-text-secondary);
-      max-width: 860px;
+      max-width: 880px;
       margin: 0;
-      font-size: 1.03rem;
+      font-size: 1.02rem;
     }
     .kpi-strip {
       display: grid;
@@ -56,7 +56,7 @@
     }
     .kpi-val {
       font-family: var(--vc-font-mono);
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--vc-cyan);
     }
@@ -143,18 +143,10 @@
       gap: 12px;
     }
     @media (max-width: 960px) {
-      .doc-header {
-        position: static;
-      }
-      .kpi-strip, .chain-flow {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .hero-box {
-        padding: 20px;
-      }
-      .hero-title {
-        font-size: 1.65rem;
-      }
+      .doc-header { position: static; }
+      .kpi-strip, .chain-flow { grid-template-columns: minmax(0, 1fr); }
+      .hero-box { padding: 20px; }
+      .hero-title { font-size: 1.65rem; }
     }
   </style>
 </head>
@@ -164,8 +156,8 @@
     <div class="vc-container doc-header-inner">
       <a href="../index.html"><img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded Logo" class="vc-brand-logo"></a>
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-        <span class="vc-badge">Етап 01 / 10 · Паспорт компанії</span>
-        <span class="vc-badge vc-badge-emerald">Лекції 01, 02, 07, 08</span>
+        <span class="vc-badge">Корпоративний профіль · Фінансовий план 2027</span>
+        <a class="vc-btn vc-btn-outline" href="../index.html">&larr; На головний портал</a>
       </div>
     </div>
   </header>
@@ -173,128 +165,128 @@
   <main class="vc-container">
     <section class="hero-box">
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <span class="vc-badge vc-badge-amber">Друга атестація · Індивідуальна робота</span>
-        <span class="vc-badge">Студент: Іванченко Сергій Тарасович</span>
+        <span class="vc-badge vc-badge-amber">B2B Engineering Services · UA &amp; EU</span>
+        <span class="vc-badge">Відповідальний: Іванченко Сергій Тарасович (Co-Founder)</span>
       </div>
       <h1 class="hero-title">VoltCore Embedded — Паспорт інженерної R&amp;D-компанії</h1>
       <p class="hero-sub">
-        Сервісна B2B R&amp;D-компанія повного фізичного циклу з розробки безпеково-критичних систем керування батареями
-        (<strong>Smart BMS 48V–800V</strong>), силової електроніки та промислових контролерів <strong>CAN FD / Industrial Edge</strong>
-        відповідно до стандартів <code>ISO 13849-1 PL d</code>, <code>IEC 61508 SIL 2</code> та <code>IEC 62619</code>.
+        Сервісна інженерно-дослідницька (R&amp;D) компанія повного виробничого циклу, що створює для бізнесу системи керування акумуляторними батареями
+        (<strong>Smart BMS</strong> на напругу 48V–800V), силову електроніку та захищені промислові контролери із шиною <strong>CAN FD</strong>
+        відповідно до європейських стандартів безпеки <code>ISO 13849-1 PL d</code>, <code>IEC 61508 SIL 2</code> та <code>IEC 62619</code>.
       </p>
 
       <div class="kpi-strip">
         <div class="kpi-item">
-          <div class="kpi-val">18 FTE</div>
-          <div class="kpi-lbl">Штат команди (FW, HW, Mech, V&amp;V, PM)</div>
+          <div class="kpi-val">18 фахівців</div>
+          <div class="kpi-lbl">Штат команди (прошивка, схемотехніка, механіка, тестування, управління)</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val">UA + PL</div>
-          <div class="kpi-lbl">R&amp;D Lab у Києві + Логістичний хаб у Вроцлаві</div>
+          <div class="kpi-val">Київ + Вроцлав</div>
+          <div class="kpi-lbl">Інженерна лабораторія в Україні та логістичний хаб у Польщі</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val">EUR 680k</div>
-          <div class="kpi-lbl">Річний операційний бюджет 2027</div>
+          <div class="kpi-val">€680 000</div>
+          <div class="kpi-lbl">Річний операційний бюджет на 2027 рік</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val" style="color:var(--vc-amber);">EUR 9,850</div>
-          <div class="kpi-lbl">Виділений бюджет на embedded world 2027</div>
+          <div class="kpi-val" style="color:var(--vc-amber);">€9 850</div>
+          <div class="kpi-lbl">Бюджет участі у виставці embedded world 2027</div>
         </div>
       </div>
     </section>
 
     <section class="section-block">
-      <h2 class="section-title"><span class="section-num">01</span> Ціль, інженерна сфера та модель ІТ-бізнесу</h2>
+      <h2 class="section-title"><span class="section-num">01</span> Місія, інженерна спеціалізація та бізнес-модель</h2>
       <div class="vc-grid-2">
         <div class="vc-card vc-card-accent">
-          <span class="vc-badge">Позиціонування (Лекція 07)</span>
-          <h3 style="margin:12px 0 8px;">Вузька спеціалізація замість «робимо будь-яке IoT»</h3>
+          <span class="vc-badge">Ринкова спеціалізація</span>
+          <h3 style="margin:12px 0 8px;">Фокус на критичних системах живлення замість «універсального IoT»</h3>
           <p style="color:var(--vc-text-secondary); margin:0 0 12px;">
-            <strong>Ціль компанії:</strong> забезпечити європейським виробникам автономних мобільних роботів (AGV/AMR), складської техніки та промислових накопичувачів енергії перехід від закритих азійських модулів до власних сертифікованих вбудованих платформ із прогнозованою поведінкою в екстремальних умовах (<code>-25 °C ... +60 °C</code>).
+            <strong>Місія компанії:</strong> допомогти європейським виробникам автономних складських роботів (AGV/AMR), вантажної техніки та промислових накопичувачів енергії перейти від закритих покупних модулів до власних сертифікованих контролерів зі стабільною роботою в екстремальних умовах (<code>-25 °C ... +60 °C</code>).
           </p>
           <ul style="margin:0; padding-left:18px; color:var(--vc-text-secondary); font-size:0.93rem;">
-            <li>Системи керування LiFePO4 / NMC батареями (48V–800V Smart BMS, активний передпідігрів, балансування, оцінка SOC/SOH).</li>
-            <li>Гальванічно ізольовані інтерфейси <code>CAN FD</code>, <code>CANopen</code>, <code>RS-485 / Modbus</code>, <code>Industrial Ethernet</code>.</li>
-            <li>Незалежні апаратні тракти аварійного відключення силових контакторів (Functional Safety).</li>
+            <li>Системи керування LiFePO4 / NMC батареями (Smart BMS 48V–800V, активний передпідігрів, балансування, точний розрахунок рівня заряду SOC та ресурсу SOH).</li>
+            <li>Гальванічно ізольовані промислові інтерфейси зв’язку <code>CAN FD</code>, <code>CANopen</code>, <code>RS-485 / Modbus</code> та <code>Industrial Ethernet</code>.</li>
+            <li>Незалежні апаратні кола аварійного розмикання силових контакторів (функціональна безпека без залежності від мікроконтролера).</li>
           </ul>
         </div>
 
         <div class="vc-card">
-          <span class="vc-badge vc-badge-emerald">Бізнес-модель (Лекція 01)</span>
-          <h3 style="margin:12px 0 8px;">Сервісна R&amp;D-модель із власним Background IP</h3>
+          <span class="vc-badge vc-badge-emerald">Бізнес-модель</span>
+          <h3 style="margin:12px 0 8px;">Замовний інжиніринг із прискоренням за рахунок базових платформ</h3>
           <p style="color:var(--vc-text-secondary); margin:0 0 12px;">
-            Компанія працює за моделлю <strong>B2B Engineering Services (Turnkey R&amp;D Outsource)</strong> за керованими фазами <code>R&amp;D &rarr; PoC &rarr; MVP &rarr; Series Transfer</code>:
+            Компанія працює за моделлю <strong>B2B Engineering Services</strong> («інжиніринг під ключ» для бізнесу) з чітким рухом від ідеї до заводу: <code>Дослідження (R&amp;D) &rarr; Прототип (PoC) &rarr; Передсерійний зразок (MVP) &rarr; Передача в серію</code>:
           </p>
           <ul style="margin:0; padding-left:18px; color:var(--vc-text-secondary); font-size:0.93rem;">
-            <li><strong>Відсутність конфлікту інтересів:</strong> VoltCore Embedded не випускає кінцевих конкуруючих роботів; 100% створеного кастомного <em>Foreground IP</em> (схеми, Gerber/BOM, вихідний код) передається клієнтові.</li>
-            <li><strong>Прискорення PoC на 40%:</strong> використовуємо власні перевірені модулі <em>Background IP</em> (<code>VC-BMS48 Reference Core</code>, безпековий стек <code>CAN FD</code>, автоматизовані скрипти HIL-стенду).</li>
-            <li><strong>Збалансовані контракти:</strong> Fixed Price на чітко окреслений власний інжиніринг + T&amp;M на закупівлю компонентів і сертифікаційні лабораторії.</li>
+            <li><strong>Відсутність конфлікту інтересів:</strong> ми не виробляємо власних роботів — 100% створеної під проєкт документації, схем і коду (<em>Foreground IP</em>) переходить у власність замовника.</li>
+            <li><strong>Швидший старт на 40%:</strong> спираємося на власні перевірені напрацювання (<em>Background IP</em>): референсну плату <code>VC-BMS48</code>, стек <code>CAN FD</code> та готові скрипти стендових випробувань.</li>
+            <li><strong>Прозорі фінансові умови:</strong> фіксована ціна (Fixed Price) на зрозумілі етапи власного інжинірингу та оплата за фактичними чеками (T&amp;M) на комплектуючі й сертифікаційні випробування.</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="section-block">
-      <h2 class="section-title"><span class="section-num">02</span> Фізичний Delivery Chain (Лекція 02)</h2>
+      <h2 class="section-title"><span class="section-num">02</span> Повний інженерний цикл розробки (від вимог до заводу)</h2>
       <div class="chain-flow">
         <div class="chain-step">
-          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">STAGE A</span>
-          <h4>Systems &amp; FuSa</h4>
-          <p>Декомпозиція вимог, аналіз небезпек HARA/FMEA, системна архітектура та межі відповідальності підсистем.</p>
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">КРОК 1</span>
+          <h4>Архітектура та безпека</h4>
+          <p>Збір вимог, аналіз небезпек (HARA/FMEA), системна архітектура та розмежування відповідальності вузлів.</p>
         </div>
         <div class="chain-step">
-          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">STAGE B</span>
-          <h4>HW &amp; Power PCB</h4>
-          <p>Схемотехніка силових кіл і AFE, 6-шаровий трасинг Altium, EMC/EMI фільтри, контроль життєвого циклу BOM.</p>
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">КРОК 2</span>
+          <h4>Схемотехніка та плати</h4>
+          <p>Силова електроніка та вузли зчитування комірок (AFE), 6-шарові плати в Altium, фільтри перешкод, контроль доступності деталей.</p>
         </div>
         <div class="chain-step">
-          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">STAGE C</span>
-          <h4>Safety Firmware</h4>
-          <p>STM32 / NXP S32K, FreeRTOS / Zephyr, MISRA-C:2012, діагностика комірок, захищений Bootloader та CAN FD.</p>
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">КРОК 3</span>
+          <h4>Вбудоване ПЗ (Firmware)</h4>
+          <p>Мікроконтролери STM32 / NXP S32K, системи реального часу FreeRTOS / Zephyr, стандарт коду MISRA-C:2012, захищений завантажувач і CAN FD.</p>
         </div>
         <div class="chain-step">
-          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">STAGE D</span>
-          <h4>Mechanics &amp; Thermal</h4>
-          <p>3D-моделювання шин і радіаторів у SolidWorks, контури підігріву для холодних складів, корпуси IP67.</p>
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-cyan);">КРОК 4</span>
+          <h4>Механіка та тепло</h4>
+          <p>3D-компонування шин і радіаторів у SolidWorks, контури обігріву для морозильних складів, герметичні корпуси IP67.</p>
         </div>
         <div class="chain-step" style="border-top-color:var(--vc-emerald);">
-          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-emerald);">STAGE E</span>
-          <h4>EMS &amp; HIL V&amp;V</h4>
-          <p>Закупівля через хаб у Вроцлаві, монтаж прототипів EVT/DVT, fault-injection тести на HIL-стенді та сертифікація.</p>
+          <span class="vc-mono" style="font-size:0.76rem; color:var(--vc-emerald);">КРОК 5</span>
+          <h4>Виробництво та HIL-тести</h4>
+          <p>Поставка деталей через хаб у Вроцлаві, виготовлення дослідних зразків (EVT/DVT), випробування на стендах апаратного моделювання (HIL) та сертифікація.</p>
         </div>
       </div>
     </section>
 
     <section class="section-block">
-      <h2 class="section-title"><span class="section-num">03</span> Організаційна структура та розведення ролей (18 фахівців)</h2>
+      <h2 class="section-title"><span class="section-num">03</span> Організаційна структура та розподіл відповідальності (18 фахівців)</h2>
       <p style="color:var(--vc-text-secondary); margin-top:0;">
-        Згідно з <strong>Лекціями 08, 10 та 11</strong>, ролі першого контакту, управління поставкою та глибокої технічної експертизи чітко розмежовані:
+        У роботі із замовниками чітко розділено ролі першого контакту, глибокої інженерної експертизи та управління проєктним планом:
       </p>
       <div class="vc-grid-3" style="margin-bottom:20px;">
         <div class="vc-card role-card">
-          <span class="vc-badge">Engagement Role</span>
+          <span class="vc-badge">Розвиток партнерств</span>
           <h3 style="margin:10px 0 4px;">Іванченко Сергій Тарасович</h3>
           <div class="vc-mono" style="font-size:0.82rem; color:var(--vc-cyan); margin-bottom:10px;">Co-Founder &amp; Engagement Lead</div>
           <p style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
-            Представляє компанію на стенді <em>embedded world 2027</em>, кваліфікує лідів, веде переговори, організовує follow-up комунікацію та відповідає за комерційну рамку співпраці.
+            Представляє компанію на стенді <em>embedded world 2027</em>, проводить первинну кваліфікацію бізнес-запитів, веде переговори, координує подальшу комунікацію та відповідає за умови співпраці.
           </p>
         </div>
 
         <div class="vc-card role-card amber">
-          <span class="vc-badge vc-badge-amber">Domain Expert Role</span>
+          <span class="vc-badge vc-badge-amber">Системна архітектура</span>
           <h3 style="margin:10px 0 4px;">Дмитро Бондаренко</h3>
           <div class="vc-mono" style="font-size:0.82rem; color:var(--vc-amber); margin-bottom:10px;">Principal System Architect &amp; FuSa Lead</div>
           <p style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
-            Проводить технічне discovery із інженерами замовника, розробляє <code>Architecture Description</code>, виконує HARA-аналіз та верифікує вимоги безпеки <code>ISO 13849 PL d</code>.
+            Проводить технічні консультації з інженерами клієнта, проєктує системну архітектуру, виконує аналіз ризиків (HARA) та верифікує вимоги функціональної безпеки <code>ISO 13849 PL d</code>.
           </p>
         </div>
 
         <div class="vc-card role-card emerald">
-          <span class="vc-badge vc-badge-emerald">Delivery Role</span>
+          <span class="vc-badge vc-badge-emerald">Управління поставкою</span>
           <h3 style="margin:10px 0 4px;">Олена Ковальчук</h3>
           <div class="vc-mono" style="font-size:0.82rem; color:var(--vc-emerald); margin-bottom:10px;">Delivery Manager, PMP</div>
           <p style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
-            Формує фази й Gates у Proposal, оцінює ємність і ризики, будує епік <code>Precondition</code> та архітектурний беклог у Jira з дотриманням ліміту 80% capacity.
+            Планує контрольні точки приймання робіт (Gates) у комерційній пропозиції, оцінює ризики, формує архітектурний план робіт у Jira з безпечним резервом 20% ємності команди.
           </p>
         </div>
       </div>
@@ -310,34 +302,34 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Leadership &amp; Pre-Sale Trio</strong></td>
-              <td class="vc-mono">3 FTE</td>
-              <td>Engagement Lead (С. Іванченко), Principal System Architect (Д. Бондаренко), Delivery Manager (О. Ковальчук)</td>
+              <td><strong>Керівна та пресейл-трійка</strong></td>
+              <td class="vc-mono">3 фахівці</td>
+              <td>Керівник партнерств (С. Іванченко), Головний системний архітектор (Д. Бондаренко), Керівниця проєктів (О. Ковальчук)</td>
             </tr>
             <tr>
-              <td><strong>Firmware Engineering Unit</strong></td>
-              <td class="vc-mono">6 FTE</td>
-              <td>2 Senior + 3 Middle + 1 Junior Embedded C/C++ (STM32/NXP, FreeRTOS/Zephyr, MISRA-C:2012, CAN FD, Bootloader, Ceedling)</td>
+              <td><strong>Розробка вбудованого ПЗ (Firmware)</strong></td>
+              <td class="vc-mono">6 інженерів</td>
+              <td>2 Senior + 3 Middle + 1 Junior Embedded C/C++ (STM32/NXP, FreeRTOS/Zephyr, MISRA-C:2012, CAN FD, Bootloader, автотести Ceedling)</td>
             </tr>
             <tr>
-              <td><strong>Hardware &amp; Power Electronics Unit</strong></td>
-              <td class="vc-mono">4 FTE</td>
-              <td>2 Senior Power/Analog Engineers (BMS AFE, силові ключі, DC-DC) + 2 PCB Layout &amp; EMC Engineers (Altium Designer, 6-layer DFM)</td>
+              <td><strong>Схемотехніка та силова електроніка</strong></td>
+              <td class="vc-mono">4 інженери</td>
+              <td>2 Senior Power/Analog Engineers (вузли зчитування комірок AFE, силові ключі, DC-DC) + 2 інженери трасування плат і ЕМС (Altium Designer)</td>
             </tr>
             <tr>
-              <td><strong>Mechanical &amp; Thermal CAD</strong></td>
-              <td class="vc-mono">1 FTE</td>
-              <td>1 Senior Mechanical Engineer (SolidWorks, тепловий розрахунок шин, контури підігріву комірок, корпуси IP67)</td>
+              <td><strong>Механіка та тепловий дизайн (CAD)</strong></td>
+              <td class="vc-mono">1 інженер</td>
+              <td>1 провідний інженер-конструктор (SolidWorks, теплові симуляції шин, контури підігріву комірок, корпуси IP67)</td>
             </tr>
             <tr>
-              <td><strong>V&amp;V and HIL Testing Unit</strong></td>
-              <td class="vc-mono">2 FTE</td>
-              <td>1 Lead HIL Engineer + 1 Test Automation Engineer (Python/PyTest, CANoe/PCAN, fault-injection стенди верифікації)</td>
+              <td><strong>Верифікація та стендові випробування (HIL V&amp;V)</strong></td>
+              <td class="vc-mono">2 інженери</td>
+              <td>1 провідний інженер стендів апаратного моделювання (HIL) + 1 інженер автоматизації тестування (Python/PyTest, CANoe/PCAN, тести відмов)</td>
             </tr>
             <tr>
-              <td><strong>Procurement, Finance &amp; Travel Ops</strong></td>
-              <td class="vc-mono">2 FTE</td>
-              <td>1 Component Supply Chain Specialist (Вроцлав/Київ) + 1 Operations &amp; Travel Coordinator — <strong>Марія Савченко</strong></td>
+              <td><strong>Закупівлі, фінанси та логістика</strong></td>
+              <td class="vc-mono">2 фахівці</td>
+              <td>1 спеціаліст із постачання компонентів (Вроцлав/Київ) + 1 координаторка фінансів, операцій та ділових поїздок — <strong>Марія Савченко</strong></td>
             </tr>
           </tbody>
         </table>
@@ -345,37 +337,37 @@
     </section>
 
     <section class="section-block">
-      <h2 class="section-title"><span class="section-num">04</span> Локації та верифіковані контакти</h2>
+      <h2 class="section-title"><span class="section-num">04</span> Локації та єдині контакти компанії</h2>
       <div class="vc-grid-2">
         <div class="vc-card">
-          <h3 style="margin:0 0 10px;">Kyiv R&amp;D Center &amp; HIL Lab (Україна)</h3>
+          <h3 style="margin:0 0 10px;">Київська лабораторія розробки та стендів (Україна)</h3>
           <p class="vc-mono" style="font-size:0.88rem; color:var(--vc-cyan); margin:0 0 10px;">вул. Політехнічна, 14Б, корп. B, Київ, 03056</p>
           <p style="margin:0; font-size:0.92rem; color:var(--vc-text-secondary);">
-            Основне інженерне ядро (16 осіб), лабораторія силової електроніки, кліматична камера <code>-40 °C ... +85 °C</code>, стенди навантаження до 10 кВт. Повна енергонезалежність (промисловий інвертор + 45 кВт·год LiFePO4 + подвійна оптика й Starlink).
+            Основне інженерне ядро (16 фахівців), лабораторія силової електроніки, кліматична камера <code>-40 °C ... +85 °C</code>, стенди навантаження до 10 кВт. Повна енергонезалежність (промисловий інвертор, накопичувач 45 кВт·год, два незалежні оптоволоконні канали та Starlink).
           </p>
         </div>
         <div class="vc-card">
-          <h3 style="margin:0 0 10px;">Wrocław EU Representation &amp; Logistics Hub (Польща)</h3>
+          <h3 style="margin:0 0 10px;">Європейський офіс і склад у Вроцлаві (Польща)</h3>
           <p class="vc-mono" style="font-size:0.88rem; color:var(--vc-amber); margin:0 0 10px;">ul. Legnicka 55, 54-203 Wrocław, Poland</p>
           <p style="margin:0; font-size:0.92rem; color:var(--vc-text-secondary);">
-            Європейська юридична особа (<code>VoltCore Embedded Sp. z o.o.</code>) для прямих SEPA-контрактів у EUR, миттєвої доставки компонентів із Mouser/DigiKey/Farnell за 48 годин та відправки зібраних прототипів замовникам у Німеччині й ЄС.
+            Європейська юридична особа (<code>VoltCore Embedded Sp. z o.o.</code>) для прямих контрактів у євро з переказами SEPA, швидкої закупівлі деталей у Mouser/DigiKey/Farnell за 48 годин та доставки зібраних прототипів замовникам у ЄС.
           </p>
         </div>
       </div>
 
       <div class="vc-card vc-card-accent" style="margin-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center;">
         <div>
-          <div class="vc-mono" style="font-size:0.78rem; color:var(--vc-cyan); text-transform:uppercase;">Єдиний контактний блок (ідентичний на всіх носіях)</div>
+          <div class="vc-mono" style="font-size:0.78rem; color:var(--vc-cyan); text-transform:uppercase;">Єдиний контактний блок (ідентичний на сайті, постері та візитках)</div>
           <div style="margin-top:6px; font-size:0.95rem;">
-            <strong>Email (Lead &rarr; CRM):</strong> <code>contact@voltcore-embedded.io</code> &nbsp;|&nbsp;
-            <strong>Engagement:</strong> <code>s.ivanchenko@voltcore-embedded.io</code>
+            <strong>Запити клієнтів:</strong> <code>contact@voltcore-embedded.io</code> &nbsp;|&nbsp;
+            <strong>Партнерства:</strong> <code>s.ivanchenko@voltcore-embedded.io</code>
           </div>
           <div style="margin-top:4px; font-size:0.92rem; color:var(--vc-text-secondary);">
-            <strong>Тел.:</strong> <code>+380 44 390 47 21</code> (UA) &middot; <code>+48 71 880 84 19</code> (EU) &nbsp;|&nbsp;
-            <strong>Web:</strong> <code>https://sergey20062006.github.io/voltcore-embedded/company-site/</code>
+            <strong>Тел.:</strong> <code>+380 44 390 47 21</code> (Київ) &middot; <code>+48 71 880 84 19</code> (Вроцлав) &nbsp;|&nbsp;
+            <strong>Сайт:</strong> <code>https://sergey20062006.github.io/voltcore-embedded/company-site/</code>
           </div>
         </div>
-        <a class="vc-btn vc-btn-primary" href="../company-site/index.html">Відкрити One-Pager сайт &rarr;</a>
+        <a class="vc-btn vc-btn-primary" href="../company-site/index.html">Відкрити сайт компанії &rarr;</a>
       </div>
     </section>
 
@@ -394,26 +386,26 @@
             <tbody>
               <tr>
                 <td>
-                  <strong>ФОП інженерного ядра та Delivery (16 FTE)</strong>
+                  <strong>Оплата праці інженерної команди та керівників (16 фахівців)</strong>
                   <div class="bar-track"><div class="bar-fill" style="width:68.8%"></div></div>
                 </td>
-                <td class="num-right">468,000</td>
+                <td class="num-right">468 000</td>
                 <td class="num-right">68.8%</td>
               </tr>
               <tr>
                 <td>
-                  <strong>Операційний блок, Procurement, Travel &amp; Юрсупровід UA/PL</strong>
+                  <strong>Операційний блок, закупівлі, поїздки та юрсупровід (UA/PL)</strong>
                   <div class="bar-track"><div class="bar-fill" style="width:7.9%"></div></div>
                 </td>
-                <td class="num-right">54,000</td>
+                <td class="num-right">54 000</td>
                 <td class="num-right">7.9%</td>
               </tr>
               <tr>
                 <td>
-                  <strong>Резервний та ризиковий фонд ліквідності (Net-30/45)</strong>
+                  <strong>Резервний фонд ліквідності (на відтермінування платежів 30–45 днів)</strong>
                   <div class="bar-track"><div class="bar-fill" style="width:6.2%"></div></div>
                 </td>
-                <td class="num-right">42,000</td>
+                <td class="num-right">42 000</td>
                 <td class="num-right">6.2%</td>
               </tr>
               <tr>
@@ -421,15 +413,15 @@
                   <strong>Оренда та енергонезалежність лабораторій (Київ + Вроцлав)</strong>
                   <div class="bar-track"><div class="bar-fill" style="width:5.6%"></div></div>
                 </td>
-                <td class="num-right">38,000</td>
+                <td class="num-right">38 000</td>
                 <td class="num-right">5.6%</td>
               </tr>
               <tr>
                 <td>
-                  <strong>Лабораторне обладнання та референс-стенди (VC-BMS48)</strong>
+                  <strong>Оновлення приладів та зразки демонстраційних стендів</strong>
                   <div class="bar-track"><div class="bar-fill" style="width:4.1%"></div></div>
                 </td>
-                <td class="num-right">28,000</td>
+                <td class="num-right">28 000</td>
                 <td class="num-right">4.1%</td>
               </tr>
               <tr>
@@ -437,20 +429,20 @@
                   <strong>Ліцензії САПР та інфраструктури (Altium, SolidWorks, Jira, CI)</strong>
                   <div class="bar-track"><div class="bar-fill" style="width:3.8%"></div></div>
                 </td>
-                <td class="num-right">26,000</td>
+                <td class="num-right">26 000</td>
                 <td class="num-right">3.8%</td>
               </tr>
               <tr>
                 <td>
-                  <strong>Маркетинг та європейські B2B-виставки (вкл. embedded world)</strong>
+                  <strong>Маркетинг та європейські виставки (включно з embedded world)</strong>
                   <div class="bar-track"><div class="bar-fill" style="width:3.5%"></div></div>
                 </td>
-                <td class="num-right">24,000</td>
+                <td class="num-right">24 000</td>
                 <td class="num-right">3.5%</td>
               </tr>
               <tr style="background:rgba(6, 182, 212, 0.09); font-weight:700;">
-                <td>РАЗОМ РІЧНИЙ БЮДЖЕТ (OPEX 2027)</td>
-                <td class="num-right" style="color:var(--vc-cyan);">680,000</td>
+                <td>РАЗОМ РІЧНИЙ ОПЕРАЦІЙНИЙ БЮДЖЕТ (2027)</td>
+                <td class="num-right" style="color:var(--vc-cyan);">680 000</td>
                 <td class="num-right">100.0%</td>
               </tr>
             </tbody>
@@ -461,46 +453,46 @@
           <table class="vc-table">
             <thead>
               <tr>
-                <th>Код</th>
-                <th>Цільовий кошторис embedded world 2027 (Нюрнберг)</th>
+                <th>№</th>
+                <th>Кошторис участі у виставці embedded world 2027 (Нюрнберг)</th>
                 <th class="num-right">EUR</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="vc-mono">EW-01</td>
-                <td>Стенд Co-Exhibitor SME Pod (<code>Hall 4 · 4-518b</code>, 6 м², 2 паси)</td>
-                <td class="num-right">5,400</td>
+                <td class="vc-mono">1</td>
+                <td>Оренда стенда 6 м² у павільйоні № 4 (стенд № 4-518b, 2 перепустки учасника)</td>
+                <td class="num-right">5 400</td>
               </tr>
               <tr>
-                <td class="vc-mono">EW-02</td>
-                <td>Обов’язковий медіа-пакет каталогу NürnbergMesse</td>
+                <td class="vc-mono">2</td>
+                <td>Підключення електрики 3 кВт, дротового інтернету LAN та медіа-пакет каталогу</td>
                 <td class="num-right">790</td>
               </tr>
               <tr>
-                <td class="vc-mono">EW-03</td>
-                <td>Друк Roll-up постера (85×200 см) та 500 візиток із QR</td>
+                <td class="vc-mono">3</td>
+                <td>Друк стендового постера Roll-up (85×200 см) у тубусі та 500 візиток із QR</td>
                 <td class="num-right">340</td>
               </tr>
               <tr>
-                <td class="vc-mono">EW-04</td>
-                <td>Квитки Київ &harr; Варшава &harr; Нюрнберг (2 особи + демо-кейс)</td>
-                <td class="num-right">1,180</td>
+                <td class="vc-mono">4</td>
+                <td>Квитки Київ &harr; Варшава &harr; Нюрнберг (2 учасники + демо-кейс у спецбагажі)</td>
+                <td class="num-right">1 180</td>
               </tr>
               <tr>
-                <td class="vc-mono">EW-05</td>
-                <td>Готель у Нюрнберзі (4 ночі, 15–19.03.2027, 2 номери)</td>
-                <td class="num-right">1,440</td>
+                <td class="vc-mono">5</td>
+                <td>Готель у Нюрнберзі (4 ночі, 15–19.03.2027, 2 номери біля лінії метро U1)</td>
+                <td class="num-right">1 440</td>
               </tr>
               <tr>
-                <td class="vc-mono">EW-06</td>
-                <td>Добові (Per Diem), локальний транспорт VGN та зустрічі</td>
+                <td class="vc-mono">6</td>
+                <td>Добові витрати, міський транспорт Нюрнберга (VGN) та ділові зустрічі</td>
                 <td class="num-right">700</td>
               </tr>
               <tr style="background:rgba(245, 158, 11, 0.11); font-weight:700;">
-                <td class="vc-mono">TOTAL</td>
+                <td class="vc-mono">—</td>
                 <td>РАЗОМ НА ВИЇЗД (С. Іванченко + Д. Бондаренко)</td>
-                <td class="num-right" style="color:var(--vc-amber);">9,850</td>
+                <td class="num-right" style="color:var(--vc-amber);">9 850</td>
               </tr>
             </tbody>
           </table>
@@ -509,8 +501,8 @@
     </section>
 
     <footer class="footer-note">
-      <div>VoltCore Embedded &middot; Друга атестація (Етап 1: Компанія) &middot; Виконав: Іванченко Сергій Тарасович</div>
-      <div><a href="../index.html">&larr; До головного порталу атестації</a></div>
+      <div>VoltCore Embedded &middot; Корпоративний паспорт та бюджет 2027 &middot; Київ / Вроцлав</div>
+      <div><a href="../index.html">&larr; До корпоративного порталу</a></div>
     </footer>
   </main>
 

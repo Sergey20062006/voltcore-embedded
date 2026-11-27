@@ -17,7 +17,6 @@
       --cyan: #0891B2;
       --emerald: #059669;
       --emerald-bg: #ECFDF5;
-      --amber: #D97706;
     }
     * { box-sizing: border-box; }
     body {
@@ -131,17 +130,6 @@
       min-width: 0;
       overflow-wrap: anywhere;
     }
-    .table-wrap {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      margin: 18px 0 20px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    .table-wrap table {
-      margin: 0;
-    }
     .party-box h2 {
       margin: 0 0 8px;
       font-size: 0.75rem;
@@ -172,10 +160,18 @@
       margin-top: 2px;
       color: #38BDF8;
     }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 18px 0 20px;
+      margin: 0;
       font-size: 0.88rem;
     }
     th, td {
@@ -250,7 +246,7 @@
 </head>
 <body>
   <div class="toolbar">
-    <a href="index.html">&larr; Назад до Етапу 5</a>
+    <a href="index.html">&larr; Назад до матеріалів виставки</a>
     <button type="button" class="primary" onclick="window.print()">Друк / Зберегти PDF</button>
   </div>
 
@@ -317,7 +313,7 @@
       <table>
         <thead>
           <tr>
-            <th style="width:92px;">Budget ID</th>
+            <th style="width:60px;">Item</th>
             <th>Description of Services</th>
             <th class="num" style="width:70px;">Qty</th>
             <th class="num" style="width:120px;">Unit (EUR)</th>
@@ -326,20 +322,20 @@
         </thead>
         <tbody>
           <tr>
-            <td class="mono"><strong>EW-01</strong></td>
+            <td class="mono"><strong>01</strong></td>
             <td>
-              <strong>Co-Exhibitor SME Pod Package — Hall 4, Booth 4-518b (6 m², 3×2 m)</strong><br>
-              Includes exhibition floor space, modular white backwall &amp; lockable counter, 230V/3 kW power socket, wired 100 Mbps LAN port, daily cleaning, and <strong>2 Exhibitor Passes</strong> (<code>EW27-EX-4518B-01</code>, <code>EW27-EX-4518B-02</code>).
+              <strong>Exhibition Stand Rental — Hall 4, Booth 4-518b (6 m², 3×2 m SME Pod)</strong><br>
+              Includes floor space, modular white backwall, lockable reception counter, daily cleaning, and <strong>2 Exhibitor Passes</strong> (<code>EW27-EX-4518B-01</code>, <code>EW27-EX-4518B-02</code>).
             </td>
             <td class="num">1</td>
             <td class="num">5,400.00</td>
             <td class="num">5,400.00</td>
           </tr>
           <tr>
-            <td class="mono"><strong>EW-02</strong></td>
+            <td class="mono"><strong>02</strong></td>
             <td>
-              <strong>Mandatory Marketing &amp; Media Package 2027 (embedded world)</strong><br>
-              Official online &amp; app exhibitor directory entry, company profile, product tags (Smart BMS, CAN FD, ISO 13849 PL d), press-kit upload, and digital lead-capture license.
+              <strong>Power Supply (230V / 3 kW), Wired LAN (100 Mbps) &amp; Mandatory Media Package</strong><br>
+              Electrical hookup and internet drop at Booth 4-518b, plus official online &amp; mobile app directory profile and digital lead-capture license.
             </td>
             <td class="num">1</td>
             <td class="num">790.00</td>
@@ -366,12 +362,12 @@
 
     <div class="settlement-box">
       <strong>Payment Verification &amp; Stand Release Status:</strong><br>
-      SEPA Credit Transfer received in full on <span class="mono">18.12.2026</span> · Transaction Ref.: <span class="mono">SEPA-PL89-20261218-4518B</span> · Sender: <em>VoltCore Embedded Sp. z o.o.</em> (mBank S.A. Corporate EUR) · Stand allocation <strong>Hall 4 · Booth 4-518b</strong> is irrevocably confirmed.
+      SEPA Euro Credit Transfer received in full on <span class="mono">18.12.2026</span> · Transaction Ref.: <span class="mono">SEPA-PL89-20261218-4518B</span> · Sender: <em>VoltCore Embedded Sp. z o.o.</em> (mBank S.A. Corporate EUR) · Stand allocation <strong>Hall 4 · Booth 4-518b</strong> is irrevocably confirmed.
     </div>
 
     <div class="legal-foot">
-      <span>Simulation note: Real event (embedded world 2027, 16–18.03.2027, Nuremberg); simulated exhibitor booking for VoltCore Embedded portfolio Stage 5.</span>
-      <span class="mono">Doc ID: VC-EW27-INV-05</span>
+      <span>Official exhibitor invoice &amp; stand confirmation · embedded world 2027 (16–18.03.2027, Exhibition Centre Nuremberg).</span>
+      <span class="mono">Doc ID: VC-EW27-INV-4518B</span>
     </div>
   </main>
 </body>

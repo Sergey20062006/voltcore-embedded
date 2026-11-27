@@ -1,10 +1,9 @@
-# Етап 4. Виставковий постер, візитки, vCard та QR-код — VoltCore Embedded
+# Виставкові матеріали для стенда: постер, візитки, vCard та QR-код — VoltCore Embedded
 
-- **Оглядова сторінка Етапу 4:** `04-poster-and-cards/index.html`
-- **Відповідність курсу:** Лекція 07 (*Підготовка компанії до виставки — постер, фізичні та цифрові візитки, справні контакти*), Лекція 08 (*Аудит узгодженості артефактів*), пункт 2 чек-листа Лекції 17.
+- **Оглядова сторінка розділу:** `04-poster-and-cards/index.html`
 
-## Склад артефактів
-1. **Roll-up постер (`850 × 2000 мм`):** [poster.html](poster.html) — адаптований макет із логотипом, ключовим офером, схемою `VC-BMS48`, 3 верифікованими метриками, 4 фазами з Gates, повідомленням `100% Foreground IP is yours`, великим QR-кодом і банером стенду `Hall 4 · Booth 4-518b`.
-2. **Двосторонні візитки (`85 × 55 мм`):** [business-cards.html](business-cards.html) — для **Іванченка Сергія Тарасовича** (*Co-Founder & Engagement Lead*) і **Дмитра Бондаренка** (*Principal System Architect & FuSa Lead*), готові до друку на аркуші A4 з обрізними рамками.
-3. **Цифрові візитки (vCard 3.0, UTF-8, CRLF):** [serhii-ivanchenko.vcf](serhii-ivanchenko.vcf) та [dmytro-bondarenko.vcf](dmytro-bondarenko.vcf).
-4. **Перевірений QR-код:** [qr-company-site.svg](qr-company-site.svg) та [qr-company-site.png](qr-company-site.png), згенерований скриптом [tools/generate_qr.py](tools/generate_qr.py) та декодований через `zxing-cpp` на точний URL `https://sergey20062006.github.io/voltcore-embedded/company-site/`.
+## Склад матеріалів для виставки embedded world 2027
+1. **Стендовий постер формату Roll-up (`850 × 2000 мм`):** [poster.html](poster.html) — макет із логотипом, ключовою пропозицією, структурною схемою системи керування батареєю `VC-BMS48`, трьома підтвердженими метриками, чотирма етапами розробки з контрольними точками (`Gates`), гарантією передачі інтелектуальної власності замовнику (`100% Foreground IP is yours`), великим QR-кодом і координатами стенда (`Павільйон № 4, стенд № 4-518b`).
+2. **Двосторонні візитки (`85 × 55 мм`):** [business-cards.html](business-cards.html) — для **Іванченка Сергія Тарасовича** (співзасновник і керівник партнерських проєктів) та **Дмитра Бондаренка** (головний системний архітектор та керівник напряму функціональної безпеки), готові до друку на аркуші формату A4 з лініями обрізу.
+3. **Електронні візитки (vCard 3.0, UTF-8, CRLF):** [serhii-ivanchenko.vcf](serhii-ivanchenko.vcf) та [dmytro-bondarenko.vcf](dmytro-bondarenko.vcf).
+4. **Верифікований QR-код:** [qr-company-site.svg](qr-company-site.svg) та [qr-company-site.png](qr-company-site.png), згенерований скриптом [tools/generate_qr.py](tools/generate_qr.py) та перевірений декодером `zxing-cpp` на точний перехід до сайту компанії `https://sergey20062006.github.io/voltcore-embedded/company-site/`.
