@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Етап 5 · embedded world 2027 (Нюрнберг) — VoltCore Embedded</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo-icon.svg">
+  <link rel="stylesheet" href="../assets/brand/brand-tokens.css">
+  <style>
+    .doc-header {
+      border-bottom: 1px solid var(--vc-border);
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .doc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      margin: 28px 0;
+      padding: 30px;
+      border-radius: var(--vc-radius-lg);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.13) 0%, rgba(15, 23, 42, 0.96) 56%, rgba(245, 158, 11, 0.09) 100%);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .hero-title {
+      font-size: 2.05rem;
+      line-height: 1.2;
+      margin: 12px 0 8px;
+      font-weight: 800;
+    }
+    .hero-sub {
+      color: var(--vc-text-secondary);
+      max-width: 880px;
+      margin: 0;
+      font-size: 1rem;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .kpi-item {
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .kpi-val {
+      font-family: var(--vc-font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--vc-cyan);
+    }
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: var(--vc-text-muted);
+      margin-top: 4px;
+    }
+    .section-block {
+      margin: 38px 0;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.32rem;
+      margin: 0 0 16px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-family: var(--vc-font-mono);
+      font-size: 0.85rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--vc-cyan-glow);
+      color: var(--vc-cyan);
+      border: 1px solid var(--vc-border-accent);
+    }
+    .meta-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .meta-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(38, 51, 77, 0.85);
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+    .meta-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .meta-k {
+      color: var(--vc-text-muted);
+    }
+    .meta-v {
+      color: var(--vc-text-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+    .floorplan-wrap {
+      background: #070C17;
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-md);
+      padding: 14px;
+    }
+    .floorplan-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    /* Email Simulator */
+    .email-shell {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .email-list {
+      display: grid;
+      gap: 10px;
+    }
+    .email-tab {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--vc-border);
+      border-radius: var(--vc-radius-sm);
+      padding: 13px 15px;
+      color: var(--vc-text-primary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+    .email-tab:hover {
+      border-color: var(--vc-border-accent);
+    }
+    .email-tab.active {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: var(--vc-cyan);
+    }
+    .email-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.76rem;
+      font-family: var(--vc-font-mono);
+    }
+    .email-dir {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .email-dir-out {
+      background: var(--vc-amber-glow);
+      color: var(--vc-amber);
+    }
+    .email-dir-in {
+      background: var(--vc-emerald-glow);
+      color: var(--vc-emerald);
+    }
+    .email-tab-subj {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+    .email-tab-from {
+      font-size: 0.8rem;
+      color: var(--vc-text-muted);
+    }
+    .email-pane {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(11, 17, 32, 0.96) 100%);
+      border: 1px solid var(--vc-border-accent);
+      border-radius: var(--vc-radius-md);
+      padding: 24px;
+      min-width: 0;
+    }
+    .email-head {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--vc-border);
+    }
+    .email-head h3 {
+      margin: 8px 0 10px;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+    .email-meta-grid {
+      display: grid;
+      gap: 5px;
+      font-size: 0.84rem;
+      color: var(--vc-text-secondary);
+    }
+    .email-body {
+      font-size: 0.93rem;
+      color: var(--vc-text-secondary);
+      line-height: 1.65;
+    }
+    .email-body p {
+      margin: 0 0 12px;
+    }
+    .email-body ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+    .email-attach {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--vc-border);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .attach-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--vc-border);
+      font-family: var(--vc-font-mono);
+      font-size: 0.78rem;
+      color: var(--vc-text-primary);
+    }
+    /* Exhibitor Badges */
+    .badge-card {
+      background: linear-gradient(160deg, #0F172A 0%, #070C17 100%);
+      border: 1px solid var(--vc-border-accent);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--vc-shadow);
+    }
+    .badge-lanyard-slot {
+      height: 18px;
+      background: #050810;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--vc-border);
+    }
+    .badge-lanyard-slot span {
+      width: 56px;
+      height: 5px;
+      border-radius: 99px;
+      background: #334155;
+    }
+    .badge-top-strip {
+      padding: 14px 20px;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.2) 0%, rgba(245, 158, 11, 0.16) 100%);
+      border-bottom: 1px solid var(--vc-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-body {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .badge-person {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+    .badge-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 4px 0 3px;
+    }
+    .badge-role {
+      font-size: 0.88rem;
+      color: var(--vc-cyan);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .badge-qr {
+      background: #FFFFFF;
+      padding: 8px;
+      border-radius: 10px;
+      flex: 0 0 auto;
+    }
+    .badge-qr img {
+      width: 92px;
+      height: 92px;
+      display: block;
+    }
+    .badge-foot {
+      padding: 11px 20px;
+      background: rgba(6, 182, 212, 0.12);
+      border-top: 1px solid var(--vc-border-accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--vc-font-mono);
+      font-size: 0.78rem;
+      color: var(--vc-text-primary);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    /* Lead Filter */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--vc-border);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--vc-text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active {
+      background: var(--vc-cyan-glow);
+      border-color: var(--vc-cyan);
+      color: var(--vc-cyan);
+    }
+    .row-highlight {
+      background: rgba(6, 182, 212, 0.08);
+    }
+    .footer-note {
+      margin: 44px 0 36px;
+      padding: 20px 24px;
+      border-top: 1px solid var(--vc-border);
+      color: var(--vc-text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 920px) {
+      .doc-header { position: static; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .email-shell { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero-box { padding: 20px; }
+      .hero-title { font-size: 1.58rem; }
+      .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+      .meta-v { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="vc-container doc-header-inner">
+      <a href="../index.html" style="display:flex; align-items:center; gap:12px;">
+        <img src="../assets/brand/logo-dark.svg" alt="VoltCore Embedded" class="vc-brand-logo">
+      </a>
+      <div class="header-actions">
+        <a class="vc-btn vc-btn-outline" href="../index.html">&larr; Досьє (Етапи 1–10)</a>
+        <a class="vc-btn vc-btn-outline" href="../04-poster-and-cards/index.html">Етап 4: Стенд-матеріали</a>
+        <a class="vc-btn vc-btn-primary" href="invoice-and-confirmation.html">Інвойс та Confirmation (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-container">
+    <section class="hero-box">
+      <span class="vc-badge vc-badge-emerald">Етап 5 · Реальна конференція 2027 &amp; Участь експонента</span>
+      <h1 class="hero-title">embedded world 2027 · Нюрнберг, Німеччина</h1>
+      <p class="hero-sub">
+        Реєстрація та підготовка участі <strong>VoltCore Embedded</strong> у провідній світовій виставці вбудованих систем <strong>embedded world Exhibition &amp; Conference 2027</strong> (25-та ювілейна подія). Нижче — підтверджені реквізити стенда <code>Hall 4 · Booth 4-518b</code>, імітована переписка з оргкомітетом <em>NürnbergMesse GmbH</em>, оплачений інвойс <code>INV-NM-2027-4518B</code>, бейджі учасників і список цільових B2B-лідів.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="kpi-val">16–18.03.2027</div>
+          <div class="kpi-lbl">Реальні дати виставки (монтаж 15.03)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">Hall 4 · 4-518b</div>
+          <div class="kpi-lbl">SME Power &amp; Safety Pavilion (6 м²)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-emerald);">EUR 6,190 · PAID</div>
+          <div class="kpi-lbl">Позиції EW-01 (5,400) + EW-02 (790)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val" style="color:var(--vc-amber);">8 цільових лідів</div>
+          <div class="kpi-lbl">Включно з NordLift Robotics GmbH</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: REAL EVENT CARD + FLOOR PLAN -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">01</span> Картка реальної події та схема стенда в Hall 4</h2>
+      <div class="vc-grid-2">
+        <div class="vc-card">
+          <span class="vc-badge" style="margin-bottom:12px;">Верифікована реальна конференція</span>
+          <h3 style="margin:0 0 12px;">embedded world Exhibition &amp; Conference 2027</h3>
+          <ul class="meta-list">
+            <li><span class="meta-k">Офіційний сайт</span><span class="meta-v"><a href="https://www.embedded-world.de" target="_blank" rel="noopener">https://www.embedded-world.de</a></span></li>
+            <li><span class="meta-k">Дати проведення</span><span class="meta-v">16–18 березня 2027 (Вт–Чт, 09:00–18:00 / до 17:00 у Чт)</span></li>
+            <li><span class="meta-k">Локація</span><span class="meta-v">Exhibition Centre Nuremberg (Messezentrum 1, 90471 Nürnberg)</span></li>
+            <li><span class="meta-k">Організатор</span><span class="meta-v">NürnbergMesse GmbH (25th Edition)</span></li>
+            <li><span class="meta-k">Експонент (контракт ЄС)</span><span class="meta-v">VoltCore Embedded Sp. z o.o. (Wrocław, VAT PL8943217740)</span></li>
+            <li><span class="meta-k">Сектор виставки</span><span class="meta-v">Power Electronics, Smart BMS &amp; Functional Safety (Hall 4)</span></li>
+            <li><span class="meta-k">Номер стенда та формат</span><span class="meta-v vc-mono" style="color:var(--vc-cyan);">Hall 4 · Booth 4-518b (6 m², 3×2 m SME Pod)</span></li>
+            <li><span class="meta-k">Демо-експозиція</span><span class="meta-v">VC-BMS48 Reference Core + HIL Battery Emulator + VC-Edge</span></li>
+          </ul>
+        </div>
+
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-amber" style="margin-bottom:12px;">Схема розміщення · Hall 4</span>
+          <h3 style="margin:0 0 12px;">SME Power &amp; Safety Pavilion · Booth 4-518b</h3>
+          <div class="floorplan-wrap">
+            <svg viewBox="0 0 520 290" class="floorplan-svg" role="img" aria-label="Схема залу Hall 4 і стенда VoltCore Embedded 4-518b">
+              <rect x="8" y="8" width="504" height="274" rx="10" fill="#0B1120" stroke="#26334D" stroke-width="1.5"/>
+              <text x="24" y="34" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">MESSEZENTRUM NÜRNBERG · HALL 4 (POWER &amp; SAFETY ZONE)</text>
+
+              <!-- Aisle -->
+              <rect x="24" y="132" width="472" height="36" rx="4" fill="#111827" stroke="#1E293B" stroke-dasharray="5 4"/>
+              <text x="260" y="154" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">MAIN VISITOR AISLE 4B · TOWARD HALL 4A / NCC OST</text>
+
+              <!-- Neighbor booths top row -->
+              <rect x="24" y="52" width="118" height="68" rx="6" fill="#172033" stroke="#26334D"/>
+              <text x="83" y="82" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">4-516</text>
+              <text x="83" y="99" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Power Semis GmbH</text>
+
+              <!-- VoltCore Booth 4-518b -->
+              <rect x="154" y="52" width="196" height="68" rx="6" fill="rgba(6, 182, 212, 0.16)" stroke="#06B6D4" stroke-width="2"/>
+              <circle cx="169" cy="69" r="4.5" fill="#10B981"/>
+              <text x="256" y="73" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">BOOTH 4-518b (6 m²)</text>
+              <text x="252" y="92" text-anchor="middle" fill="#06B6D4" font-family="Inter, sans-serif" font-size="12" font-weight="700">VoltCore Embedded</text>
+              <text x="252" y="109" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="8.8">230V/3kW · LAN · Demo</text>
+
+              <rect x="362" y="52" width="134" height="68" rx="6" fill="#172033" stroke="#26334D"/>
+              <text x="429" y="82" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">4-520</text>
+              <text x="429" y="99" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="10">CANopen Lab AG</text>
+
+              <!-- Bottom row -->
+              <rect x="24" y="180" width="150" height="64" rx="6" fill="#172033" stroke="#26334D"/>
+              <text x="99" y="209" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">4-517</text>
+              <text x="99" y="226" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Industrial HIL Test</text>
+
+              <rect x="188" y="180" width="148" height="64" rx="6" fill="#172033" stroke="#26334D"/>
+              <text x="262" y="209" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">4-519</text>
+              <text x="262" y="226" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Safety Cert Lounge</text>
+
+              <rect x="350" y="180" width="146" height="64" rx="6" fill="rgba(245, 158, 11, 0.1)" stroke="rgba(245, 158, 11, 0.4)"/>
+              <text x="423" y="209" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11">4-521 · COFFEE</text>
+              <text x="423" y="226" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10">Pavilion Meeting Zone</text>
+
+              <text x="24" y="269" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">● Confirmed &amp; Paid (INV-NM-2027-4518B) · Кутовий підхід із центральної алеї 4B</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: EMAIL CORRESPONDENCE -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">02</span> Імітована email-переписка з оргкомітетом NürnbergMesse</h2>
+      <div class="email-shell">
+        <div class="email-list" role="tablist" aria-label="Листи з оргкомітетом embedded world 2027">
+          <button type="button" class="email-tab active" data-mail="0">
+            <div class="email-tab-top">
+              <span class="email-dir email-dir-out">Вихідний</span>
+              <span>27.11.2026</span>
+            </div>
+            <div class="email-tab-subj">Exhibitor Application · SME Power &amp; Safety Pavilion (ew2027)</div>
+            <div class="email-tab-from">S. Ivanchenko &rarr; NürnbergMesse</div>
+          </button>
+
+          <button type="button" class="email-tab" data-mail="1">
+            <div class="email-tab-top">
+              <span class="email-dir email-dir-in">Вхідний</span>
+              <span>14.12.2026</span>
+            </div>
+            <div class="email-tab-subj">Stand Allocation Hall 4 / 4-518b &amp; Invoice INV-NM-2027-4518B</div>
+            <div class="email-tab-from">Lukas Richter (NürnbergMesse) &rarr; S. Ivanchenko</div>
+          </button>
+
+          <button type="button" class="email-tab" data-mail="2">
+            <div class="email-tab-top">
+              <span class="email-dir email-dir-out">Вихідний</span>
+              <span>18.12.2026</span>
+            </div>
+            <div class="email-tab-subj">SEPA Payment Confirmation, Exhibitor Names &amp; Demo Bench Specs</div>
+            <div class="email-tab-from">M. Savchenko &rarr; NürnbergMesse Finance</div>
+          </button>
+
+          <button type="button" class="email-tab" data-mail="3">
+            <div class="email-tab-top">
+              <span class="email-dir email-dir-in">Вхідний</span>
+              <span>15.01.2027</span>
+            </div>
+            <div class="email-tab-subj">CONFIRMED &amp; PAID: Exhibitor Passes &amp; Build-up Clearance</div>
+            <div class="email-tab-from">Exhibitor Portal &rarr; VoltCore Embedded</div>
+          </button>
+        </div>
+
+        <article class="email-pane" id="emailPane"></article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: INVOICE SUMMARY + EXHIBITOR BADGES -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">03</span> Інвойс (PAID) та офіційні Exhibitor Badges</h2>
+      <div class="vc-card vc-card-accent" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:16px;">
+          <div>
+            <span class="vc-badge vc-badge-emerald">STATUS: PAID · 18.12.2026</span>
+            <h3 style="margin:10px 0 4px;">Офіційний рахунок NürnbergMesse GmbH · <span class="vc-mono">INV-NM-2027-4518B</span></h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--vc-text-secondary);">
+              Звірено 1-в-1 із бюджетом Етапу 1 (<a href="../01-company/index.html">позиції EW-01 та EW-02</a>). Платник: <strong>VoltCore Embedded Sp. z o.o.</strong> (VAT <code>PL8943217740</code>, Reverse Charge 0% VAT).
+            </p>
+          </div>
+          <a class="vc-btn vc-btn-primary" href="invoice-and-confirmation.html">Відкрити повний інвойс / PDF &rarr;</a>
+        </div>
+
+        <div class="vc-table-wrap">
+          <table class="vc-table">
+            <thead>
+              <tr>
+                <th>Код бюджету</th>
+                <th>Позиція з рахунку організатора</th>
+                <th>Підстава / Ref</th>
+                <th style="text-align:right;">Сума (EUR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="vc-mono"><strong>EW-01</strong></td>
+                <td>Co-Exhibitor SME Pod Package — <code>Hall 4 · Booth 4-518b</code> (6 m², стенд, 230V/3kW, LAN 100M, 2 Exhibitor Passes)</td>
+                <td class="vc-mono">EW27-HAL4-4518B</td>
+                <td class="vc-mono" style="text-align:right;">5,400.00</td>
+              </tr>
+              <tr>
+                <td class="vc-mono"><strong>EW-02</strong></td>
+                <td>Mandatory Marketing &amp; Media Package 2027 (онлайн-каталог експонентів, теги продукції, Lead-Capture App)</td>
+                <td class="vc-mono">EW27-MED-4518B</td>
+                <td class="vc-mono" style="text-align:right;">790.00</td>
+              </tr>
+              <tr>
+                <td colspan="3"><strong>Разом оплачено за SEPA (Ref: <code>SEPA-PL89-20261218-4518B</code>)</strong></td>
+                <td class="vc-mono" style="text-align:right; color:var(--vc-emerald);"><strong>6,190.00 EUR</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="vc-grid-2">
+        <div class="badge-card">
+          <div class="badge-lanyard-slot"><span></span></div>
+          <div class="badge-top-strip">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="../assets/brand/logo-icon.svg" alt="VoltCore Icon" style="width:28px; height:28px;">
+              <div>
+                <div style="font-weight:800; font-size:0.95rem;">embedded world 2027</div>
+                <div class="vc-mono" style="font-size:0.72rem; color:var(--vc-text-muted);">16–18 MARCH 2027 · NUREMBERG</div>
+              </div>
+            </div>
+            <span class="vc-badge vc-badge-emerald">EXHIBITOR</span>
+          </div>
+          <div class="badge-body">
+            <div class="badge-person">
+              <div class="vc-mono" style="font-size:0.74rem; color:var(--vc-text-muted);">PASS ID: EW27-EX-4518B-01</div>
+              <div class="badge-name">Serhii Ivanchenko</div>
+              <div class="badge-role">Co-Founder &amp; Engagement Lead</div>
+              <div style="font-size:0.84rem; color:var(--vc-text-secondary);">
+                <strong>VoltCore Embedded</strong> (Sp. z o.o.)<br>
+                <code>s.ivanchenko@voltcore-embedded.io</code><br>
+                Kyiv R&amp;D Lab / Wrocław EU Hub
+              </div>
+            </div>
+            <div class="badge-qr">
+              <img src="../04-poster-and-cards/qr-company-site.svg" alt="QR на сайт VoltCore Embedded">
+            </div>
+          </div>
+          <div class="badge-foot">
+            <span>HALL 4 · BOOTH 4-518b</span>
+            <span style="color:var(--vc-emerald);">BUILD-UP &amp; FULL ACCESS</span>
+          </div>
+        </div>
+
+        <div class="badge-card">
+          <div class="badge-lanyard-slot"><span></span></div>
+          <div class="badge-top-strip">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="../assets/brand/logo-icon.svg" alt="VoltCore Icon" style="width:28px; height:28px;">
+              <div>
+                <div style="font-weight:800; font-size:0.95rem;">embedded world 2027</div>
+                <div class="vc-mono" style="font-size:0.72rem; color:var(--vc-text-muted);">16–18 MARCH 2027 · NUREMBERG</div>
+              </div>
+            </div>
+            <span class="vc-badge vc-badge-emerald">EXHIBITOR</span>
+          </div>
+          <div class="badge-body">
+            <div class="badge-person">
+              <div class="vc-mono" style="font-size:0.74rem; color:var(--vc-text-muted);">PASS ID: EW27-EX-4518B-02</div>
+              <div class="badge-name">Dmytro Bondarenko</div>
+              <div class="badge-role">Principal System Architect &amp; FuSa Lead</div>
+              <div style="font-size:0.84rem; color:var(--vc-text-secondary);">
+                <strong>VoltCore Embedded</strong> (Sp. z o.o.)<br>
+                <code>d.bondarenko@voltcore-embedded.io</code><br>
+                IEC 61508 SIL 2 · ISO 13849 PL d
+              </div>
+            </div>
+            <div class="badge-qr">
+              <img src="../04-poster-and-cards/qr-company-site.svg" alt="QR на сайт VoltCore Embedded">
+            </div>
+          </div>
+          <div class="badge-foot">
+            <span>HALL 4 · BOOTH 4-518b</span>
+            <span style="color:var(--vc-emerald);">BUILD-UP &amp; FULL ACCESS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: TARGET LEAD LIST -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">04</span> Target Lead List &amp; Pre-Show Outreach (8 цільових компаній ЄС)</h2>
+      <div class="filter-bar" id="leadFilters">
+        <button type="button" class="filter-btn active" data-filter="all">Усі ліди (8)</button>
+        <button type="button" class="filter-btn" data-filter="confirmed">Слот на стенді підтверджено (3)</button>
+        <button type="button" class="filter-btn" data-filter="outreach">Pre-show лист надіслано (3)</button>
+        <button type="button" class="filter-btn" data-filter="walkin">Цільовий візит у Hall 3/4 (2)</button>
+      </div>
+
+      <div class="vc-table-wrap">
+        <table class="vc-table" id="leadsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Компанія (Країна)</th>
+              <th>Контактна особа та роль</th>
+              <th>Цільовий інженерний запит (Fit)</th>
+              <th>Слот / Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight" data-status="confirmed">
+              <td class="vc-mono"><strong>L-01</strong></td>
+              <td>
+                <strong>NordLift Robotics GmbH</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Гамбург, Німеччина · AMR/AGV</span>
+              </td>
+              <td>
+                <strong>Dr. Markus Weber</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Head of Mechatronics &amp; Embedded</span>
+              </td>
+              <td>Морозостійкий 48V / 120Ah Smart BMS для холодильних терміналів (-25 °C), CAN FD, ISO 13849-1 PL d (<strong>ключовий кейс Етапів 7–10</strong>).</td>
+              <td><span class="vc-badge vc-badge-emerald">17.03 · 11:30 · Booth 4-518b</span></td>
+            </tr>
+            <tr data-status="confirmed">
+              <td class="vc-mono">L-02</td>
+              <td>
+                <strong>KaltLogistik Automation AT</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Грац, Австрія · Cold-Chain Shuttles</span>
+              </td>
+              <td>
+                <strong>Stefan Gruber</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">VP Engineering</span>
+              </td>
+              <td>Міграція з покупної BMS на кастомний 48V контролер із пре-дигностикою деградації комірок по CANopen.</td>
+              <td><span class="vc-badge vc-badge-emerald">16.03 · 15:00 · Booth 4-518b</span></td>
+            </tr>
+            <tr data-status="confirmed">
+              <td class="vc-mono">L-03</td>
+              <td>
+                <strong>BalticGrid Storage Sp. z o.o.</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Гданськ, Польща · Commercial ESS</span>
+              </td>
+              <td>
+                <strong>Piotr Kowalski</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Chief Hardware Architect</span>
+              </td>
+              <td>Високовольтна архітектура BMS Master/Slave до 800V + підготовка доказової бази під IEC 62619.</td>
+              <td><span class="vc-badge vc-badge-emerald">18.03 · 10:30 · Booth 4-518b</span></td>
+            </tr>
+            <tr data-status="outreach">
+              <td class="vc-mono">L-04</td>
+              <td>
+                <strong>DanDrive Mobile Systems ApS</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Оденсе, Данія · Heavy Cobot Platforms</span>
+              </td>
+              <td>
+                <strong>Freja Nissen</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Embedded Safety Lead</span>
+              </td>
+              <td>Двоканальний апаратний safety-cutoff (PL d) без залежності від основного MCU та MISRA-C firmware audit.</td>
+              <td><span class="vc-badge vc-badge-amber">Лист 04.02 · Очікуємо час</span></td>
+            </tr>
+            <tr data-status="outreach">
+              <td class="vc-mono">L-05</td>
+              <td>
+                <strong>RheinTraction Drives GmbH</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Штутгарт, Німеччина · E-Drives</span>
+              </td>
+              <td>
+                <strong>Thomas Becker</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Director of R&amp;D</span>
+              </td>
+              <td>Синхронізований Edge-шлюз VC-Edge (CAN FD &rarr; MQTT/Ethernet) для телеметрії промислового парку.</td>
+              <td><span class="vc-badge vc-badge-amber">LinkedIn + Email надіслано</span></td>
+            </tr>
+            <tr data-status="outreach">
+              <td class="vc-mono">L-06</td>
+              <td>
+                <strong>Veloce Port AGV B.V.</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Роттердам, Нідерланди · Port AGV</span>
+              </td>
+              <td>
+                <strong>Bram van Dijk</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Systems Integration Manager</span>
+              </td>
+              <td>Перехід на власний IP67 Power Distribution Unit замість негнучкого OEM-постачальника.</td>
+              <td><span class="vc-badge vc-badge-amber">Follow-up перед виїздом</span></td>
+            </tr>
+            <tr data-status="walkin">
+              <td class="vc-mono">L-07</td>
+              <td>
+                <strong>Bavaria Agritech Robotics GmbH</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Мюнхен, Німеччина · Field Rovers</span>
+              </td>
+              <td>
+                <strong>Katrin Hofmann</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Lead Electronics Engineer</span>
+              </td>
+              <td>Стендовий експонент у сусідньому Hall 3 — візит нашої команди для демонстрації VC-BMS48 у роботі.</td>
+              <td><span class="vc-badge">Цільовий візит · День 2</span></td>
+            </tr>
+            <tr data-status="walkin">
+              <td class="vc-mono">L-08</td>
+              <td>
+                <strong>Alpine Rescue Drones GmbH</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Інсбрук, Австрія · Tethered UAV</span>
+              </td>
+              <td>
+                <strong>Lukas Meier</strong><br>
+                <span style="font-size:0.82rem; color:var(--vc-text-muted);">Power Systems Lead</span>
+              </td>
+              <td>Моніторинг LiFePO4/NMC батарей при низьких температурах і швидкий аудит PCB EMC.</td>
+              <td><span class="vc-badge">Цільовий візит · День 3</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 05: EXPO HARDWARE & LOGISTICS BRIDGE TO STAGE 6 -->
+    <section class="section-block">
+      <h2 class="section-title"><span class="section-num">05</span> Готовність стенда та передача вантажу в Етап 6 (Тревел-логістика)</h2>
+      <div class="vc-grid-3">
+        <div class="vc-card">
+          <span class="vc-badge">Демо-обладнання</span>
+          <h3 style="margin:10px 0 6px;">Кейс Pelican 1510 (9.4 кг)</h3>
+          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0;">
+            Плата <code>VC-BMS48 Reference Core</code>, шлюз <code>VC-Edge</code>, два USB-адаптери <code>PCAN-USB FD</code> та <strong>апаратний емулятор комірок (без Li-ion акумуляторів)</strong> — повністю дозволено для авіабагажу IATA.
+          </p>
+        </div>
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-amber">Поліграфія з Етапу 4</span>
+          <h3 style="margin:10px 0 6px;">Тубус 90 см + 500 візиток</h3>
+          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0;">
+            Виставковий Roll-up <code>850×2000 мм</code> у жорсткому тубусі (спецбагаж для тревел-заявки в Етапі 6), 2 пачки двосторонніх візиток <code>85×55 мм</code> із верифікованим QR-кодом.
+          </p>
+        </div>
+        <div class="vc-card">
+          <span class="vc-badge vc-badge-emerald">Наступний етап</span>
+          <h3 style="margin:10px 0 6px;">Перехід до Етапу 6</h3>
+          <p style="font-size:0.88rem; color:var(--vc-text-secondary); margin:0;">
+            Після оплати <code>EW-01..EW-02</code> передаємо дані тревел-координатору <strong>Марії Савченко</strong> для бронювання перельотів, готелю біля U1 та оформлення бюджету <code>EW-04..EW-06</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>VoltCore Embedded · Етап 5 (embedded world 2027, 16–18.03.2027, Нюрнберг) · Узгоджено з бюджетом Етапу 1 та матеріалами Етапу 4</span>
+      <span class="vc-mono"><a href="../index.html">&larr; На головний портал</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var emails = [
+        {
+          dirClass: 'email-dir-out',
+          dirLabel: 'Вихідний лист',
+          date: '27.11.2026 · 10:42 CET',
+          subject: 'Exhibitor Application · SME Power & Safety Pavilion — embedded world 2027',
+          from: 'Serhii Ivanchenko <s.ivanchenko@voltcore-embedded.io>',
+          to: 'Lukas Richter <l.richter@nuernbergmesse.de>; Exhibitor Service <exhibitors@embedded-world.de>',
+          body: [
+            '<p>Dear Lukas and embedded world Exhibitor Team,</p>',
+            '<p>On behalf of <strong>VoltCore Embedded Sp. z o.o.</strong> (Wrocław, Poland · EU Engineering &amp; Contracting Hub for our Kyiv R&amp;D Lab), we would like to apply for a <strong>6 m² Co-Exhibitor SME Pod</strong> at <strong>embedded world 2027</strong> (16–18 March 2027, Nuremberg).</p>',
+            '<p>Our exhibition focus aligns with Hall 4 (Power Electronics, Smart BMS 48V–800V, CAN FD &amp; Functional Safety ISO 13849 PL d / IEC 61508 SIL 2). Could you please confirm availability in the <em>SME Power &amp; Safety Pavilion</em> near the main aisle and provide the official quotation including power (230V/3kW), wired LAN, and 2 exhibitor passes?</p>',
+            '<p>Best regards,<br><strong>Serhii Ivanchenko</strong><br>Co-Founder &amp; Engagement Lead · VoltCore Embedded<br>Tel: +48 71 880 84 19 | https://sergey20062006.github.io/voltcore-embedded/company-site/</p>'
+          ].join(''),
+          attachments: ['VoltCore_Company_Profile_2027.pdf', 'VC-BMS48_Demo_Safety_Sheet.pdf']
+        },
+        {
+          dirClass: 'email-dir-in',
+          dirLabel: 'Вхідний лист',
+          date: '14.12.2026 · 14:15 CET',
+          subject: 'Stand Allocation Hall 4 / Booth 4-518b & Official Invoice INV-NM-2027-4518B',
+          from: 'Lukas Richter <l.richter@nuernbergmesse.de>',
+          to: 'Serhii Ivanchenko <s.ivanchenko@voltcore-embedded.io>',
+          cc: 'Maria Savchenko <m.savchenko@voltcore-embedded.io>',
+          body: [
+            '<p>Dear Mr. Ivanchenko,</p>',
+            '<p>Thank you for your application to <strong>embedded world Exhibition &amp; Conference 2027</strong>. We are pleased to confirm your stand allocation in the <strong>SME Power &amp; Safety Pavilion</strong>:</p>',
+            '<ul><li><strong>Hall &amp; Stand No.:</strong> Hall 4, Booth <strong>4-518b</strong> (6 m², 3×2 m corner-aisle access)</li><li><strong>Package (EW-01):</strong> Co-Exhibitor SME Pod incl. modular backwall, 230V/3kW, 100 Mbps LAN, 2 Exhibitor Passes — <strong>EUR 5,400.00</strong></li><li><strong>Media Package (EW-02):</strong> Official Exhibitor Directory &amp; Lead Capture License — <strong>EUR 790.00</strong></li><li><strong>Total Net (EU B2B Reverse Charge):</strong> <strong>EUR 6,190.00</strong></li></ul>',
+            '<p>Please find attached the binding booking confirmation <code>EW27-HAL4-4518B</code> and invoice <code>INV-NM-2027-4518B</code>. Upon settlement and receipt of your two exhibitor names, we will release your digital passes and catalog profile.</p>',
+            '<p>Kind regards from Nuremberg,<br><strong>Lukas Richter</strong> · Senior Exhibitor Manager, NürnbergMesse GmbH</p>'
+          ].join(''),
+          attachments: ['INV-NM-2027-4518B.pdf', 'Hall4_Floorplan_4-518b.pdf']
+        },
+        {
+          dirClass: 'email-dir-out',
+          dirLabel: 'Вихідний лист',
+          date: '18.12.2026 · 16:08 CET',
+          subject: 'RE: Payment Confirmation (INV-NM-2027-4518B), Exhibitor Badges & Hardware Notice',
+          from: 'Maria Savchenko <m.savchenko@voltcore-embedded.io>',
+          to: 'NürnbergMesse Finance <finance@nuernbergmesse.de>; Lukas Richter <l.richter@nuernbergmesse.de>',
+          cc: 'Serhii Ivanchenko <s.ivanchenko@voltcore-embedded.io>; Dmytro Bondarenko <d.bondarenko@voltcore-embedded.io>',
+          body: [
+            '<p>Dear NürnbergMesse Team,</p>',
+            '<p>Please find attached the SEPA payment confirmation for <strong>EUR 6,190.00</strong> settling invoice <code>INV-NM-2027-4518B</code> in full (Transaction Ref: <code>SEPA-PL89-20261218-4518B</code>, sender: VoltCore Embedded Sp. z o.o., VAT PL8943217740).</p>',
+            '<p>For the two included Exhibitor Passes, please issue badges for:</p>',
+            '<ul><li><strong>Serhii Ivanchenko</strong> — Co-Founder &amp; Engagement Lead (<code>s.ivanchenko@voltcore-embedded.io</code>)</li><li><strong>Dmytro Bondarenko</strong> — Principal System Architect &amp; FuSa Lead (<code>d.bondarenko@voltcore-embedded.io</code>)</li></ul>',
+            '<p><em>Technical &amp; Safety Note:</em> Our live <code>VC-BMS48</code> demonstrator operates at 48V low-voltage via a solid-state <strong>HIL cell emulator</strong> powered from standard 230V mains—no live Li-ion battery cells will be brought onto the exhibition floor.</p>',
+            '<p>Best regards,<br><strong>Maria Savchenko</strong> · Operations &amp; Finance Coordinator, VoltCore Embedded</p>'
+          ].join(''),
+          attachments: ['SEPA_Receipt_6190EUR_18Dec2026.pdf', 'Exhibitor_Catalog_Profile_VoltCore.docx']
+        },
+        {
+          dirClass: 'email-dir-in',
+          dirLabel: 'Вхідний лист',
+          date: '15.01.2027 · 09:20 CET',
+          subject: 'CONFIRMED & PAID · Booth 4-518b Passes Issued & Build-up Instructions (ew2027)',
+          from: 'embedded world Exhibitor Portal <portal@nuernbergmesse.de>',
+          to: 'Serhii Ivanchenko <s.ivanchenko@voltcore-embedded.io>; Maria Savchenko <m.savchenko@voltcore-embedded.io>',
+          body: [
+            '<p>Dear VoltCore Embedded Team,</p>',
+            '<p>Your invoice <code>INV-NM-2027-4518B</code> is marked as <strong>PAID</strong>, and your exhibitor listing for <strong>embedded world 2027</strong> is now live in the official online directory.</p>',
+            '<ul><li><strong>Exhibitor Pass #1:</strong> <code>EW27-EX-4518B-01</code> — Serhii Ivanchenko</li><li><strong>Exhibitor Pass #2:</strong> <code>EW27-EX-4518B-02</code> — Dmytro Bondarenko</li><li><strong>Stand Build-up &amp; Setup:</strong> Monday, 15 March 2027 (08:00–18:00 CET) · Hall 4 Gate West</li><li><strong>Show Days:</strong> 16–17 March (09:00–18:00), 18 March (09:00–17:00)</li></ul>',
+            '<p>Your HIL cell-emulator demo declaration has been approved by Technical Safety (Hall 4). We look forward to welcoming you in Nuremberg!</p>',
+            '<p>Best regards,<br><strong>NürnbergMesse Exhibitor Services</strong> · embedded world 2027</p>'
+          ].join(''),
+          attachments: ['Pass_EW27-EX-4518B-01.pdf', 'Pass_EW27-EX-4518B-02.pdf', 'BuildUp_Manual_Hall4.pdf']
+        }
+      ];
+
+      var pane = document.getElementById('emailPane');
+      var tabs = document.querySelectorAll('.email-tab');
+
+      function renderMail(idx) {
+        var m = emails[idx];
+        var ccHtml = m.cc ? '<div><strong>Копія (CC):</strong> ' + escapeHtml(m.cc) + '</div>' : '';
+        var attHtml = m.attachments.map(function (a) {
+          return '<span class="attach-chip">&#128206; ' + escapeHtml(a) + '</span>';
+        }).join('');
+        pane.innerHTML =
+          '<div class="email-head">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">' +
+              '<span class="email-dir ' + m.dirClass + '" style="font-family:var(--vc-font-mono); font-size:0.75rem;">' + m.dirLabel + '</span>' +
+              '<span class="vc-mono" style="font-size:0.8rem; color:var(--vc-text-muted);">' + m.date + '</span>' +
+            '</div>' +
+            '<h3>' + escapeHtml(m.subject) + '</h3>' +
+            '<div class="email-meta-grid">' +
+              '<div><strong>Від:</strong> ' + escapeHtml(m.from) + '</div>' +
+              '<div><strong>Кому:</strong> ' + escapeHtml(m.to) + '</div>' +
+              ccHtml +
+            '</div>' +
+          '</div>' +
+          '<div class="email-body">' + m.body + '</div>' +
+          '<div class="email-attach">' + attHtml + '</div>';
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.classList.remove('active'); });
+          btn.classList.add('active');
+          renderMail(Number(btn.getAttribute('data-mail')));
+        });
+      });
+
+      renderMail(0);
+
+      // Lead table filter
+      var filterBtns = document.querySelectorAll('#leadFilters .filter-btn');
+      var rows = document.querySelectorAll('#leadsTable tbody tr');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var f = btn.getAttribute('data-filter');
+          rows.forEach(function (r) {
+            var st = r.getAttribute('data-status');
+            r.style.display = (f === 'all' || st === f) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
